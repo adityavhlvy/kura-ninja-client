@@ -5,6 +5,7 @@ import { certificationCount, certifications } from "@/data/portfolio";
 import { PageIntro } from "@/components/PageIntro";
 import { ease } from "@/components/Reveal";
 import { useTitle } from "@/lib/useTitle";
+import { wrap } from "@/lib/wrap";
 
 const issuers = new Set(certifications.flatMap((g) => g.items.map((i) => i.issuer)));
 
@@ -30,7 +31,7 @@ export default function Credentials() {
         {certificationCount} certificates from {issuers.size} issuers, grouped by what they cover.
       </PageIntro>
 
-      <div className="mx-auto max-w-[1440px] px-5 pb-28 md:px-10 md:pb-40">
+      <div className={`${wrap} pb-28 md:pb-40`}>
         <div role="tablist" aria-label="Credential categories" onKeyDown={onKey} className="flex gap-1 overflow-x-auto border-b border-line">
           {certifications.map((g, i) => (
             <button

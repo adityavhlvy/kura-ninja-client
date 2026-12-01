@@ -1,6 +1,5 @@
 import { motion, type HTMLMotionProps } from "framer-motion";
-
-const ease = [0.22, 1, 0.36, 1] as const;
+import { ease } from "@adityavhlvy/design-system";
 
 /** Fades and lifts content once as it enters the viewport. */
 export function Reveal({
@@ -69,4 +68,4 @@ export function RiseWords({
   );
 }
 
-export { ease };
+export { ease } from "@adityavhlvy/design-system";

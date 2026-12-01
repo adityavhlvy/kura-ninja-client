@@ -35,8 +35,8 @@ export function CommandMenu({ open, onOpenChange }: { open: boolean; onOpenChang
       open={open}
       onOpenChange={onOpenChange}
       label="Jump to"
-      overlayClassName="fixed inset-0 z-50 bg-ink/30"
-      contentClassName="fixed left-1/2 top-[14vh] z-50 w-[min(640px,calc(100vw-2rem))] -translate-x-1/2 border border-line bg-paper shadow-[0_24px_60px_-20px_rgb(18_21_24/0.35)]"
+      overlayClassName="fixed inset-0 z-overlay bg-scrim"
+      contentClassName="fixed top-[14vh] left-1/2 z-overlay w-[min(640px,calc(100vw-2rem))] -translate-x-1/2 border border-line bg-paper shadow-float"
     >
       <Command.Input
         placeholder="Search pages, projects, actions"

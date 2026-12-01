@@ -1,5 +1,5 @@
-import { useRef, useState } from "react";
-import { motion, useMotionValueEvent, useScroll, useTransform } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { ArchipelagoMap, VIEW_H, VIEW_W, project } from "@/components/ArchipelagoMap";
 import { Reveal } from "@/components/Reveal";
 import { wrap } from "@/lib/wrap";
@@ -7,7 +7,6 @@ import { wrap } from "@/lib/wrap";
 // The map tells one story: where the work went. Places are set by hand because
 // journey.json has no coordinates.
 const [pk, jk] = [project(101.45, 0.51), project(106.82, -6.2)];
-const trip = project(104.03, 1.1);
 const ROUTE = `M${pk[0]} ${pk[1]} Q${pk[0] + 120} ${(pk[1] + jk[1]) / 2 - 40} ${jk[0]} ${jk[1]}`;
 
 const CHAPTERS = [
@@ -35,10 +34,27 @@ export function Journey() {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const draw = useTransform(scrollYProgress, [0.12, 0.8], [0, 1]);
+  // The marker ends short of 1 so the comet lands on Jakarta instead of running
+  // past it, and the tail is a share of the path, not a fixed length.
+  // The comet is a dash on the same path, normalised by pathLength=1, so its
+  // position is a plain offset and no measurement is needed at runtime.
+  const cometOffset = useTransform(draw, [0, 1], [0, -0.955]);
   const [active, setActive] = useState(0);
-  useMotionValueEvent(scrollYProgress, "change", (value) => {
-    setActive(value < 0.42 ? 0 : value < 0.72 ? 1 : 2);
-  });
+  const items = useRef<(HTMLLIElement | null)[]>([]);
+
+  // Only the chapter crossing the middle of the screen is current. One
+  // observer does all three, so tall viewports stop lighting every row at once.
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const hit = entries.find((e) => e.isIntersecting);
+        if (hit) setActive(Number((hit.target as HTMLElement).dataset.index));
+      },
+      { rootMargin: "-45% 0px -45% 0px" },
+    );
+    items.current.forEach((el) => el && observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <section
@@ -68,7 +84,14 @@ export function Journey() {
             />
             <ol className="space-y-6">
               {CHAPTERS.map((chapter, index) => (
-                <li key={chapter.title} className="relative">
+                <li
+                  key={chapter.title}
+                  data-index={index}
+                  ref={(el) => {
+                    items.current[index] = el;
+                  }}
+                  className="relative"
+                >
                   <span
                     className={`absolute top-1.5 -left-[29px] size-[9px] rounded-full border-2 border-paper transition-colors duration-300 ${
                       active >= index ? "bg-sea" : "bg-paper ring-1 ring-line"
@@ -92,9 +115,6 @@ export function Journey() {
                 </li>
               ))}
             </ol>
-            <p className="mt-5 border-t border-line pt-4 font-mono text-[10px] tracking-[0.08em] text-mute">
-              2026 / ONE WEEK IN BATAM, WATCHING PROCUREMENT RUN BY HAND
-            </p>
           </div>
         </Reveal>
 
@@ -104,31 +124,37 @@ export function Journey() {
               <ArchipelagoMap className="h-auto w-full touch-pan-y">
                 <g aria-hidden="true" fill="none" strokeLinecap="round">
                   <motion.path d={ROUTE} stroke="var(--sea)" strokeWidth={4} style={{ pathLength: draw }} />
-                  <path
-                    d={`M${jk[0]} ${jk[1]} Q${(jk[0] + trip[0]) / 2 + 30} ${(jk[1] + trip[1]) / 2} ${trip[0]} ${trip[1]}`}
+                  {/* One comet instead of two pulsing rings: the route reads as
+                      travel, and nothing loops. */}
+                  <motion.path
+                    d={ROUTE}
+                    pathLength={1}
                     stroke="var(--sea)"
-                    strokeWidth={2.5}
-                    strokeDasharray="2 10"
-                    opacity={0.8}
+                    strokeWidth={10}
+                    strokeLinecap="round"
+                    strokeDasharray="0.045 0.955"
+                    style={{ strokeDashoffset: cometOffset }}
                   />
                   {[pk, jk].map(([x, y], i) => (
-                    <g key={i} transform={`translate(${x} ${y})`}>
-                      <circle
-                        r={22}
-                        fill="var(--sea)"
-                        opacity={0.18}
-                        className="animate-ping [animation-duration:2.4s]"
-                        style={{ transformBox: "fill-box", transformOrigin: "center" }}
-                      />
-                      <circle r={9} fill="var(--sea)" stroke="var(--paper)" strokeWidth={3} />
-                    </g>
+                    <motion.circle
+                      key={i}
+                      cx={x}
+                      cy={y}
+                      r={9}
+                      fill="var(--sea)"
+                      stroke="var(--paper)"
+                      strokeWidth={3}
+                      initial={{ scale: 0, opacity: 0 }}
+                      whileInView={{ scale: 1, opacity: 1 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.5, delay: 0.15 + i * 0.2 }}
+                      style={{ transformBox: "fill-box", transformOrigin: "center" }}
+                    />
                   ))}
-                  <circle cx={trip[0]} cy={trip[1]} r={6} fill="var(--paper)" stroke="var(--sea)" strokeWidth={3} />
                 </g>
               </ArchipelagoMap>
               <MapLabel at={pk} dx={-6} dy={-26} title="Pekanbaru" sub="2018, where it started" active={active === 0} delay={0.1} />
               <MapLabel at={jk} dx={-6} dy={22} title="Jakarta" sub="2021 to now" active={active >= 1} delay={0.3} />
-              <MapLabel at={trip} dx={12} dy={-36} title="Batam" sub="procurement workshop, 2026" quiet delay={0.5} />
             </div>
 
             <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-line pt-3 font-mono text-[10px] tracking-[0.08em] text-mute">
@@ -136,7 +162,7 @@ export function Journey() {
                 <span className="size-2 rounded-full bg-sea" /> STOP
               </span>
               <span className="inline-flex items-center gap-2">
-                <span className="h-px w-6 border-t border-dashed border-sea" /> SIDE TRIP
+                <span className="h-0.5 w-6 bg-sea" /> THE ROUTE
               </span>
               <span className="ml-auto">2018 TO NOW</span>
             </div>
@@ -153,7 +179,6 @@ function MapLabel({
   dy,
   title,
   sub,
-  quiet,
   active,
   delay = 0,
 }: {
@@ -162,14 +187,13 @@ function MapLabel({
   dy: number;
   title: string;
   sub: string;
-  quiet?: boolean;
   active?: boolean;
   delay?: number;
 }) {
   const [px, py] = [(x / VIEW_W) * 100, (y / VIEW_H) * 100];
   const [lx, ly] = [px + dx, py + dy];
   return (
-    <div aria-hidden="true" className={`pointer-events-none absolute inset-0 ${quiet ? "hidden md:block" : ""}`}>
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0">
       <svg className="absolute inset-0 size-full overflow-visible">
         <line x1={`${px}%`} y1={`${py}%`} x2={`${lx}%`} y2={`${ly}%`} stroke="var(--sea)" strokeWidth={1} opacity={0.6} />
       </svg>
@@ -183,7 +207,7 @@ function MapLabel({
         }`}
         style={{ left: `${lx}%`, top: `${ly}%`, transform: `translate(${dx < 0 ? "-60%" : "-20%"}, ${dy < 0 ? "-100%" : "0"})` }}
       >
-        <span className={quiet ? "block text-mute" : "block font-semibold"}>{title}</span>
+        <span className="block font-semibold">{title}</span>
         <span className="hidden font-mono text-xs text-mute md:block">{sub}</span>
       </motion.span>
     </div>

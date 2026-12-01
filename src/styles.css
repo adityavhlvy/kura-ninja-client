@@ -7,6 +7,13 @@
   html {
     scroll-snap-type: y proximity;
   }
+  /* Proximity snapping fights iOS when a section is taller than the screen:
+     the browser can refuse to settle. Only snap where a section fits. */
+  @media (max-height: 800px) {
+    html {
+      scroll-snap-type: none;
+    }
+  }
 }
 
 @layer components {
@@ -51,10 +58,6 @@
     color: var(--ink);
     font-weight: 600;
   }
-  .hairline {
-    border-color: var(--line);
-  }
-
   /* Long-form blog body. The HTML comes from markdown, so elements are styled
      by tag instead of utility classes. */
   .prose-post {
@@ -200,47 +203,6 @@
   animation-delay: var(--d, 0ms);
 }
 
-/* The mark: AVN written as one zigzag plus a wave (see /brand).
-   Arrival: a mask runs the spine so the zigzag writes itself once, then the
-   wave follows. Hover or keyboard focus: the wave redraws. Loading: the only
-   loop, a pen segment running the line over a faint copy. Paths that animate
-   carry pathLength=1, so every dash value below is a share of the path. */
-@keyframes avn-draw {
-  from {
-    stroke-dashoffset: 1;
-  }
-}
-@keyframes avn-load {
-  from {
-    stroke-dashoffset: 1.4;
-  }
-  to {
-    stroke-dashoffset: -1;
-  }
-}
-.avn-mark {
-  transition: transform 220ms var(--ease-out-quint);
-}
-.group:active .avn-mark {
-  transform: scale(0.94);
-}
-.avn-mark.is-arriving .avn-trace {
-  stroke-dasharray: 1;
-  animation: avn-draw 720ms var(--ease-out-quint) 80ms both;
-}
-.avn-mark.is-arriving .avn-wave,
-.avn-mark.is-replaying .avn-wave,
-.group:is(:hover, :focus-visible) .avn-wave {
-  stroke-dasharray: 1;
-  animation: avn-draw 640ms var(--ease-out-quint) both;
-}
-.avn-mark.is-arriving .avn-wave {
-  animation-delay: 520ms;
-}
-.avn-load {
-  stroke-dasharray: 0.4 1.6;
-  animation: avn-load 1.6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
-}
 /* The page loader waits a beat, so fast routes never flash it. */
 @keyframes loader-wait {
   from {
@@ -252,11 +214,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  /* A 1ms infinite loop would strobe, so the loader holds still instead. */
-  .avn-load {
-    animation: none !important;
-    stroke-dasharray: none;
-  }
   *,
   *::before,
   *::after {

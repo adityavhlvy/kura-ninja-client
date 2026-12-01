@@ -1,5 +1,7 @@
 import { useEffect, useRef } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import clsx from "clsx";
+import { ease } from "@adityavhlvy/design-system";
 import { Reveal } from "@/components/Reveal";
 import { Roll } from "@/components/Roll";
 import { buttonClass } from "@/components/button";
@@ -22,19 +24,28 @@ const WORDS: { w: string; tag?: string; cls?: string }[] = [
   { w: "system.", tag: "output", cls: "text-sea" },
 ];
 
+// Each word rises out of its own mask, 55 ms apart, so the sentence arrives the
+// way it reads. Both layers animate in the same pass, which keeps the lens
+// aligned on every frame.
 function Sentence({ x }: { x?: boolean }) {
+  const reduce = useReducedMotion();
   return (
     <>
       {WORDS.map(({ w, cls }, i) => (
         <span key={i}>
-          <span
-            className={clsx(
-              "relative inline-block",
-              cls,
-              x && "text-transparent [-webkit-text-stroke:2px_var(--sea)] outline-1 outline-sea/50 outline-dashed",
-            )}
-          >
-            {w}
+          <span className="inline-block overflow-hidden pb-[0.12em] -mb-[0.12em] align-bottom">
+            <motion.span
+              className={clsx(
+                "relative inline-block",
+                cls,
+                x && "text-transparent [-webkit-text-stroke:2px_var(--sea)] outline-1 outline-sea/50 outline-dashed",
+              )}
+              initial={reduce ? false : { y: "115%" }}
+              animate={{ y: 0 }}
+              transition={{ duration: 0.9, ease, delay: 0.08 + i * 0.055 }}
+            >
+              {w}
+            </motion.span>
           </span>{" "}
         </span>
       ))}
@@ -163,7 +174,10 @@ function Lens() {
   }, []);
 
   // Same wrap rule on both layers (h1 gets balance globally, the div would not).
-  const type = "display [grid-area:1/1] text-balance text-[clamp(3rem,13vw,8.5rem)] md:text-[clamp(3rem,8.2vw,8.5rem)] leading-[1.02]";
+  // 12vw on a phone, not 13: at 390 px the widest word ("process,") plus its
+  // italic overhang still fits the column, so the sentence never runs off.
+  const type =
+    "display [grid-area:1/1] text-balance text-[clamp(2.5rem,12vw,8.5rem)] leading-[1.02] md:text-[clamp(3rem,8.2vw,8.5rem)]";
   return (
     <div ref={box} className="relative grid md:cursor-none">
       <h1 className={type}>
@@ -209,9 +223,6 @@ export function Hero() {
 
         <div className="relative">
           <Lens />
-          <p className="hand pointer-events-none absolute -top-12 right-0 hidden -rotate-6 text-3xl md:block lg:text-4xl">
-            look through the lens ↓
-          </p>
         </div>
 
         <Reveal delay={0.3} className="grid gap-8 border-t border-line pt-6 md:grid-cols-12 md:gap-6">

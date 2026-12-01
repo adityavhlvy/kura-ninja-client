@@ -3,6 +3,7 @@ import { journey, profile } from "@/data/portfolio";
 import { Reveal, RiseWords } from "@/components/Reveal";
 import { JourneyLegend, JourneyMarker, JourneyTag } from "@/components/JourneyMarker";
 import { useTitle } from "@/lib/useTitle";
+import { wrap } from "@/lib/wrap";
 
 // Portrait reveal: a small hex opens to a full hex, then squares off into the
 // frame. Both polygons use six points in the same order so they interpolate.
@@ -16,7 +17,7 @@ export default function About() {
 
   return (
     <>
-      <section className="mx-auto grid max-w-[1440px] gap-12 px-5 pt-28 md:px-10 md:pt-36 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
+      <section className={`${wrap} grid gap-12 pt-28 md:pt-36 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20`}>
         <div>
           <div className="lg:sticky lg:top-24">
             <motion.img

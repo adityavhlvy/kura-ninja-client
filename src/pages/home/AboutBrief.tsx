@@ -18,7 +18,13 @@ function Word({ children, progress, start, end }: { children: string; progress: 
 
 export function AboutBrief() {
   const quoteRef = useRef<HTMLQuoteElement>(null);
+  const portraitRef = useRef<HTMLImageElement>(null);
   const { scrollYProgress } = useScroll({ target: quoteRef, offset: ["start 0.9", "center 0.6"] });
+  // The portrait starts as a grey record and gains its colour by the time it is
+  // centred: the person arrives as the section does.
+  const { scrollYProgress: portraitProgress } = useScroll({ target: portraitRef, offset: ["start 0.95", "center 0.55"] });
+  const grayscale = useTransform(portraitProgress, [0, 1], ["grayscale(1)", "grayscale(0)"]);
+  const reduceMotion = useReducedMotion();
   const quote = `“${profile.philosophy.quote}”`;
   const words = quote.split(" ");
 
@@ -43,14 +49,16 @@ export function AboutBrief() {
           </div>
         </Reveal>
         <Reveal delay={0.1} className="lg:col-span-3">
-          <img
+          <motion.img
+            ref={portraitRef}
             src="/assets/profile.webp"
             alt={`${profile.bio.name}, portrait`}
             width={720}
             height={1080}
             loading="lazy"
             decoding="async"
-            className="aspect-[4/5] w-full max-w-60 bg-sunk object-cover object-bottom grayscale"
+            style={{ filter: reduceMotion ? "none" : grayscale }}
+            className="aspect-[4/5] w-full max-w-60 bg-sunk object-cover object-bottom"
           />
         </Reveal>
       </div>

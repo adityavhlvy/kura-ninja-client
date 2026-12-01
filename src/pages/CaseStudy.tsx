@@ -11,6 +11,7 @@ import { Roll } from "@/components/Roll";
 import { ProjectLogo } from "@/components/ProjectLogo";
 import { useTitle } from "@/lib/useTitle";
 import NotFound from "./NotFound";
+import { wrap } from "@/lib/wrap";
 
 type SectionDef = { id: string; label: string; body: ReactNode };
 
@@ -197,7 +198,7 @@ function buildSections(p: Project): SectionDef[] {
 function ProductVideo({ project }: { project: Project }) {
   if (!project.video) return null;
   return (
-    <section aria-label="Product video" className="mx-auto max-w-[1440px] px-5 pb-12 md:px-10">
+    <section aria-label="Product video" className={`${wrap} pb-12`}>
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -246,7 +247,7 @@ function Gallery({ project }: { project: Project }) {
   );
 
   return (
-    <section aria-label="Screens" className="mx-auto max-w-[1440px] px-5 md:px-10">
+    <section aria-label="Screens" className={wrap}>
       {shot(first, 0, "aspect-[16/9] w-full")}
       {rest.length > 0 && (
         <div className={clsx("mt-4 grid gap-4", rest.length === 1 ? "grid-cols-1" : "grid-cols-2", rest.length >= 3 && "md:grid-cols-3")}>
@@ -273,7 +274,7 @@ export default function CaseStudy() {
 
   return (
     <article>
-      <header className="mx-auto max-w-[1440px] px-5 pt-28 pb-12 md:px-10 md:pt-36">
+      <header className={`${wrap} pt-28 pb-12 md:pt-36`}>
         <Link to="/projects" className="group inline-flex items-center gap-2 text-sm text-mute hover:text-ink">
           <PiArrowLeftBold aria-hidden="true" className="transition-transform group-hover:-translate-x-1" />
           <Roll>All work</Roll>
@@ -322,7 +323,7 @@ export default function CaseStudy() {
       <Gallery project={project} />
 
       {sections.length > 0 && (
-        <div className="mx-auto grid max-w-[1440px] gap-12 px-5 pt-24 md:px-10 lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-20">
+        <div className={`${wrap} grid gap-12 pt-24 lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-20`}>
           {/* Short pages get an empty rail instead of a one-item contents list. */}
           <nav aria-label="On this page" className={clsx("hidden", sections.length > 2 && "lg:block")}>
             <ul className="sticky top-24 space-y-1 border-l border-line">
@@ -361,7 +362,7 @@ export default function CaseStudy() {
         </div>
       )}
 
-      <nav aria-label="Next project" className="mx-auto mt-32 max-w-[1440px] px-5 md:px-10">
+      <nav aria-label="Next project" className={`${wrap} mt-32`}>
         <Link to={`/projects/${next.slug}`} className="group grid items-end gap-8 border-t border-ink pt-8 md:grid-cols-[1fr_22rem]">
           <div>
             <p className="text-sm text-mute">Next project</p>

@@ -7,6 +7,7 @@ import { Reveal, RiseWords } from "@/components/Reveal";
 import { Roll } from "@/components/Roll";
 import { useTitle } from "@/lib/useTitle";
 import NotFound from "./NotFound";
+import { wrap } from "@/lib/wrap";
 
 /** Marks the h2 currently in the reading band as active in the contents rail. */
 function useActiveHeading(toc: PostType["toc"] = []) {
@@ -38,7 +39,7 @@ export default function Post() {
 
   return (
     <article>
-      <header className="mx-auto max-w-[1440px] px-5 pt-28 pb-12 md:px-10 md:pt-36">
+      <header className={`${wrap} pt-28 pb-12 md:pt-36`}>
         <Link to="/blog" className="group inline-flex items-center gap-2 text-sm text-mute hover:text-ink">
           <PiArrowLeftBold aria-hidden="true" className="transition-transform group-hover:-translate-x-1" />
           <Roll>All posts</Roll>
@@ -61,13 +62,13 @@ export default function Post() {
       </header>
 
       {post.cover && (
-        <div className="mx-auto max-w-[1440px] px-5 md:px-10">
+        <div className={wrap}>
           {/* Covers are 1200x630, the link-preview size, so they show uncropped. */}
           <img src={post.cover} alt="" className="aspect-[40/21] w-full border border-line bg-sunk object-cover" />
         </div>
       )}
 
-      <div className="mx-auto grid max-w-[1440px] gap-12 px-5 pt-16 md:px-10 lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-20">
+      <div className={`${wrap} grid gap-12 pt-16 lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-20`}>
         <nav aria-label="On this page" className={clsx("hidden", post.toc.length > 2 && "lg:block")}>
           <ul className="sticky top-24 space-y-1 border-l border-line">
             {post.toc.map((t) => (
@@ -90,7 +91,7 @@ export default function Post() {
       </div>
 
       {next && (
-        <nav aria-label="Next post" className="mx-auto mt-32 max-w-[1440px] px-5 md:px-10">
+        <nav aria-label="Next post" className={`${wrap} mt-32`}>
           <Link to={`/blog/${next.slug}`} className="group block border-t border-ink pt-8">
             <p className="text-sm text-mute">Next post</p>
             <p className="display mt-3 max-w-[24ch] text-[clamp(2rem,4.5vw,4rem)] transition-colors group-hover:text-sea">

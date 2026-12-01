@@ -8,6 +8,7 @@ import { PageIntro } from "@/components/PageIntro";
 import { AutoVideo } from "@/components/AutoVideo";
 import { ease } from "@/components/Reveal";
 import { useTitle } from "@/lib/useTitle";
+import { wrap } from "@/lib/wrap";
 
 // Filter chips: tools used by more than one project, most common first.
 const TOOLS = Object.entries(
@@ -79,7 +80,7 @@ export default function Work() {
         small things built for fun.
       </PageIntro>
 
-      <div className="mx-auto max-w-[1440px] px-5 md:px-10">
+      <div className={wrap}>
         <div className="flex flex-col gap-5 border-y border-line py-5 lg:flex-row lg:items-center">
           <div className="flex flex-col gap-1.5">
             <label htmlFor="work-search" className="label">

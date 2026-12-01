@@ -5,7 +5,7 @@
     "": {
       "name": "kura-ninja-client",
       "dependencies": {
-        "@adityavhlvy/design-system": "github:adityavhlvy/design-system#v1.1.0",
+        "@adityavhlvy/design-system": "github:adityavhlvy/design-system#v1.3.3",
         "@vercel/analytics": "^2.0.1",
         "clsx": "^2.1.1",
         "cmdk": "^1.1.1",
@@ -48,7 +48,7 @@
     "undici": "^6.23.0",
   },
   "packages": {
-    "@adityavhlvy/design-system": ["@adityavhlvy/design-system@github:adityavhlvy/design-system#941e1d3", { "peerDependencies": { "clsx": ">=2", "framer-motion": ">=12", "react": ">=19", "react-dom": ">=19", "react-icons": ">=5", "tailwindcss": ">=4" } }, "adityavhlvy-design-system-941e1d3", "sha512-3Lhw3yoikZfceIKrhLeKVpw8TXQfJw03+GJSyYWktF5frXrrLn9XyQC5MKXmcNSsTq2FMAWvJxPWpT7MIGmpug=="],
+    "@adityavhlvy/design-system": ["@adityavhlvy/design-system@github:adityavhlvy/design-system#b0f9089", { "peerDependencies": { "clsx": ">=2", "framer-motion": ">=12", "react": ">=19", "react-dom": ">=19", "react-icons": ">=5", "tailwindcss": ">=4" } }, "adityavhlvy-design-system-b0f9089", "sha512-QuN3vh2XUDXGLn04pK/2pWh7nDLPb5CThYTZlR6X6LVATnt3gpigFj2Ru2e8Vd8sew1dh87G10p6dv8uMUmEoQ=="],
 
     "@alloc/quick-lru": ["@alloc/quick-lru@5.2.0", "", {}, "sha512-UrcABB+4bUrFABwbluTIBErXwvbsU/V7TZWfmbgJfbkwiBuziS9gxdODUyuiecfdGQ85jglMW6juS3+z5TsKLw=="],
 

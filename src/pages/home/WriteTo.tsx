@@ -3,7 +3,7 @@ import { profile } from "@/data/portfolio";
 import { services } from "@/data/services";
 import { buttonClass } from "@/components/button";
 import { Reveal } from "@/components/Reveal";
-import { useCopy } from "@/lib/useCopy";
+import { Toast, useCopy } from "@adityavhlvy/design-system";
 import { wrap } from "@/lib/wrap";
 
 /** The close: the address itself as display type on the inverse ground. No form, there is no backend. */
@@ -42,15 +42,10 @@ export function WriteTo() {
             <br />
             {domain}
           </a>
-          <button
-            type="button"
-            onClick={() => copy(email)}
-            className={`${buttonClass("inverse")} mt-8`}
-          >
-            <span aria-live="polite">
-              {state === "copied" ? "Address copied" : state === "failed" ? "Copy failed, select it above" : "Copy the address"}
-            </span>
+          <button type="button" onClick={() => copy(email)} className={`${buttonClass("inverse")} mt-8`}>
+            {state === "failed" ? "Copy failed, select it above" : "Copy the address"}
           </button>
+          <Toast message={state === "copied" ? "Address copied" : null} />
         </Reveal>
       </div>
     </section>

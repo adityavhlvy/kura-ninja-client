@@ -1,12 +1,12 @@
-// Writes the static brand kit from the same geometry the site renders
-// (src/lib/avnMark.ts). Run with `bun run brand`. SVGs are always written.
+// Writes the static brand kit from the same geometry the site renders (owned by
+// the design system package). Run with `bun run brand`. SVGs are always written.
 // PNGs need ImageMagick (`magick`) on PATH and are skipped without it.
 // The mark is monochrome for now. Colour comes later.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
-import { CLEAR, FAVICON, MARK, PHI, SMALL } from "../src/lib/avnMark";
+import { CLEAR, FAVICON, MARK, PHI, SMALL } from "@adityavhlvy/design-system";
 
 const PUBLIC = join(dirname(fileURLToPath(import.meta.url)), "../public");
 const OUT = join(PUBLIC, "brand");

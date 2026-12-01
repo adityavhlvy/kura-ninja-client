@@ -54,11 +54,11 @@ export default function App() {
       <motion.div
         aria-hidden="true"
         style={{ scaleX: scrollYProgress }}
-        className="fixed inset-x-0 top-0 z-50 h-0.5 origin-left bg-sea"
+        className="fixed inset-x-0 top-0 z-overlay h-0.5 origin-left bg-sea"
       />
       <a
         href="#main"
-        className="fixed top-2 left-2 z-[60] -translate-y-20 bg-sea px-4 py-2 text-sm text-on-sea focus:translate-y-0"
+        className="fixed top-2 left-2 z-top -translate-y-20 bg-sea px-4 py-2 text-sm text-on-sea focus:translate-y-0"
       >
         Skip to content
       </a>
@@ -73,10 +73,10 @@ export default function App() {
         <motion.main
           id="main"
           key={location.pathname}
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -10 }}
-          transition={{ duration: 0.35, ease }}
+          initial={{ opacity: 0, clipPath: "inset(0 0 0 100%)" }}
+          animate={{ opacity: 1, clipPath: "inset(0 0 0 0%)" }}
+          exit={{ opacity: 0, clipPath: "inset(0 100% 0 0)" }}
+          transition={{ duration: 0.42, ease }}
           className="min-h-dvh"
         >
           <Suspense

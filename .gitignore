@@ -19,6 +19,10 @@
 
 *.pem
 
+# a stray yarn/pnpm lock is never ours; bun owns the lockfile
+yarn.lock
+pnpm-lock.yaml
+
 # debug
 npm-debug.log*
 yarn-debug.log*

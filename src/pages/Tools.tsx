@@ -2,6 +2,7 @@ import { PiArrowUpRightBold } from "react-icons/pi";
 import { PageIntro } from "@/components/PageIntro";
 import { tools } from "@/data/tools";
 import { useTitle } from "@/lib/useTitle";
+import { wrap } from "@/lib/wrap";
 
 export default function Tools() {
   useTitle("Tools");
@@ -9,7 +10,7 @@ export default function Tools() {
     <>
       <PageIntro title="Tools">Small things I build for myself, then leave open for anyone.</PageIntro>
 
-      <div className="mx-auto max-w-[1440px] px-5 pb-28 md:px-10 md:pb-40">
+      <div className={`${wrap} pb-28 md:pb-40`}>
         <ul className="grid gap-4 sm:grid-cols-2">
           {tools.map((tool) => (
             <li key={tool.slug}>

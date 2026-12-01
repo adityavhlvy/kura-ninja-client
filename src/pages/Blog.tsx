@@ -3,6 +3,7 @@ import { formatDate, posts } from "@/data/portfolio";
 import { PageIntro } from "@/components/PageIntro";
 import { Reveal } from "@/components/Reveal";
 import { useTitle } from "@/lib/useTitle";
+import { wrap } from "@/lib/wrap";
 
 export default function Blog() {
   useTitle("Blog");
@@ -13,7 +14,7 @@ export default function Blog() {
         Longer notes on the systems I build: how they work, the trade-offs I picked, and what I would change.
       </PageIntro>
 
-      <div className="mx-auto max-w-[1440px] px-5 pb-10 md:px-10">
+      <div className={`${wrap} pb-10`}>
         {posts.length === 0 ? (
           <p className="border border-dashed border-line px-6 py-16 text-center text-lg">
             No posts yet. The first one is on its way.

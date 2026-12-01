@@ -41,7 +41,7 @@ function Choices({ legend, name, options, value, onChange, multi }: {
         {options.map((o) => {
           const on = value.includes(o);
           return (
-            <label key={o} className={`${chipClass(on)} has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-sea`}>
+            <label key={o} className={chipClass(on)}>
               <input
                 type={multi ? "checkbox" : "radio"}
                 name={name}
