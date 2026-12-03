@@ -5,6 +5,7 @@ import { Analytics } from "@vercel/analytics/react";
 import { Header } from "./layout/Header";
 import { Footer } from "./layout/Footer";
 import { ease } from "./components/Reveal";
+import { useScrollRestore } from "./lib/useScrollRestore";
 import { MarkLoader } from "./components/LogoMark";
 import Home from "./pages/Home";
 
@@ -27,16 +28,20 @@ const NotFound = lazy(() => import("./pages/NotFound"));
 export default function App() {
   const location = useLocation();
   const { scrollYProgress } = useScroll();
-  const [commandOpen, setCommandOpen] = useState(false);
-  // The QR app's search button hands off to the palette on arrival.
+  // The QR app's search button hands off to the palette on arrival. This is
+  // read during render, not in an effect, so the first paint already has it.
+  const wantsPalette = new URLSearchParams(location.search).get("palette") === "open";
+  const [commandOpen, setCommandOpen] = useState(wantsPalette);
+  useScrollRestore();
+
+  // Strip the hand-off parameter once, after the URL has served its purpose.
   useEffect(() => {
+    if (!wantsPalette) return;
     const params = new URLSearchParams(location.search);
-    if (params.get("palette") !== "open") return;
-    setCommandOpen(true);
     params.delete("palette");
     const next = `${location.pathname}${params.toString() ? `?${params}` : ""}${location.hash}`;
     window.history.replaceState(null, "", next);
-  }, [location.pathname, location.search, location.hash]);
+  }, [wantsPalette, location.pathname, location.search, location.hash]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -69,7 +74,7 @@ export default function App() {
         </Suspense>
       )}
 
-      <AnimatePresence mode="wait" onExitComplete={() => window.scrollTo(0, 0)}>
+      <AnimatePresence mode="wait">
         <motion.main
           id="main"
           key={location.pathname}

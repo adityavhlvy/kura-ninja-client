@@ -1,40 +1,28 @@
 # Local Checks
 
-Run these commands locally to verify code quality before pushing.
+Run these before pushing. Each one must exit 0.
 
-## Verification Commands
+```bash
+bun install --frozen-lockfile
+bun run lint        # eslint, with react-hooks and typescript-eslint
+bun run typecheck   # tsc --noEmit
+bun run knip        # unused files, exports, and dependencies
+bun audit           # known vulnerabilities in the lockfile
+bun run build       # rsbuild, web and ssr
+```
 
-1. **Install Dependencies**
-   ```bash
-   bun install --frozen-lockfile
-   ```
+`bun run lint` is a real gate: the config in `eslint.config.mjs` registers
+`@eslint/js`, `typescript-eslint`, and `eslint-plugin-react-hooks`. A probe
+file with `any` and a stray `console.log` fails it.
 
-2. **Linting (ESLint)**
-   ```bash
-   bun run lint
-   ```
+Formatting is not enforced by a tool. Keep the existing style: no semicolon
+churn, two spaces, lines near 120 columns.
 
-3. **Format Check (Prettier)**
-   ```bash
-   bunx prettier --check "src/**/*.{ts,tsx,css}"
-   ```
+The design system is a separate repo with its own gate:
 
-4. **Type Checking (TypeScript)**
-   ```bash
-   bun run typecheck
-   ```
+```bash
+cd ../design-system && bun run check
+```
 
-5. **Unused Code Check (Knip)**
-   ```bash
-   bun run knip
-   ```
-
-6. **Security Audit (Bun Audit)**
-   ```bash
-   bun audit
-   ```
-
-7. **Build Compilation**
-   ```bash
-   bun run build
-   ```
+`check` runs the typecheck, the geometry and contrast tests, the build, and
+fails if the committed `dist/` differs. Run it before tagging a version.

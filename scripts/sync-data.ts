@@ -101,7 +101,8 @@ const posts = existsSync(POSTS_DIR)
       .filter((f) => f.endsWith(".md"))
       .map(readPost)
       .filter((p) => !p.draft)
-      .map(({ draft: _draft, ...p }) => p)
+      // Drops `draft` from the shipped JSON; the name is intentionally unused.
+      .map(({ draft, ...p }) => (void draft, p))
       .sort((a, b) => b.date.localeCompare(a.date))
   : [];
 

@@ -112,6 +112,14 @@ const pluginPrerender = (): RsbuildPlugin => ({
         writeFileSync(join(dir, "index.html"), html);
       }
 
+      // The SPA rewrite serves index.html for unknown paths, but the home page
+      // is prerendered, so React would hydrate the NotFound tree into home
+      // markup. A 404 rendered with the same shell avoids that mismatch.
+      const notFound = base
+        .replace(/<title>[^<]*<\/title>/, "<title>Not found | adityavhlvy</title>")
+        .replace(/<div id="root">[\s\S]*?<\/div>\s*<\/div>/, `<div id="root" data-ssr="1">${await render("/__not-found")}</div>`);
+      writeFileSync(join(web, "404.html"), notFound);
+
       const today = new Date().toISOString().slice(0, 10);
       writeFileSync(
         join(web, "sitemap.xml"),
@@ -140,6 +148,10 @@ export default defineConfig({
   },
   server: {
     port: 3000,
+    // `rsbuild preview` serves dist through sirv in single mode, which always
+    // falls back to index.html and ignores rewrites. Vercel uses 404.html for
+    // unmatched paths, so the not-found page is verified in production, not
+    // here.
     historyApiFallback: true,
   },
   output: {

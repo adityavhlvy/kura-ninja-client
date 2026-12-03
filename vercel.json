@@ -34,10 +34,7 @@
     {
       "source": "/tools/mcp-xray/:path*",
       "destination": "https://mcp-xray.vercel.app/:path*"
-    },
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
     }
-  ]
+  ],
+  "cleanUrls": true
 }
