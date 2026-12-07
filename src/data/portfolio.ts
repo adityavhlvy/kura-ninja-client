@@ -101,6 +101,8 @@ export interface Post {
   tags: string[];
   /** Slug of the project this post is about, if any. */
   project?: string;
+  /** Where else this post ran, keyed by platform. Only published platforms appear. */
+  social?: { linkedin?: string; threads?: string };
   minutes: number;
   toc: { id: string; label: string }[];
   /** Rendered at build time from our own markdown in portfolio-data/posts. */

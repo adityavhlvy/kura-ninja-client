@@ -81,6 +81,12 @@ function readPost(file: string) {
   });
   const html = marked.parse(match[2], { async: false });
 
+  // Where this post also ran. Only the platforms that actually published.
+  const social = meta.social && typeof meta.social === "object" ? meta.social : {};
+  const links = Object.fromEntries(
+    ["linkedin", "threads"].filter((k) => typeof social[k] === "string" && social[k]).map((k) => [k, String(social[k])]),
+  );
+
   return {
     slug: file.replace(/\.md$/, ""),
     title: String(meta.title),
@@ -89,6 +95,7 @@ function readPost(file: string) {
     cover: meta.cover ? String(meta.cover) : undefined,
     tags: Array.isArray(meta.tags) ? meta.tags.map(String) : [],
     project: meta.project ? String(meta.project) : undefined,
+    social: Object.keys(links).length ? links : undefined,
     draft: meta.draft === true,
     minutes: Math.max(1, Math.round(stripTags(html).split(/\s+/).length / WORDS_PER_MINUTE)),
     toc,

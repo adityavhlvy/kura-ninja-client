@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import clsx from "clsx";
-import { PiArrowLeftBold } from "react-icons/pi";
+import { PiArrowLeftBold, PiLinkedinLogo, PiThreadsLogo } from "react-icons/pi";
+import { buttonClass } from "@adityavhlvy/design-system";
 import { formatDate, getPost, getProject, posts, shortTitle, type Post as PostType } from "@/data/portfolio";
 import { Reveal, RiseWords } from "@/components/Reveal";
 import { Roll } from "@/components/Roll";
@@ -57,6 +58,22 @@ export default function Post() {
                 {shortTitle(project)}
               </Link>
             </p>
+          )}
+          {post.social && (
+            <div className="mt-2 flex flex-wrap gap-3">
+              {post.social.linkedin && (
+                <a href={post.social.linkedin} target="_blank" rel="noreferrer" className={buttonClass("outline")}>
+                  <PiLinkedinLogo aria-hidden="true" className="size-4" />
+                  Read on LinkedIn
+                </a>
+              )}
+              {post.social.threads && (
+                <a href={post.social.threads} target="_blank" rel="noreferrer" className={buttonClass("outline")}>
+                  <PiThreadsLogo aria-hidden="true" className="size-4" />
+                  Read on Threads
+                </a>
+              )}
+            </div>
           )}
         </Reveal>
       </header>
