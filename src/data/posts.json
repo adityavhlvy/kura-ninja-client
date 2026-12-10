@@ -1,6 +1,52 @@
 {
   "posts": [
     {
+      "slug": "the-model-is-not-the-platform",
+      "title": "The model is not the platform",
+      "date": "2026-12-10",
+      "summary": "At IT Agent PKG, a participant asked why the company needs its own AI platform when Claude and ChatGPT already exist. The answer was about where the model ends and the platform begins, and why governance has to sit on our side of that line.",
+      "cover": "/assets/the-model-is-not-the-platform/cover.jpg",
+      "tags": [
+        "ai-engineering",
+        "ai-governance",
+        "enterprise-ai",
+        "pinter"
+      ],
+      "project": "pinter",
+      "minutes": 5,
+      "toc": [
+        {
+          "id": "the-question",
+          "label": "The question"
+        },
+        {
+          "id": "splitting-the-model-from-the-platform",
+          "label": "Splitting the model from the platform"
+        },
+        {
+          "id": "what-an-internal-platform-gives-us",
+          "label": "What an internal platform gives us"
+        },
+        {
+          "id": "what-it-looks-like-in-practice",
+          "label": "What it looks like in practice"
+        },
+        {
+          "id": "why-it-has-to-be-governed",
+          "label": "Why it has to be governed"
+        },
+        {
+          "id": "what-a-platform-does-not-solve",
+          "label": "What a platform does not solve"
+        },
+        {
+          "id": "next",
+          "label": "Next"
+        }
+      ],
+      "html": "<p>On 4 December 2026, the IT team at Petrokimia Gresik held IT Agent PKG, a workshop on enterprise architecture and AI.</p>\n<p>The participants were not IT staff. They come from the plants, the warehouses, and the business units. After the workshop they become IT agents: the people their colleagues ask when a system is confusing, and the people who bring problems back to IT.</p>\n<p>The day covered IT governance, sustainability, and what AI can and cannot do. Windiarta and I were invited as speakers, to explain how AI works and how Pupuk Indonesia puts it to work through PINTER, our internal AI platform. Windiarta opened with how a large language model works. I walked through the PINTER use cases already running in the company.</p>\n<figure>\n  <img src=\"/assets/the-model-is-not-the-platform/threads/02-llm-guesser.jpg\" alt=\"Windiarta speaking into a microphone in front of a slide that reads An LLM is a very good guesser. The author stands at the podium behind a laptop.\" loading=\"lazy\" />\n  <figcaption>Windiarta opened with how an LLM actually works.</figcaption>\n</figure><h2 id=\"the-question\">The question</h2>\n<p>After the use cases, one participant asked a question we hear often:</p>\n<p>&quot;Why do we have to go through PINTER? Why not just use Claude, or ChatGPT?&quot;</p>\n<p>It is a fair question. Those tools are good, and many people already use them. From the outside, PINTER can look like the same chat box with a company logo on it.</p>\n<h2 id=\"splitting-the-model-from-the-platform\">Splitting the model from the platform</h2>\n<p>I took this one. My answer started by splitting two things that usually get treated as one.</p>\n<p><strong>The model</strong> is the part that reads text and writes text. We do not need to build that ourselves, and we don&#39;t. PINTER can use models from providers that give real guarantees about privacy and data use, such as Google, Databricks, or Tencent.</p>\n<p><strong>The platform</strong> is everything around the model. Who is allowed to ask. What data the model can see. What gets logged. Where the answer goes. That part has to be ours.</p>\n<figure>\n  <img src=\"/assets/the-model-is-not-the-platform/threads/04-qr-pupuk-ai.jpg\" alt=\"The author speaking into a microphone on stage in front of a large screen showing a QR code and the text pupuk.ai, with Windiarta standing beside him.\" loading=\"lazy\" />\n  <figcaption>Walking through the PINTER use cases, with the pupuk.ai QR on screen.</figcaption>\n</figure><p>So the answer to &quot;why not Claude&quot; is: you can use a model like that. You just can&#39;t use it through a door the company doesn&#39;t control.</p>\n<h2 id=\"what-an-internal-platform-gives-us\">What an internal platform gives us</h2>\n<p>Here is what I listed for the room, in the order I think it matters most.</p>\n<ul>\n<li><strong>Traceability.</strong> Every request and every agent change is recorded, with who and when. If an answer causes a problem, we can find out what the model saw and what it said.</li>\n<li><strong>Data stays governed.</strong> What goes in stays inside our boundary. With a personal account, a pasted document leaves the building and we have no record of it.</li>\n<li><strong>Personal data is masked.</strong> The platform detects personal information and masks it before anything reaches a model.</li>\n<li><strong>Clear access by role.</strong> Access follows role and business unit, and it is checked on every request. When an agent searches documents, it only reads what that person is already allowed to read.</li>\n<li><strong>Integration with real systems.</strong> A public chat app cannot safely connect to SAP, or to the Excel files that hold sensitive production and finance numbers. An internal platform can, and that is where most of the useful work is.</li>\n</ul>\n<h2 id=\"what-it-looks-like-in-practice\">What it looks like in practice</h2>\n<p>After the explanation, the use cases made more sense, because each one depends on something on that list.</p>\n<p>The travel expense agent reads tickets, invoices, and receipts, extracts the details, and flags documents that look forged or edited. It only works because it can read claims inside the company and hand the result back to the people who approve them.</p>\n<p>Sentra AI Docs searches company documents by meaning instead of exact keywords. It is only safe because it respects document access. A staff member and a director asking the same question can get different answers, because they are allowed to see different files.</p>\n<p>AeGIS lets people ask questions about map and location data in plain language, so a planner does not need a GIS specialist for every question. Other agents already work with production data, risk reports, and leave balances.</p>\n<p>Every one of these would be a risk in a personal chat account. On the platform, each one has an owner, a log, and a permission check.</p>\n<figure>\n  <img src=\"/assets/the-model-is-not-the-platform/threads/01-close-up.jpg\" alt=\"The author in a dark blue shirt holding a handheld microphone and speaking, with Windiarta behind him in a grey shirt.\" loading=\"lazy\" />\n  <figcaption>On stage at IT Agent PKG.</figcaption>\n</figure><h2 id=\"why-it-has-to-be-governed\">Why it has to be governed</h2>\n<p>The participants will become IT agents. When a colleague in their unit asks &quot;can I just paste this into ChatGPT?&quot;, they are the ones who have to answer.</p>\n<p>So we wanted them to leave with a reason, not only a rule. The rules were already on the governance slides: approved tools only, no confidential data in prompts, check the facts, and a named person owns every output. The reason behind them is simple. A model is a very good guesser. It sounds sure even when it is wrong, and it does not know which data is sensitive. Something outside the model has to know who is asking, what they may see, and what happened afterwards.</p>\n<p>That is the platform&#39;s job, and it is why the platform has to be ours.</p>\n<h2 id=\"what-a-platform-does-not-solve\">What a platform does not solve</h2>\n<p>An internal platform has real costs, and they are worth saying out loud.</p>\n<ul>\n<li><strong>It is more work.</strong> An internal platform has to be built, run, and paid for. A public app is ready today.</li>\n<li><strong>It is slower to get new features.</strong> When a public tool ships something new, we have to decide if and how it fits our rules before anyone can use it.</li>\n<li><strong>It does not stop shadow AI on its own.</strong> If the platform is harder to use than a personal account, people will go back to the personal account. Governance only works if the governed path is also the easy path.</li>\n</ul>\n<p>That last point is the one we keep coming back to. Our job is to make PINTER the easiest place to do the work, not only the allowed one.</p>\n<h2 id=\"next\">Next</h2>\n<p>The IT agents are back in their units now, and they will likely hear the same question from their colleagues.</p>\n<p>If your company has made this decision too: where did you draw the line between the model you buy and the platform you own?</p>\n"
+    },
+    {
       "slug": "procurement-fgd-where-ai-should-stop",
       "title": "What a procurement workshop taught me about where AI should stop",
       "date": "2026-10-24",
