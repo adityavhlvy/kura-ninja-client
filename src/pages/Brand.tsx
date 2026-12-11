@@ -142,10 +142,10 @@ function NameMark({ part }: { part: Part | null }) {
       </mask>
       <g style={{ opacity: part ? 0.14 : 1, transition: "opacity 300ms" }}>
         <path d={MARK.zig} className="fill-ink" />
-        <path d={MARK.wave} fill="none" className="stroke-ink" strokeWidth={MARK.t} />
+        <path d={MARK.wave} fill="none" className="stroke-ink" strokeWidth={MARK.waveT} />
       </g>
       {strokes && <path d={MARK.zig} mask={`url(#${id})`} className="fill-sea" />}
-      {part === "wave" && <path d={MARK.wave} fill="none" className="stroke-sea" strokeWidth={MARK.t} />}
+      {part === "wave" && <path d={MARK.wave} fill="none" className="stroke-sea" strokeWidth={MARK.waveT} />}
     </svg>
   );
 }
@@ -203,7 +203,7 @@ const RULES: { guide: Guide; title: string; body: string }[] = [
   { guide: "grid", title: `Cap height H = ${H}`, body: "Every other measure comes from H and the golden ratio. 21 is a Fibonacci number, so the steps stay near whole units." },
   { guide: "box", title: "Golden box, φ : 1", body: `The mark is exactly φ·H wide, ${fix(B.w)} units. The angle is solved to make it so, not picked by eye.` },
   { guide: "angle", title: `One angle, ${ANGLE}`, body: "All five strokes lean the same way from the baseline. No stroke is adjusted on its own." },
-  { guide: "stroke", title: "Stroke t = H/φ⁵", body: `${fix(MARK.t)} units, one weight for the zigzag and the wave. The dashed line is the spine both are built on.` },
+  { guide: "stroke", title: "Stroke t = H/φ⁵", body: `${fix(MARK.t)} units for the zigzag. The wave is t/φ, ${fix(MARK.waveT)} units: at full weight it closes the counters below 48 px. The dashed line is the spine both are built on.` },
   { guide: "overshoot", title: "Overshoot o = t/4", body: "Points look shorter than flats, so every pointed turn passes the cap or base line a little. The two flat terminals sit exactly on the lines." },
   { guide: "wave", title: `Wave radius r = ${fix(MARK.r)}`, body: "Each turn of the spine is filleted with the largest radius that fits, so the arcs meet at every stroke's midpoint and the wave is made only of arcs." },
   { guide: "space", title: "Clear space H/φ²", body: `${fix(CLEAR)} units on every side, about a third of the height. Nothing else enters it, including the words.` },
@@ -233,7 +233,7 @@ function ConstructionSection() {
           >
             <g className="fill-ink" style={{ opacity: g && g !== "wave" && g !== "stroke" ? 0.25 : 0.92, transition: "opacity 250ms" }}>
               <path d={MARK.zig} />
-              <path d={MARK.wave} fill="none" className="stroke-ink" strokeWidth={MARK.t} />
+              <path d={MARK.wave} fill="none" className="stroke-ink" strokeWidth={MARK.waveT} />
             </g>
             <g className="stroke-mute" strokeWidth={0.04} style={{ opacity: g === "grid" ? 0.9 : 0.3, transition: "opacity 250ms" }}>
               {cols.map((u) => (
@@ -264,7 +264,7 @@ function ConstructionSection() {
                 {SPINE.slice(1, -1).map((p) => (
                   <circle key={p.x} cx={p.x} cy={p.y < H / 2 ? p.y + off : p.y - off} r={MARK.r} strokeDasharray="0.3 0.2" />
                 ))}
-                <path d={MARK.wave} strokeWidth={MARK.t} className="stroke-sea" />
+                <path d={MARK.wave} strokeWidth={MARK.waveT} className="stroke-sea" />
               </g>
               <rect
                 x={x0 - CLEAR}
@@ -516,7 +516,9 @@ const KIT: KitItem[] = [
     name: "Small mark",
     job: "ΛV alone, for anything under 48 px: inline icons, small avatars, watermarks in a corner.",
     files: [{ href: "/brand/mark-small.svg", label: "mark-small.svg" }],
-    preview: <StaticMark small className="h-14" />,
+    // h-10 = 40 px tall, about 37 px wide, so the sample sits inside its own
+    // range. h-14 was 52 px wide, where the full mark is the right choice.
+    preview: <StaticMark small className="h-10" />,
   },
   {
     name: "Favicon",
@@ -653,7 +655,7 @@ const DONTS: { note: string; mark: ReactNode }[] = [
     note: "Draw the wave alone. Without the sharp line it is a squiggle.",
     mark: (
       <svg viewBox={`${B.x} ${B.y} ${B.w} ${B.h}`} aria-hidden="true" className="w-[55%] overflow-visible">
-        <path d={MARK.wave} fill="none" className="stroke-ink" strokeWidth={MARK.t} />
+        <path d={MARK.wave} fill="none" className="stroke-ink" strokeWidth={MARK.waveT} />
       </svg>
     ),
   },

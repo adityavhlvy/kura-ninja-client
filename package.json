@@ -15,7 +15,7 @@
     "knip": "knip"
   },
   "dependencies": {
-    "@adityavhlvy/design-system": "github:adityavhlvy/design-system#v1.3.4",
+    "@adityavhlvy/design-system": "github:adityavhlvy/design-system#v1.5.0",
     "@vercel/analytics": "^2.0.1",
     "clsx": "^2.1.1",
     "cmdk": "^1.1.1",

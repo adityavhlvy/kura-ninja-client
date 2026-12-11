@@ -6,28 +6,39 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
+// The published package, same as the site: one version of the geometry for
+// both, and a sibling checkout is not required to build the kit.
 import { CLEAR, FAVICON, MARK, PHI, SMALL } from "@adityavhlvy/design-system";
+import tokens from "@adityavhlvy/design-system/tokens.json";
+import { WORDMARK } from "./lib/wordmark";
 
 const PUBLIC = join(dirname(fileURLToPath(import.meta.url)), "../public");
 const OUT = join(PUBLIC, "brand");
 mkdirSync(OUT, { recursive: true });
 
-const INK = "#121518";
-const INK_DARK = "#e7e9e4";
-const PAPER = "#eceee9";
-const PAPER_DARK = "#0e1113";
+// Colours come from the design system, never from this file: the guard in
+// check-layers.ts keeps hex out of pages, and the brand kit must follow the
+// same palette or the two drift apart.
+const { colors } = tokens;
+const INK = colors.light.ink;
+const INK_DARK = colors.dark.ink;
+const PAPER = colors.light.paper;
+const PAPER_DARK = colors.dark.paper;
+/** Construction guide only. Not part of the palette. */
 const GUIDE = "#8a908d";
 
 type Mark = typeof MARK;
 const { H } = MARK;
 const n = (v: number) => +v.toFixed(3);
+/** Same as `n` but precise: a scale of 0.0189 at three decimals drifts 0.4%. */
+const n6 = (v: number) => +v.toFixed(6);
 const viewBox = (m: Mark) => `${m.box.x} ${m.box.y} ${m.box.w} ${m.box.h}`;
 
 /** Mark as fill + stroke. `cls` swaps the colour attributes for classes, for themed files. */
 const paths = (m: Mark, ink: string, cls = false) => {
   const fill = cls ? `class="f"` : `fill="${ink}"`;
   const stroke = cls ? `class="s"` : `stroke="${ink}"`;
-  const wave = m.wave ? `<path ${stroke} fill="none" stroke-width="${n(m.t)}" d="${m.wave}"/>` : "";
+  const wave = m.wave ? `<path ${stroke} fill="none" stroke-width="${n(m.waveT)}" d="${m.wave}"/>` : "";
   return `<path ${fill} d="${m.zig}"/>${wave}`;
 };
 
@@ -77,26 +88,32 @@ write(
 
 // Lockups. Cap height of the words is H/φ, so the mark stands φ times taller
 // than the capitals. Baselines align. Gap to the mark is the clear space.
-// Text stays live, so it needs Archivo to render true. textLength pins the
-// width so a fallback font cannot overflow. Widths were measured in Chromium
-// at 100 px, Archivo 600, wdth 112, tracking −3%. Re-measure if the type changes.
-const ARCHIVO_CAP = 0.686;
+// The words are outlines from ./lib/wordmark.ts: a shared SVG must render the
+// same with or without Archivo installed. Text would fall back silently and
+// stretch under textLength. Observed advance differs from the old textLength
+// pin by under 0.5%, so the geometry does not move.
+const ARCHIVO_CAP = WORDMARK.cap / WORDMARK.upem;
 const FS = H / PHI / ARCHIVO_CAP;
-const words = (text: string, at100: number, x: number, ink: string) =>
-  `<text x="${n(x)}" y="${H}" fill="${ink}" font-family="Archivo, sans-serif" font-size="${n(FS)}" font-weight="600" letter-spacing="${n(-0.03 * FS)}" textLength="${n((at100 / 100) * FS)}" style="font-variation-settings:'wdth' 112">${text}</text>`;
-const WORDS = { handle: { text: "adityavhlvy", at100: 554 }, name: { text: "Aditya Vahlevy Nugraha", at100: 1178 } };
-const lockup = ({ text, at100 }: { text: string; at100: number }, ink: string) => {
+const TYPE_K = FS / WORDMARK.upem;
+type Word = keyof typeof WORDMARK.words;
+const lockup = (word: Word, ink: string) => {
+  const { advance, d, bbox } = WORDMARK.words[word];
   const x = MARK.box.x + MARK.box.w + CLEAR;
-  const w = MARK.box.w + CLEAR + (at100 / 100) * FS;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${MARK.box.x} ${MARK.box.y} ${n(w)} ${MARK.box.h}" width="${Math.round(w * 16)}" height="${Math.round(MARK.box.h * 16)}">
+  const w = MARK.box.w + CLEAR + advance * TYPE_K;
+  // Descenders (y, g) reach below the baseline the mark stands on. The mark box
+  // stops at its base, so grow the viewBox down to the lowest ink or the file
+  // clips the tails when rendered on its own.
+  const bottom = H + bbox[3] * TYPE_K;
+  const h = Math.max(MARK.box.y + MARK.box.h, bottom) - MARK.box.y;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${MARK.box.x} ${MARK.box.y} ${n(w)} ${n(h)}" width="${Math.round(w * 16)}" height="${Math.round(h * 16)}">
   ${paths(MARK, ink)}
-  ${words(text, at100, x, ink)}
+  <path fill="${ink}" d="${d}" transform="translate(${n(x)} ${n(H)}) scale(${n6(TYPE_K)})"/>
 </svg>
 `;
 };
-write("lockup.svg", lockup(WORDS.handle, INK));
-write("lockup-name.svg", lockup(WORDS.name, INK));
-write("lockup-name-dark.svg", lockup(WORDS.name, INK_DARK));
+write("lockup.svg", lockup("adityavhlvy", INK));
+write("lockup-name.svg", lockup("Aditya Vahlevy Nugraha", INK));
+write("lockup-name-dark.svg", lockup("Aditya Vahlevy Nugraha", INK_DARK));
 
 // Loader: a pen segment runs the line over a faint copy. It loops because
 // loading is a real, ongoing state. Holds still under reduced motion.
@@ -172,7 +189,16 @@ function construction(m: Mark, ox: number, oy: number, k: number, full: boolean)
     out.push(label(X(x1) + 48, Y(-m.o) - 6, "overshoot o = t/4"));
     out.push(label(X(m.spine[0].x) + m.t * k * 3.4, Y(H) - 10, `${m.angle.toFixed(1)}°`, INK));
   }
-  out.push(label(X(x0), Y(m.box.y) - (full ? 70 : 14), full ? `stroke t = H/φ⁵ = ${n(m.t)} · fillet r = ${n(m.r)}` : `ΛV · t = H/φ⁴ = ${n(m.t)}`, INK));
+  out.push(
+    label(
+      X(x0),
+      Y(m.box.y) - (full ? 70 : 14),
+      full
+        ? `stroke t = H/φ⁵ = ${n(m.t)} · wave t/φ = ${n(m.waveT)} · fillet r = ${n(m.r)}`
+        : `ΛV · t = H/φ⁴ = ${n(m.t)}`,
+      INK,
+    ),
+  );
   return out.join("");
 }
 
@@ -190,10 +216,11 @@ const BASE = 360;
 
 /** One row of every version on a given ground. */
 function versions(y: number, bg: string, ink: string, tag: string) {
-  const lock = (w: typeof WORDS.name, x: number, yy: number, px: number) => {
+  const lock = (word: Word, x: number, yy: number, px: number) => {
     const k = px / MARK.box.h;
     const tx = MARK.box.x + MARK.box.w + CLEAR;
-    return `<g transform="translate(${x} ${yy}) scale(${n(k)}) translate(${-MARK.box.x} ${-MARK.box.y})">${paths(MARK, ink)}${words(w.text, w.at100, tx, ink)}</g>`;
+    const { d } = WORDMARK.words[word];
+    return `<g transform="translate(${x} ${yy}) scale(${n(k)}) translate(${-MARK.box.x} ${-MARK.box.y})">${paths(MARK, ink)}<path fill="${ink}" d="${d}" transform="translate(${n(tx)} ${n(H)}) scale(${n6(TYPE_K)})"/></g>`;
   };
   const sizes = [16, 24, 32];
   const ladder = [192, 128, 96, 64, 48];
@@ -217,8 +244,8 @@ function versions(y: number, bg: string, ink: string, tag: string) {
   return `<rect x="0" y="${y}" width="${SHEET_W}" height="${ROW}" fill="${bg}"/>
   ${label(60, y + 40, tag, ink)}
   ${place(MARK, 60, y + 70, 160, ink)}
-  ${lock(WORDS.name, 300, y + 90, 56)}
-  ${lock(WORDS.handle, 1060, y + 100, 46)}
+  ${lock("Aditya Vahlevy Nugraha", 300, y + 90, 56)}
+  ${lock("adityavhlvy", 1060, y + 100, 46)}
   ${ladderSvg}${smallSvg}${fav}`;
 }
 
@@ -251,8 +278,8 @@ writeFileSync(
       background_color: PAPER,
       theme_color: PAPER_DARK,
       icons: [
-        { src: "/brand/icon-192.png", sizes: "192x192", type: "image/png" },
-        { src: "/brand/icon-512.png", sizes: "512x512", type: "image/png" },
+        { src: "/brand/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any maskable" },
+        { src: "/brand/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any maskable" },
         { src: "/brand/app-icon.svg", sizes: "any", type: "image/svg+xml" },
       ],
     },
@@ -267,8 +294,9 @@ if (spawnSync("magick", ["-version"]).status !== 0) {
   console.log("[brand] magick not found, PNGs skipped");
 } else {
   const png = (src: string, out: string, size: number) =>
-    magick(["-background", "none", "-density", "600", join(OUT, src), "-resize", `${size}x${size}`, out]) &&
-    console.log(`[brand] ${out.replace(PUBLIC, "")}`);
+    magick(
+      ["-background", "none", "-density", "600", join(OUT, src), "-resize", `${size}x${size}`, "-depth", "8", "-strip", out],
+    ) && console.log(`[brand] ${out.replace(PUBLIC, "")}`);
   png("app-icon.svg", join(PUBLIC, "apple-touch-icon.png"), 180);
   png("app-icon.svg", join(OUT, "icon-192.png"), 192);
   png("app-icon.svg", join(OUT, "icon-512.png"), 512);
