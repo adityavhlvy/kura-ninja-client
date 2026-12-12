@@ -12,7 +12,12 @@
     "og": "bun run scripts/build-og.ts",
     "typecheck": "tsc --noEmit",
     "lint": "eslint",
-    "knip": "knip"
+    "knip": "knip",
+    "figcraft": "bun run scripts/build-figcraft-vars.ts",
+    "design:json": "bun run scripts/build-design.ts",
+    "design": "bun run scripts/build-design-file.ts",
+    "layers": "bun run scripts/check-layers.ts",
+    "check": "bun run typecheck && bun run lint && bun run layers && bun run knip"
   },
   "dependencies": {
     "@adityavhlvy/design-system": "github:adityavhlvy/design-system#v1.5.0",

@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "links": [
+    {
+      "component": "Button/Primary",
+      "language": "react",
+      "importPath": "@adityavhlvy/design-system",
+      "name": "buttonClass",
+      "template": "<button className={buttonClass(\"primary\")}>Label</button>",
+      "source": "design-system/src/controls.ts",
+      "notes": "Primary action. One per view. Hover inverts to ink."
+    },
+    {
+      "component": "Button/Outline",
+      "language": "react",
+      "importPath": "@adityavhlvy/design-system",
+      "name": "buttonClass",
+      "template": "<button className={buttonClass(\"outline\")}>Label</button>",
+      "source": "design-system/src/controls.ts",
+      "notes": "Secondary action. Border is ink at 80%, not line."
+    },
+    {
+      "component": "Button/Inverse",
+      "language": "react",
+      "importPath": "@adityavhlvy/design-system",
+      "name": "buttonClass",
+      "template": "<button className={buttonClass(\"inverse\")}>Label</button>",
+      "source": "design-system/src/controls.ts",
+      "notes": "Only on the ink ground, where paper reads as the raised surface."
+    },
+    {
+      "component": "Chip/Active",
+      "language": "react",
+      "importPath": "@adityavhlvy/design-system",
+      "name": "chipClass",
+      "template": "<button className={chipClass(true)} aria-pressed>Label</button>",
+      "source": "design-system/src/controls.ts",
+      "notes": "Focus ring follows a visually hidden input when the chip wraps a label."
+    },
+    {
+      "component": "Chip/Idle",
+      "language": "react",
+      "importPath": "@adityavhlvy/design-system",
+      "name": "chipClass",
+      "template": "<button className={chipClass(false)} aria-pressed={false}>Label</button>",
+      "source": "design-system/src/controls.ts"
+    },
+    {
+      "component": "Field/Input",
+      "language": "react",
+      "importPath": "@adityavhlvy/design-system",
+      "name": "fieldClass",
+      "template": "<input className={fieldClass} />",
+      "source": "design-system/src/controls.ts",
+      "notes": "44 px tall, border mute, focus border sea. Textarea adds h-auto min-h-36 py-3."
+    },
+    {
+      "component": "Header",
+      "language": "react",
+      "importPath": "@adityavhlvy/design-system",
+      "name": "Header",
+      "template": "<Header activePath={pathname} onSearch={openMenu} renderLink={renderLink} />",
+      "source": "design-system/src/Header.tsx",
+      "notes": "The app supplies renderLink so the package stays router-free. cta={null} hides Hire me."
+    },
+    {
+      "component": "Footer",
+      "language": "react",
+      "importPath": "@adityavhlvy/design-system",
+      "name": "Footer",
+      "template": "<Footer profile={profile} channels={channels} renderLink={renderLink} />",
+      "source": "design-system/src/Footer.tsx",
+      "notes": "profile.colophon is the small print after the copyright line."
+    }
+  ]
+}

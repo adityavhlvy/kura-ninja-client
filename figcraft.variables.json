@@ -1,0 +1,725 @@
+{
+  "collections": [
+    {
+      "id": "VariableCollectionId:theme",
+      "name": "Theme",
+      "modes": [
+        {
+          "id": "VariableCollectionId:theme/mode1",
+          "name": "light"
+        },
+        {
+          "id": "VariableCollectionId:theme/mode2",
+          "name": "dark"
+        }
+      ]
+    }
+  ],
+  "variables": [
+    {
+      "id": "VariableID:1",
+      "name": "paper",
+      "collection": "VariableCollectionId:theme",
+      "resolvedType": "color",
+      "values": {
+        "VariableCollectionId:theme/mode1": {
+          "type": "color",
+          "value": {
+            "r": 0.9254901960784314,
+            "g": 0.9333333333333333,
+            "b": 0.9137254901960784,
+            "a": 1
+          }
+        },
+        "VariableCollectionId:theme/mode2": {
+          "type": "color",
+          "value": {
+            "r": 0.054901960784313725,
+            "g": 0.06666666666666667,
+            "b": 0.07450980392156863,
+            "a": 1
+          }
+        },
+        "light": {
+          "type": "color",
+          "value": {
+            "r": 0.9254901960784314,
+            "g": 0.9333333333333333,
+            "b": 0.9137254901960784,
+            "a": 1
+          }
+        },
+        "dark": {
+          "type": "color",
+          "value": {
+            "r": 0.054901960784313725,
+            "g": 0.06666666666666667,
+            "b": 0.07450980392156863,
+            "a": 1
+          }
+        }
+      },
+      "description": ""
+    },
+    {
+      "id": "VariableID:2",
+      "name": "sunk",
+      "collection": "VariableCollectionId:theme",
+      "resolvedType": "color",
+      "values": {
+        "VariableCollectionId:theme/mode1": {
+          "type": "color",
+          "value": {
+            "r": 0.8823529411764706,
+            "g": 0.8941176470588236,
+            "b": 0.8705882352941177,
+            "a": 1
+          }
+        },
+        "VariableCollectionId:theme/mode2": {
+          "type": "color",
+          "value": {
+            "r": 0.08627450980392157,
+            "g": 0.10588235294117647,
+            "b": 0.11764705882352941,
+            "a": 1
+          }
+        },
+        "light": {
+          "type": "color",
+          "value": {
+            "r": 0.8823529411764706,
+            "g": 0.8941176470588236,
+            "b": 0.8705882352941177,
+            "a": 1
+          }
+        },
+        "dark": {
+          "type": "color",
+          "value": {
+            "r": 0.08627450980392157,
+            "g": 0.10588235294117647,
+            "b": 0.11764705882352941,
+            "a": 1
+          }
+        }
+      },
+      "description": ""
+    },
+    {
+      "id": "VariableID:3",
+      "name": "ink",
+      "collection": "VariableCollectionId:theme",
+      "resolvedType": "color",
+      "values": {
+        "VariableCollectionId:theme/mode1": {
+          "type": "color",
+          "value": {
+            "r": 0.07058823529411765,
+            "g": 0.08235294117647059,
+            "b": 0.09411764705882353,
+            "a": 1
+          }
+        },
+        "VariableCollectionId:theme/mode2": {
+          "type": "color",
+          "value": {
+            "r": 0.9058823529411765,
+            "g": 0.9137254901960784,
+            "b": 0.8941176470588236,
+            "a": 1
+          }
+        },
+        "light": {
+          "type": "color",
+          "value": {
+            "r": 0.07058823529411765,
+            "g": 0.08235294117647059,
+            "b": 0.09411764705882353,
+            "a": 1
+          }
+        },
+        "dark": {
+          "type": "color",
+          "value": {
+            "r": 0.9058823529411765,
+            "g": 0.9137254901960784,
+            "b": 0.8941176470588236,
+            "a": 1
+          }
+        }
+      },
+      "description": ""
+    },
+    {
+      "id": "VariableID:4",
+      "name": "mute",
+      "collection": "VariableCollectionId:theme",
+      "resolvedType": "color",
+      "values": {
+        "VariableCollectionId:theme/mode1": {
+          "type": "color",
+          "value": {
+            "r": 0.2901960784313726,
+            "g": 0.3137254901960784,
+            "b": 0.34509803921568627,
+            "a": 1
+          }
+        },
+        "VariableCollectionId:theme/mode2": {
+          "type": "color",
+          "value": {
+            "r": 0.6039215686274509,
+            "g": 0.6313725490196078,
+            "b": 0.6078431372549019,
+            "a": 1
+          }
+        },
+        "light": {
+          "type": "color",
+          "value": {
+            "r": 0.2901960784313726,
+            "g": 0.3137254901960784,
+            "b": 0.34509803921568627,
+            "a": 1
+          }
+        },
+        "dark": {
+          "type": "color",
+          "value": {
+            "r": 0.6039215686274509,
+            "g": 0.6313725490196078,
+            "b": 0.6078431372549019,
+            "a": 1
+          }
+        }
+      },
+      "description": ""
+    },
+    {
+      "id": "VariableID:5",
+      "name": "line",
+      "collection": "VariableCollectionId:theme",
+      "resolvedType": "color",
+      "values": {
+        "VariableCollectionId:theme/mode1": {
+          "type": "color",
+          "value": {
+            "r": 0.7764705882352941,
+            "g": 0.796078431372549,
+            "b": 0.7647058823529411,
+            "a": 1
+          }
+        },
+        "VariableCollectionId:theme/mode2": {
+          "type": "color",
+          "value": {
+            "r": 0.1568627450980392,
+            "g": 0.18823529411764706,
+            "b": 0.20392156862745098,
+            "a": 1
+          }
+        },
+        "light": {
+          "type": "color",
+          "value": {
+            "r": 0.7764705882352941,
+            "g": 0.796078431372549,
+            "b": 0.7647058823529411,
+            "a": 1
+          }
+        },
+        "dark": {
+          "type": "color",
+          "value": {
+            "r": 0.1568627450980392,
+            "g": 0.18823529411764706,
+            "b": 0.20392156862745098,
+            "a": 1
+          }
+        }
+      },
+      "description": ""
+    },
+    {
+      "id": "VariableID:6",
+      "name": "sea",
+      "collection": "VariableCollectionId:theme",
+      "resolvedType": "color",
+      "values": {
+        "VariableCollectionId:theme/mode1": {
+          "type": "color",
+          "value": {
+            "r": 0.12156862745098039,
+            "g": 0.24705882352941178,
+            "b": 0.8196078431372549,
+            "a": 1
+          }
+        },
+        "VariableCollectionId:theme/mode2": {
+          "type": "color",
+          "value": {
+            "r": 0.5019607843137255,
+            "g": 0.596078431372549,
+            "b": 1,
+            "a": 1
+          }
+        },
+        "light": {
+          "type": "color",
+          "value": {
+            "r": 0.12156862745098039,
+            "g": 0.24705882352941178,
+            "b": 0.8196078431372549,
+            "a": 1
+          }
+        },
+        "dark": {
+          "type": "color",
+          "value": {
+            "r": 0.5019607843137255,
+            "g": 0.596078431372549,
+            "b": 1,
+            "a": 1
+          }
+        }
+      },
+      "description": ""
+    },
+    {
+      "id": "VariableID:7",
+      "name": "on-sea",
+      "collection": "VariableCollectionId:theme",
+      "resolvedType": "color",
+      "values": {
+        "VariableCollectionId:theme/mode1": {
+          "type": "color",
+          "value": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+          }
+        },
+        "VariableCollectionId:theme/mode2": {
+          "type": "color",
+          "value": {
+            "r": 0.054901960784313725,
+            "g": 0.06666666666666667,
+            "b": 0.07450980392156863,
+            "a": 1
+          }
+        },
+        "light": {
+          "type": "color",
+          "value": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+          }
+        },
+        "dark": {
+          "type": "color",
+          "value": {
+            "r": 0.054901960784313725,
+            "g": 0.06666666666666667,
+            "b": 0.07450980392156863,
+            "a": 1
+          }
+        }
+      },
+      "description": ""
+    },
+    {
+      "id": "VariableID:8",
+      "name": "land-a",
+      "collection": "VariableCollectionId:theme",
+      "resolvedType": "color",
+      "values": {
+        "VariableCollectionId:theme/mode1": {
+          "type": "color",
+          "value": {
+            "r": 0.16862745098039217,
+            "g": 0.19215686274509805,
+            "b": 0.21568627450980393,
+            "a": 1
+          }
+        },
+        "VariableCollectionId:theme/mode2": {
+          "type": "color",
+          "value": {
+            "r": 0.8313725490196079,
+            "g": 0.8470588235294118,
+            "b": 0.8235294117647058,
+            "a": 1
+          }
+        },
+        "light": {
+          "type": "color",
+          "value": {
+            "r": 0.16862745098039217,
+            "g": 0.19215686274509805,
+            "b": 0.21568627450980393,
+            "a": 1
+          }
+        },
+        "dark": {
+          "type": "color",
+          "value": {
+            "r": 0.8313725490196079,
+            "g": 0.8470588235294118,
+            "b": 0.8235294117647058,
+            "a": 1
+          }
+        }
+      },
+      "description": ""
+    },
+    {
+      "id": "VariableID:9",
+      "name": "land-b",
+      "collection": "VariableCollectionId:theme",
+      "resolvedType": "color",
+      "values": {
+        "VariableCollectionId:theme/mode1": {
+          "type": "color",
+          "value": {
+            "r": 0.3215686274509804,
+            "g": 0.34901960784313724,
+            "b": 0.3803921568627451,
+            "a": 1
+          }
+        },
+        "VariableCollectionId:theme/mode2": {
+          "type": "color",
+          "value": {
+            "r": 0.6392156862745098,
+            "g": 0.6666666666666666,
+            "b": 0.6431372549019608,
+            "a": 1
+          }
+        },
+        "light": {
+          "type": "color",
+          "value": {
+            "r": 0.3215686274509804,
+            "g": 0.34901960784313724,
+            "b": 0.3803921568627451,
+            "a": 1
+          }
+        },
+        "dark": {
+          "type": "color",
+          "value": {
+            "r": 0.6392156862745098,
+            "g": 0.6666666666666666,
+            "b": 0.6431372549019608,
+            "a": 1
+          }
+        }
+      },
+      "description": ""
+    },
+    {
+      "id": "VariableID:10",
+      "name": "land-c",
+      "collection": "VariableCollectionId:theme",
+      "resolvedType": "color",
+      "values": {
+        "VariableCollectionId:theme/mode1": {
+          "type": "color",
+          "value": {
+            "r": 0.49019607843137253,
+            "g": 0.5176470588235295,
+            "b": 0.5450980392156862,
+            "a": 1
+          }
+        },
+        "VariableCollectionId:theme/mode2": {
+          "type": "color",
+          "value": {
+            "r": 0.45098039215686275,
+            "g": 0.4823529411764706,
+            "b": 0.4627450980392157,
+            "a": 1
+          }
+        },
+        "light": {
+          "type": "color",
+          "value": {
+            "r": 0.49019607843137253,
+            "g": 0.5176470588235295,
+            "b": 0.5450980392156862,
+            "a": 1
+          }
+        },
+        "dark": {
+          "type": "color",
+          "value": {
+            "r": 0.45098039215686275,
+            "g": 0.4823529411764706,
+            "b": 0.4627450980392157,
+            "a": 1
+          }
+        }
+      },
+      "description": ""
+    },
+    {
+      "id": "VariableID:11",
+      "name": "space-4",
+      "collection": "VariableCollectionId:theme",
+      "resolvedType": "number",
+      "values": {
+        "VariableCollectionId:theme/mode1": {
+          "type": "number",
+          "value": 4
+        },
+        "VariableCollectionId:theme/mode2": {
+          "type": "number",
+          "value": 4
+        }
+      },
+      "description": ""
+    },
+    {
+      "id": "VariableID:12",
+      "name": "space-8",
+      "collection": "VariableCollectionId:theme",
+      "resolvedType": "number",
+      "values": {
+        "VariableCollectionId:theme/mode1": {
+          "type": "number",
+          "value": 8
+        },
+        "VariableCollectionId:theme/mode2": {
+          "type": "number",
+          "value": 8
+        }
+      },
+      "description": ""
+    },
+    {
+      "id": "VariableID:13",
+      "name": "space-12",
+      "collection": "VariableCollectionId:theme",
+      "resolvedType": "number",
+      "values": {
+        "VariableCollectionId:theme/mode1": {
+          "type": "number",
+          "value": 12
+        },
+        "VariableCollectionId:theme/mode2": {
+          "type": "number",
+          "value": 12
+        }
+      },
+      "description": ""
+    },
+    {
+      "id": "VariableID:14",
+      "name": "space-16",
+      "collection": "VariableCollectionId:theme",
+      "resolvedType": "number",
+      "values": {
+        "VariableCollectionId:theme/mode1": {
+          "type": "number",
+          "value": 16
+        },
+        "VariableCollectionId:theme/mode2": {
+          "type": "number",
+          "value": 16
+        }
+      },
+      "description": ""
+    },
+    {
+      "id": "VariableID:15",
+      "name": "space-24",
+      "collection": "VariableCollectionId:theme",
+      "resolvedType": "number",
+      "values": {
+        "VariableCollectionId:theme/mode1": {
+          "type": "number",
+          "value": 24
+        },
+        "VariableCollectionId:theme/mode2": {
+          "type": "number",
+          "value": 24
+        }
+      },
+      "description": ""
+    },
+    {
+      "id": "VariableID:16",
+      "name": "space-32",
+      "collection": "VariableCollectionId:theme",
+      "resolvedType": "number",
+      "values": {
+        "VariableCollectionId:theme/mode1": {
+          "type": "number",
+          "value": 32
+        },
+        "VariableCollectionId:theme/mode2": {
+          "type": "number",
+          "value": 32
+        }
+      },
+      "description": ""
+    },
+    {
+      "id": "VariableID:17",
+      "name": "space-48",
+      "collection": "VariableCollectionId:theme",
+      "resolvedType": "number",
+      "values": {
+        "VariableCollectionId:theme/mode1": {
+          "type": "number",
+          "value": 48
+        },
+        "VariableCollectionId:theme/mode2": {
+          "type": "number",
+          "value": 48
+        }
+      },
+      "description": ""
+    },
+    {
+      "id": "VariableID:18",
+      "name": "space-64",
+      "collection": "VariableCollectionId:theme",
+      "resolvedType": "number",
+      "values": {
+        "VariableCollectionId:theme/mode1": {
+          "type": "number",
+          "value": 64
+        },
+        "VariableCollectionId:theme/mode2": {
+          "type": "number",
+          "value": 64
+        }
+      },
+      "description": ""
+    },
+    {
+      "id": "VariableID:19",
+      "name": "space-96",
+      "collection": "VariableCollectionId:theme",
+      "resolvedType": "number",
+      "values": {
+        "VariableCollectionId:theme/mode1": {
+          "type": "number",
+          "value": 96
+        },
+        "VariableCollectionId:theme/mode2": {
+          "type": "number",
+          "value": 96
+        }
+      },
+      "description": ""
+    },
+    {
+      "id": "VariableID:20",
+      "name": "control-sm",
+      "collection": "VariableCollectionId:theme",
+      "resolvedType": "number",
+      "values": {
+        "VariableCollectionId:theme/mode1": {
+          "type": "number",
+          "value": 44
+        },
+        "VariableCollectionId:theme/mode2": {
+          "type": "number",
+          "value": 44
+        }
+      },
+      "description": ""
+    },
+    {
+      "id": "VariableID:21",
+      "name": "control-md",
+      "collection": "VariableCollectionId:theme",
+      "resolvedType": "number",
+      "values": {
+        "VariableCollectionId:theme/mode1": {
+          "type": "number",
+          "value": 44
+        },
+        "VariableCollectionId:theme/mode2": {
+          "type": "number",
+          "value": 44
+        }
+      },
+      "description": ""
+    },
+    {
+      "id": "VariableID:22",
+      "name": "radius",
+      "collection": "VariableCollectionId:theme",
+      "resolvedType": "number",
+      "values": {
+        "VariableCollectionId:theme/mode1": {
+          "type": "number",
+          "value": 0
+        },
+        "VariableCollectionId:theme/mode2": {
+          "type": "number",
+          "value": 0
+        }
+      },
+      "description": ""
+    },
+    {
+      "id": "VariableID:23",
+      "name": "font-sans",
+      "collection": "VariableCollectionId:theme",
+      "resolvedType": "string",
+      "values": {
+        "VariableCollectionId:theme/mode1": {
+          "type": "string",
+          "value": "Archivo"
+        },
+        "VariableCollectionId:theme/mode2": {
+          "type": "string",
+          "value": "Archivo"
+        }
+      },
+      "description": ""
+    },
+    {
+      "id": "VariableID:24",
+      "name": "font-mono",
+      "collection": "VariableCollectionId:theme",
+      "resolvedType": "string",
+      "values": {
+        "VariableCollectionId:theme/mode1": {
+          "type": "string",
+          "value": "IBM Plex Mono"
+        },
+        "VariableCollectionId:theme/mode2": {
+          "type": "string",
+          "value": "IBM Plex Mono"
+        }
+      },
+      "description": ""
+    },
+    {
+      "id": "VariableID:25",
+      "name": "font-hand",
+      "collection": "VariableCollectionId:theme",
+      "resolvedType": "string",
+      "values": {
+        "VariableCollectionId:theme/mode1": {
+          "type": "string",
+          "value": "Caveat"
+        },
+        "VariableCollectionId:theme/mode2": {
+          "type": "string",
+          "value": "Caveat"
+        }
+      },
+      "description": ""
+    }
+  ]
+}

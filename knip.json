@@ -4,9 +4,13 @@
     "-lintignore"
   ],
   "ignoreBinaries": [
-    "magick"
+    "magick",
+    "identify"
   ],
-  "ignore": [
-    "src/**/*.check.ts"
+  "entry": [
+    "scripts/*.ts",
+    "scripts/lib/*.ts",
+    "src/**/*.tsx",
+    "src/**/*.ts"
   ]
 }
