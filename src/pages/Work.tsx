@@ -5,6 +5,7 @@ import { chipClass, fieldClass } from "@/components/button";
 import clsx from "clsx";
 import { flagships, projects, shortTitle, statusLabel, type Project } from "@/data/portfolio";
 import { PageIntro } from "@/components/PageIntro";
+import { CardMedia } from "@/components/Card";
 import { AutoVideo } from "@/components/AutoVideo";
 import { ease } from "@/components/Reveal";
 import { useTitle } from "@/lib/useTitle";
@@ -24,16 +25,16 @@ const TOOLS = Object.entries(
 const media =
   "w-full object-cover object-top transition-transform duration-700 ease-out-quint group-hover:scale-[1.03]";
 
-function Card({ project, wide }: { project: Project; wide: boolean }) {
+function ProjectCard({ project, wide }: { project: Project; wide: boolean }) {
   return (
     <Link to={`/projects/${project.slug}`} className="group block">
-      <div className="relative overflow-hidden border border-line bg-sunk">
+      <CardMedia ratio={wide ? "aspect-[4/3] md:aspect-[21/9]" : "aspect-[4/3]"} className="border">
         {project.video ? (
           <AutoVideo
             src={project.video}
             poster={project.image}
             aria-label={`${project.title}, product video`}
-            className={clsx(media, wide ? "aspect-[4/3] md:aspect-[21/9]" : "aspect-[4/3]")}
+            className={clsx(media, "size-full object-cover")}
           />
         ) : (
           <img
@@ -41,10 +42,10 @@ function Card({ project, wide }: { project: Project; wide: boolean }) {
             alt={`${project.title}, main screen`}
             loading="lazy"
             decoding="async"
-            className={clsx(media, wide ? "aspect-[4/3] md:aspect-[21/9]" : "aspect-[4/3]")}
+            className={clsx(media, "size-full object-cover")}
           />
         )}
-      </div>
+      </CardMedia>
       <div className="mt-4 flex items-baseline justify-between gap-4">
         <h2 className="text-xl font-semibold tracking-tight transition-colors group-hover:text-sea">
           {shortTitle(project)}
@@ -75,10 +76,11 @@ export default function Work() {
 
   return (
     <>
-      <PageIntro title="Work">
-        {projects.length} projects, from enterprise platforms at Pupuk Indonesia to research on satellite imagery and
-        small things built for fun.
-      </PageIntro>
+      <PageIntro
+        kicker="Work"
+        title="Work"
+        lede={`${projects.length} projects, from enterprise platforms at Pupuk Indonesia to research on satellite imagery and small things built for fun.`}
+      />
 
       <div className={wrap}>
         <div className="flex flex-col gap-5 border-y border-line py-5 lg:flex-row lg:items-center">
@@ -131,7 +133,7 @@ export default function Work() {
                   transition={{ duration: 0.5, ease }}
                   className={clsx(wide && "md:col-span-2")}
                 >
-                  <Card project={p} wide={wide} />
+                  <ProjectCard project={p} wide={wide} />
                 </motion.li>
               );
             })}

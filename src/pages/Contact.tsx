@@ -9,9 +9,11 @@ export default function Contact() {
   useTitle("Contact");
   return (
     <>
-      <PageIntro title="Say hello">
-        Email reaches me directly. There is no form here. The button opens your own mail app.
-      </PageIntro>
+      <PageIntro
+        kicker="Contact"
+        title="Say hello"
+        lede="Email reaches me directly. There is no form here. The button opens your own mail app."
+      />
 
       <div className={`${wrap} pb-28 md:pb-40`}>
         <Reveal>

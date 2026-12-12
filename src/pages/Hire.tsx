@@ -121,19 +121,26 @@ function Brief() {
   );
 }
 
+/** The one status badge on the site. It is a claim, so it sits at the title, not in body copy. */
+function Availability() {
+  return (
+    <span className="label inline-flex items-center gap-2 border border-line px-3 py-2 text-ink uppercase">
+      <span aria-hidden="true" className="size-1.5 animate-pulse rounded-full bg-sea" />
+      Open for a few side projects
+    </span>
+  );
+}
+
 export default function Hire() {
   useTitle("Hire me");
   return (
     <>
-      <PageIntro title="Work with me">
-        <span className="mb-4 inline-flex items-center gap-2 bg-sunk px-3 py-1 text-sm font-medium text-ink">
-          <span aria-hidden="true" className="size-2 animate-pulse rounded-full bg-sea" />
-          Open for a few side projects
-        </span>
-        <br />
-        I take on freelance work alongside my role at Pupuk Indonesia: AI agents, maps, and full-stack apps. Pricing depends on
-        scope, so tell me about the project and we start from there.
-      </PageIntro>
+      <PageIntro
+        kicker="Hire"
+        title="Work with me"
+        lede="I take on freelance work alongside my role at Pupuk Indonesia: AI agents, maps, and full-stack apps. Pricing depends on scope, so tell me about the project and we start from there."
+        aside={<Availability />}
+      />
 
       <section aria-labelledby="services-title" className={`${wrap} pb-20`}>
         <h2 id="services-title" className="sr-only">

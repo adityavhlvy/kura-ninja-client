@@ -10,9 +10,12 @@ export default function Blog() {
 
   return (
     <>
-      <PageIntro title="Blog">
-        Longer notes on the systems I build: how they work, the trade-offs I picked, and what I would change.
-      </PageIntro>
+      <PageIntro
+        kicker="Blog"
+        title="Blog"
+        lede="Longer notes on the systems I build: how they work, the trade-offs I picked, and what I would change."
+        aside={<span className="label">{posts.length} posts</span>}
+      />
 
       <div className={`${wrap} pb-10`}>
         {posts.length === 0 ? (

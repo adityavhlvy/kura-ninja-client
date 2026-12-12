@@ -27,12 +27,14 @@ export default function Credentials() {
 
   return (
     <>
-      <PageIntro title="Credentials">
-        {certificationCount} certificates from {issuers.size} issuers, grouped by what they cover.
-      </PageIntro>
+      <PageIntro
+        kicker="Credentials"
+        title="Credentials"
+        lede={`${certificationCount} certificates from ${issuers.size} issuers, grouped by what they cover.`}
+      />
 
       <div className={`${wrap} pb-28 md:pb-40`}>
-        <div role="tablist" aria-label="Credential categories" onKeyDown={onKey} className="flex gap-1 overflow-x-auto border-b border-line">
+        <div role="tablist" aria-label="Credential categories" onKeyDown={onKey} className="flex gap-1 overflow-x-auto border-b border-line [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {certifications.map((g, i) => (
             <button
               key={g.category}
