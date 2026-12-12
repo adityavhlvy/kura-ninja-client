@@ -34,6 +34,16 @@ export interface Project {
   fiveWOneH?: Record<"who" | "what" | "when" | "where" | "why" | "how", string>;
   problemChangeResult?: { problem: string; change: string; result: string }[];
   beforeAfter?: { measure: string; before: string; after: string; evidence?: string }[];
+  audit2026?: {
+    findings: number;
+    fixed: number;
+    deferredWithReason: number;
+    window: string;
+    measured: { measure: string; before: string; after: string; evidence?: string }[];
+    corrections: string[];
+    notMeasured: string[];
+    knownOpen: string[];
+  };
   keyDecisions?: { decision: string; explanation: string }[];
   evidenceCommits?: string[];
   readiness?: { tests: number; docs: number; quality: number };

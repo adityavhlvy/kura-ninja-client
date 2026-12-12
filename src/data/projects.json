@@ -185,6 +185,77 @@
         "tests": 80,
         "docs": 75,
         "quality": 85
+      },
+      "audit2026": {
+        "findings": 63,
+        "fixed": 48,
+        "deferredWithReason": 15,
+        "window": "December 2026, read-only review across backend and frontend, then fixes shipped to dev, staging, and production",
+        "measured": [
+          {
+            "measure": "Terms of service token, dev to production",
+            "before": "Accepted, HTTP 200 as a level 1 user",
+            "after": "Rejected, HTTP 401",
+            "evidence": "distinct SECRET_KEY per environment; secret versions dev v18, staging v11, prod v17"
+          },
+          {
+            "measure": "Turn reaper query on production messages (123,336 rows)",
+            "before": "Sequential scan, 26.69 ms, 12,590 buffers",
+            "after": "Index scan, 0.057 ms, 1 buffer",
+            "evidence": "alembic c3a9e5d1f740, EXPLAIN ANALYZE on the production database"
+          },
+          {
+            "measure": "SQL statements for one conversation read",
+            "before": "49",
+            "after": "1",
+            "evidence": "raiseload on the eager relations, counted at before_cursor_execute"
+          },
+          {
+            "measure": "Frontend scripts loaded on first paint",
+            "before": "1.90 MB gzip",
+            "after": "1.30 MB gzip, minus 32 percent",
+            "evidence": "jspdf, echarts and flint-chart moved behind dynamic import"
+          },
+          {
+            "measure": "Render passes for 40 trace events",
+            "before": "41",
+            "after": "2",
+            "evidence": "coalesced trace updates"
+          },
+          {
+            "measure": "Attachments resolved before the first token, 5 items",
+            "before": "1.01 s",
+            "after": "0.21 s",
+            "evidence": "concurrent resolution instead of sequential"
+          },
+          {
+            "measure": "Out of band request to internal hosts",
+            "before": "Reachable, a level 2 user registered a server pointing at the cloud metadata address",
+            "after": "Blocked by a shared URL guard on every outbound path",
+            "evidence": "shared/url_guard.py, tests/test_outbound_url_guard.py"
+          },
+          {
+            "measure": "Production MCP, integration and tool hosts that would break",
+            "before": "Not checked",
+            "after": "Zero private hosts on production and staging",
+            "evidence": "read-only query against both databases before rollout"
+          }
+        ],
+        "corrections": [
+          "Latency before and after deploy on the development server, 8.65 s to 3.40 s time to first token, is written off as unreliable. Three samples, different prompts, different hours, and no controlled comparison on the same server.",
+          "Request count falls on the status read, but the last measurement was one production request, so no end to end percentile exists.",
+          "Stream buffer bounds were added without evidence that the buffer ever grew. Correctness guard, not a measured win."
+        ],
+        "notMeasured": [
+          "Time to first token and tokens per second against production, before and after. The benchmark script exists and runs, but no controlled A/B was executed.",
+          "Visual smoke of every screen under the new iframe content security policy.",
+          "Whether Electron fuses change packaging, which needs the desktop packaging job.",
+          "Cloud SQL max_connections against the configured pool ceiling."
+        ],
+        "knownOpen": [
+          "Service account key rotation. The account used for the work lacked iam.serviceAccountKeys.create; the owner of the service account has to issue the new key.",
+          "Refresh token revocation, share code entropy (41 bits), and a rate limiter that lives in process memory."
+        ]
       }
     },
     {
@@ -192,7 +263,7 @@
       "title": "AeGIS Module Atlas",
       "logo": "/assets/aegis-atlas/logo/logo-aegis-atlas-dark.svg",
       "logoLight": "/assets/aegis-atlas/logo/logo-aegis-atlas-light.svg",
-      "description": "Fertilizer demand planning map for Pupuk Indonesia. Planners edit dosage and planting stage inputs and see demand recalculated in the browser, next to the GeoMind AI assistant.",
+      "description": "Fertilizer demand planning map for Pupuk Indonesia across 34 provinces. Planners edit dosage and planting stage inputs and see demand recalculated in the browser, next to the GeoMind AI assistant.",
       "techStack": [
         "React 19",
         "OpenLayers",
@@ -341,7 +412,7 @@
       "title": "NEXUS (Arca, Delta & Vista)",
       "logo": "/assets/nexus/logo/nexus-logo.svg",
       "logoLight": "/assets/nexus/logo/nexus-logo-light.svg",
-      "description": "Logistics platform for Pupuk Indonesia's fertilizer distribution. Delta manages carrier contracts and freight tariffs, Vista simulates routes on a Neo4j graph, and Arca monitors warehouse and kiosk stock.",
+      "description": "Logistics platform for Pupuk Indonesia's fertilizer distribution. Delta manages carrier contracts and freight tariffs, Vista simulates routes on a Neo4j graph, and Arca monitors stock in 122 warehouses and their kiosks.",
       "techStack": [
         "React 19",
         "TypeScript",
@@ -402,8 +473,9 @@
         "Built BBM fuel parameter alignment and freight adjustment simulation (c3d3f61, a32852d).",
         "Added configurable contract expiry alert thresholds (925aee5).",
         "Ported the Arca stock dashboard and added the global auth module, with another engineer contributing (dab13dc).",
-        "Built the route optimizer service on top of the Neo4j graph and extended the Cypher route search.",
-        "Moved UI primitives into a shared package and added the pytest suite (93c92fc, c8ba061)."
+        "Built the route optimizer service on top of the Neo4j graph and extended the Cypher route search (32a6831, c9ba58f).",
+        "Moved UI primitives into a shared package and added the pytest suite (93c92fc, c8ba061).",
+        "Split contract tariffs into 13 modular tables with automatic backfill (d1b8a16, c7ffd01), and reshaped the tariff workbook into 13 modular sheets (f1615a5)."
       ],
       "notMeasured": [
         "Route optimizer latency.",

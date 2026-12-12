@@ -6,15 +6,20 @@ import { Reveal, RiseWords } from "@/components/Reveal";
 import { Roll } from "@/components/Roll";
 import { buttonClass } from "@/components/button";
 import { CLEAR, FAVICON, MARK, PHI } from "@/lib/avnMark";
+import { tokenValue, type Theme as TokensTheme } from "@/lib/tokens";
 import { useTitle } from "@/lib/useTitle";
 import { wrap } from "@/lib/wrap";
 
 const { H, box: B, spine: SPINE } = MARK;
 const ANGLE = `${MARK.angle.toFixed(1)}°`;
 const fix = (v: number, d = 2) => v.toFixed(d);
-/** Fixed grounds for the light and dark tests, so they hold in either site theme. */
-const LIGHT = "bg-[#eceee9] text-[#121518]";
-const DARK = "bg-[#0e1113] text-[#e7e9e4]";
+/**
+ * Fixed grounds for the light and dark tests, so a mark sample holds whichever
+ * site theme the reader picked. `data-theme` is the only way to pin a palette:
+ * the tokens swap underneath it. No hex literal enters this file.
+ */
+const LIGHT = { theme: "light" as const, className: "bg-paper text-ink" };
+const DARK = { theme: "dark" as const, className: "bg-paper text-ink" };
 
 /* ------------------------------------------------------------------ */
 /* Shared bits                                                         */
@@ -48,7 +53,8 @@ function useReplay(ms: number) {
   return [on, play] as const;
 }
 
-function CopyHex({ hex, theme }: { hex: string; theme: string }) {
+/** Copies a token's value in one theme, read from the design system's tokens.json. */
+function CopyHex({ token, theme }: { token: string; theme: string }) {
   const [done, setDone] = useState(false);
   useEffect(() => {
     if (!done) return;
@@ -58,12 +64,16 @@ function CopyHex({ hex, theme }: { hex: string; theme: string }) {
   return (
     <button
       type="button"
-      onClick={() => navigator.clipboard?.writeText(hex).then(() => setDone(true))}
+      onClick={() =>
+        navigator.clipboard
+          ?.writeText(tokenValue(token, theme.toLowerCase() as TokensTheme))
+          .then(() => setDone(true))
+      }
       className="group flex w-full items-center justify-between border-b border-line py-2.5 text-left font-mono text-sm transition-colors hover:text-sea"
-      aria-label={`Copy ${theme} value ${hex}`}
+      aria-label={`Copy the ${theme.toLowerCase()} value of ${token}`}
     >
       <span>
-        <span className="text-mute">{theme}</span> {hex}
+        <span className="text-mute">{theme}</span> {tokenValue(token, theme.toLowerCase() as TokensTheme)}
       </span>
       <span aria-live="polite" className="flex items-center gap-1.5 text-xs text-mute group-hover:text-sea">
         {done ? (
@@ -136,6 +146,8 @@ function NameMark({ part }: { part: Part | null }) {
   return (
     <svg viewBox={`${B.x - 1} ${B.y - 1} ${B.w + 2} ${B.h + 2}`} aria-hidden="true" className="w-full overflow-visible">
       <mask id={id} maskUnits="userSpaceOnUse">
+        {/* #fff is an alpha mask, not a colour on the page: it only decides
+            what the mask keeps. A token would invert the mask in dark mode. */}
         {strokes && (
           <path d={polyline(active.from, active.to)} fill="none" stroke="#fff" strokeWidth={MARK.t * 4} strokeLinejoin="miter" />
         )}
@@ -329,9 +341,9 @@ function ConstructionSection() {
 const LADDER = [192, 96, 48];
 const SMALL_LADDER = [32, 24];
 
-function SizeRow({ ground, label }: { ground: string; label: string }) {
+function SizeRow({ ground, label }: { ground: { theme: "light" | "dark"; className: string }; label: string }) {
   return (
-    <div className={clsx(ground, "p-8 md:p-12")}>
+    <div data-theme={ground.theme} className={clsx(ground.className, "p-8 md:p-12")}>
       <p className="mb-8 font-mono text-xs opacity-60">{label}</p>
       <div className="flex flex-wrap items-end gap-x-10 gap-y-8">
         {LADDER.map((w) => (
@@ -382,8 +394,6 @@ const COLOURS = [
     name: "Ink",
     token: "--ink",
     swatch: "bg-ink",
-    light: "#121518",
-    dark: "#e7e9e4",
     contrast: "15.7 : 1 on paper",
     body: "The mark is one ink on one ground. It has to work as a stamp, an emboss, and a 16 px tab before it earns a colour.",
   },
@@ -391,8 +401,6 @@ const COLOURS = [
     name: "Paper",
     token: "--paper",
     swatch: "bg-paper border border-line",
-    light: "#eceee9",
-    dark: "#0e1113",
     contrast: "Ground for everything",
     body: "Cool chart paper. In dark mode the two swap: paper becomes night, ink becomes light.",
   },
@@ -411,8 +419,8 @@ function ColourSection() {
             </p>
             <p className="mt-3 text-sm leading-relaxed text-mute">{c.body}</p>
             <div className="mt-4 border-t border-line">
-              <CopyHex hex={c.light} theme="Light" />
-              <CopyHex hex={c.dark} theme="Dark" />
+              <CopyHex token={c.token} theme="Light" />
+              <CopyHex token={c.token} theme="Dark" />
             </div>
           </Reveal>
         ))}

@@ -147,6 +147,68 @@ function buildSections(p: Project): SectionDef[] {
     });
   if (p.technicalChallenges?.length)
     s.push({ id: "hard-parts", label: "Hard parts", body: <Bullets items={p.technicalChallenges} /> });
+  if (p.audit2026)
+    s.push({
+      id: "audit",
+      label: "Security and performance audit",
+      body: (
+        <div className="space-y-8">
+          <p className="text-sm text-mute">
+            {p.audit2026.window}. {p.audit2026.findings} findings, {p.audit2026.fixed} fixed,{" "}
+            {p.audit2026.deferredWithReason} left open with a written reason.
+          </p>
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[560px] text-left text-sm">
+              <thead>
+                <tr className="border-b border-ink">
+                  <th scope="col" className="label py-3 pr-6 font-normal">Measure</th>
+                  <th scope="col" className="label py-3 pr-6 font-normal">Before</th>
+                  <th scope="col" className="label py-3 font-normal">After</th>
+                </tr>
+              </thead>
+              <tbody>
+                {p.audit2026.measured.map((row) => (
+                  <tr key={row.measure} className="border-b border-line align-top">
+                    <th scope="row" className="py-4 pr-6 font-medium">{row.measure}</th>
+                    <td className="py-4 pr-6 text-mute">{row.before}</td>
+                    <td className="py-4">
+                      {row.after}
+                      {row.evidence && (
+                        <span className="mt-1 block font-mono text-[11px] break-all text-mute">{row.evidence}</span>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <div>
+            <p className="label">Claims I withdrew</p>
+            <ul className="mt-3 space-y-2 text-sm text-mute">
+              {p.audit2026.corrections.map((t) => (
+                <li key={t}>{t}</li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <p className="label">Not measured</p>
+            <ul className="mt-3 space-y-2 text-sm text-mute">
+              {p.audit2026.notMeasured.map((t) => (
+                <li key={t}>{t}</li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <p className="label">Still open</p>
+            <ul className="mt-3 space-y-2 text-sm text-mute">
+              {p.audit2026.knownOpen.map((t) => (
+                <li key={t}>{t}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      ),
+    });
   if (p.notMeasured?.length || p.readiness)
     s.push({
       id: "honesty",
@@ -210,7 +272,9 @@ function ProductVideo({ project }: { project: Project }) {
           <span className="font-mono uppercase tracking-wider">Product video</span>
           <span className="font-mono">{shortTitle(project)} overview</span>
         </div>
-        <div className="relative aspect-video w-full bg-[#0e1113]">
+        {/* The video is letterboxed on dark, in both themes: a clip never gets
+            a paper ground around it. data-theme pins the tokens here. */}
+        <div data-theme="dark" className="relative aspect-video w-full bg-paper">
           <AutoVideo src={project.video} controls poster={project.image} className="size-full object-contain" />
         </div>
       </motion.div>
