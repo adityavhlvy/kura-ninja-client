@@ -442,11 +442,11 @@
       ],
       "date": "2026",
       "featured": true,
-      "summary": "NEXUS is the logistics platform for fertilizer distribution at Pupuk Indonesia Holding Company. I am the main author: 197 of 262 backend commits and 327 of 335 frontend commits. I built the multi-entry frontend, the Delta contract and tariff tools including BBM fuel freight simulation, and the route optimizer service, and I ported Arca into the platform.",
+      "summary": "NEXUS is the logistics platform for fertilizer distribution at Pupuk Indonesia Holding Company. I am the main author: 206 of 351 non-merge backend commits and 315 of 420 non-merge frontend commits. I built the multi-entry frontend, the Delta contract and tariff tools including BBM fuel freight simulation, and the route optimizer service, and I ported Arca into the platform.",
       "fiveWOneH": {
         "who": "Aditya Vahlevy Nugraha as main author. Colleagues wrote the original Neo4j Cypher scripts and part of Arca.",
         "what": "Three modules on one platform: Delta (contracts, tariffs, BBM freight adjustment), Vista (route simulation on a map), and Arca (warehouse and kiosk stock monitoring).",
-        "when": "May to October 2026.",
+        "when": "May 2026 to present.",
         "where": "Internal logistics tool at Pupuk Indonesia Holding Company.",
         "why": "Freight tariffs, contracts, and routes lived in spreadsheets, and route costs were worked out by hand.",
         "how": "React 19 with Rsbuild multi-entry builds, FastAPI with async SQLAlchemy on PostgreSQL, Neo4j for the route graph, and openpyxl for Excel import."
@@ -504,8 +504,8 @@
         {
           "measure": "Backend test functions",
           "before": "Not measured",
-          "after": "548 pytest functions (counted, not run here)",
-          "evidence": "projects/nexus/nexus-be/tests, commit c8ba061"
+          "after": "1115 pytest functions across 150 test files (counted, not run here)",
+          "evidence": "projects/nexus/nexus-be/tests at HEAD 893ee65, suite started in commit c8ba061"
         }
       ],
       "keyDecisions": [
