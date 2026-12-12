@@ -475,7 +475,8 @@
         "Ported the Arca stock dashboard and added the global auth module, with another engineer contributing (dab13dc).",
         "Built the route optimizer service on top of the Neo4j graph and extended the Cypher route search (32a6831, c9ba58f).",
         "Moved UI primitives into a shared package and added the pytest suite (93c92fc, c8ba061).",
-        "Split contract tariffs into 13 modular tables with automatic backfill (d1b8a16, c7ffd01), and reshaped the tariff workbook into 13 modular sheets (f1615a5)."
+        "Split contract tariffs into 13 modular tables with automatic backfill (d1b8a16, c7ffd01), and reshaped the tariff workbook into 13 modular sheets (f1615a5).",
+        "Built the MCP server that exposes NEXUS to AI clients: a FastMCP subclass that filters tools per caller, 10 tools across Arca, Delta, and Vista, and a stdio compatibility layer for IDE clients (be48226, ab9a25a). A colleague later added the service-key auth and per-tool policy layer."
       ],
       "notMeasured": [
         "Route optimizer latency.",
@@ -544,7 +545,9 @@
         "Built the route optimizer service over the Neo4j route graph and drew routes on an OpenLayers map in Vista.",
         "Added an enable_neo4j startup flag so standalone Delta and Arca run without a graph database.",
         "Ported the Arca warehouse and kiosk stock dashboard and added the global auth module, with another engineer.",
-        "Added the backend pytest suite and Arca route tests."
+        "Added the backend pytest suite and Arca route tests.",
+        "Built the MCP server and its 10 tools so AI clients can query Arca inventory datasets, Delta tariffs and freight, and Vista routes through one authenticated endpoint.",
+        "Added a stdio compatibility layer so IDE clients such as Cursor and Antigravity can connect without corrupting the JSON-RPC stream."
       ],
       "rationale": "Internal logistics tool that replaces spreadsheets for freight tariffs, contracts, and route costs at Pupuk Indonesia Holding Company.",
       "competencies": [
@@ -553,13 +556,16 @@
         "Frontend Monorepo Architecture",
         "Data Import Pipelines",
         "Database Schema Design",
-        "Automated Testing"
+        "Automated Testing",
+        "Model Context Protocol (MCP)"
       ],
       "technicalChallenges": [
         "Kept modules independent in one repository: each runs alone in development and they ship together in the shell build.",
         "Detected tariff conflicts during Excel import and let users resolve them before commit.",
         "Fixed CORS for credentialed requests by echoing the exact origin with allow_origin_regex (bf69b4b).",
-        "Fixed Docker builds by copying workspace manifests before bun install (495d080)."
+        "Fixed Docker builds by copying workspace manifests before bun install (495d080).",
+        "Kept the MCP server usable from two callers at once: an HTTP request carries the principal on the ASGI scope, while direct Tool.run calls from the REST routes bind the same principal in a context variable.",
+        "Patched FastMCP for stdio clients that probe with a non-standard server/discover request, which otherwise fails Pydantic union validation and closes the connection."
       ],
       "readiness": {
         "tests": 65,
