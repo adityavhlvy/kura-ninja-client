@@ -7,6 +7,7 @@ import { Roll } from "@/components/Roll";
 import { buttonClass } from "@/components/button";
 import { CLEAR, FAVICON, MARK, PHI } from "@/lib/avnMark";
 import { tokenValue, type Theme as TokensTheme } from "@/lib/tokens";
+import { useActiveSection } from "@/lib/useActiveSection";
 import { useTitle } from "@/lib/useTitle";
 import { wrap } from "@/lib/wrap";
 
@@ -458,7 +459,7 @@ function TypeSection() {
           <h3 className="font-semibold">Lockups</h3>
           <p className="mt-2 text-sm leading-relaxed text-mute">
             Full name for CVs, cards, and documents. The handle where it is typed: URLs, usernames, the site header. Cap
-            height of the words is H/φ, baselines align, and the gap is the clear space H/φ².
+            height of the words is H/φ, baselines align, and the gap is the clear space{"\u00a0"}H/φ².
           </p>
         </div>
         <div>
@@ -701,12 +702,15 @@ function MisuseSection() {
 /* Page                                                                */
 /* ------------------------------------------------------------------ */
 
+const sections = ["name", "construction", "sizes", "colour", "type", "kit", "motion", "misuse"];
+
 export default function Brand() {
+  const current = useActiveSection(sections);
   useTitle("Brand");
   const [replaying, replay] = useReplay(700);
   return (
     <>
-      <header className={clsx(wrap, "grid gap-12 pt-32 pb-20 md:grid-cols-[minmax(0,6fr)_minmax(0,6fr)] md:items-end md:gap-20 md:pt-40 md:pb-28")}>
+      <header className={clsx(wrap, "brand-head grid gap-12 pt-32 pb-20 md:grid-cols-[minmax(0,6fr)_minmax(0,6fr)] md:items-end md:gap-20 md:pt-40 md:pb-28")}>
         <div>
           <p className="label mb-6">Brand · Aditya Vahlevy Nugraha</p>
           <RiseWords as="h1" text="A, V, and N in *five* strokes." className="display max-w-[14ch] text-[clamp(2.75rem,7vw,6.5rem)]" />
@@ -725,13 +729,18 @@ export default function Brand() {
           </Reveal>
         </div>
         <div>
-          <button type="button" onClick={replay} className="block w-full bg-sunk p-10 md:p-14" aria-label="Redraw the wave">
+          <button type="button" onClick={replay} className="glass panel block w-full p-12 transition-colors hover:bg-sunk md:p-20" aria-label="Redraw the wave">
             <LogoMark replay={replaying} className="w-full" />
           </button>
           <p className="label mt-3">Click the mark to redraw the wave.</p>
         </div>
       </header>
 
+      <nav aria-label="Brand guide" className="sticky top-20 z-10 px-4 lg:top-[84px]">
+        <div className="glass sheet rail brand-tabs">
+          {sections.map(id => <a key={id} href={`#${id}`} aria-current={current === id ? "location" : undefined} className="capitalize">{id}</a>)}
+        </div>
+      </nav>
       <NameSection />
       <ConstructionSection />
       <SizesSection />

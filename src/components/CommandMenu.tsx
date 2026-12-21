@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { Command } from "cmdk";
 import { PiArrowUpRightBold, PiCopyBold, PiFileTextBold, PiMoonBold, PiNotePencilBold, PiSunBold } from "react-icons/pi";
@@ -14,17 +13,6 @@ const group =
 export function CommandMenu({ open, onOpenChange }: { open: boolean; onOpenChange: (o: boolean) => void }) {
   const navigate = useNavigate();
 
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key.toLowerCase() === "k" && (e.metaKey || e.ctrlKey)) {
-        e.preventDefault();
-        onOpenChange(!open);
-      }
-    };
-    document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
-  }, [open, onOpenChange]);
-
   const run = (fn: () => void) => () => {
     onOpenChange(false);
     fn();
@@ -35,8 +23,8 @@ export function CommandMenu({ open, onOpenChange }: { open: boolean; onOpenChang
       open={open}
       onOpenChange={onOpenChange}
       label="Jump to"
-      overlayClassName="fixed inset-0 z-overlay bg-scrim"
-      contentClassName="fixed top-[14vh] left-1/2 z-overlay w-[min(640px,calc(100vw-2rem))] -translate-x-1/2 border border-line bg-paper shadow-float"
+      overlayClassName="fixed inset-0 z-overlay bg-black/35 backdrop-blur-sm"
+      contentClassName="glass sheet spotlight fixed top-[14vh] left-1/2 z-overlay w-[min(640px,calc(100vw-2rem))] -translate-x-1/2 border border-line bg-paper shadow-float"
     >
       <Command.Input
         placeholder="Search pages, projects, actions"

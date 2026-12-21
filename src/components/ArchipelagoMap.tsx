@@ -32,11 +32,11 @@ const HEX = hexPath(R * 0.84);
 
 const TONES = ["var(--land-a)", "var(--land-b)", "var(--land-c)"];
 
-type Cell = { key: string; x: number; y: number; p: number; delay: number };
+type Cell = { key: string; x: number; y: number; p: number };
 
 const CELLS: Cell[] = archipelago.hexes.map(([q, r, p]) => {
   const [x, y] = centre(q, r);
-  return { key: `${q}.${r}`, x, y, p, delay: q * 11 + (r % 4) * 25 };
+  return { key: `${q}.${r}`, x, y, p };
 });
 const CELL_AT = new Map(CELLS.map((c) => [c.key, c]));
 
@@ -138,14 +138,11 @@ export function ArchipelagoMap({
       </defs>
 
       <g>
-        {/* Translate on the group, animate the path: a CSS transform on the
-            path would otherwise replace its position. */}
         {CELLS.map((c) => (
           <g key={c.key} transform={`translate(${c.x.toFixed(1)} ${c.y.toFixed(1)})`}>
             <path
               d={HEX}
-              className="hex-in"
-              style={{ fill: TONES[c.p % 3], ["--d" as string]: `${c.delay}ms` }}
+              style={{ fill: TONES[c.p % 3] }}
             />
           </g>
         ))}

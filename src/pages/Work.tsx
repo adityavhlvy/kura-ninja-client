@@ -1,9 +1,10 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { AnimatePresence, motion } from "framer-motion";
-import { chipClass, fieldClass } from "@/components/button";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { PiArrowUpRight, PiCaretDown, PiMagnifyingGlass, PiSlidersHorizontal } from "react-icons/pi";
 import clsx from "clsx";
 import { flagships, projects, shortTitle, statusLabel, type Project } from "@/data/portfolio";
+import { chipClass } from "@/components/button";
 import { PageIntro } from "@/components/PageIntro";
 import { CardMedia } from "@/components/Card";
 import { AutoVideo } from "@/components/AutoVideo";
@@ -13,49 +14,57 @@ import { wrap } from "@/lib/wrap";
 
 // Filter chips: tools used by more than one project, most common first.
 const TOOLS = Object.entries(
-  projects.flatMap((p) => p.techStack).reduce<Record<string, number>>((acc, t) => {
-    acc[t] = (acc[t] ?? 0) + 1;
-    return acc;
-  }, {}),
+  projects
+    .flatMap((p) => p.techStack)
+    .reduce<Record<string, number>>((acc, t) => {
+      acc[t] = (acc[t] ?? 0) + 1;
+      return acc;
+    }, {}),
 )
   .filter(([, n]) => n > 1)
   .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
   .map(([t]) => t);
 
 const media =
-  "w-full object-cover object-top transition-transform duration-700 ease-out-quint group-hover:scale-[1.03]";
+  "size-full object-cover object-top motion-safe:transition-transform duration-700 ease-out-quint motion-safe:group-hover:scale-[1.025]";
 
-function ProjectCard({ project, wide }: { project: Project; wide: boolean }) {
+function ProjectCard({ project, wide, play }: { project: Project; wide: boolean; play: boolean }) {
+  const number = String(projects.indexOf(project) + 1).padStart(2, "0");
   return (
-    <Link to={`/projects/${project.slug}`} className="group block">
-      <CardMedia ratio={wide ? "aspect-[4/3] md:aspect-[21/9]" : "aspect-[4/3]"} className="border">
-        {project.video ? (
-          <AutoVideo
-            src={project.video}
-            poster={project.image}
-            aria-label={`${project.title}, product video`}
-            className={clsx(media, "size-full object-cover")}
-          />
+    <Link to={`/projects/${project.slug}`} className="group block outline-offset-8 [overflow-wrap:anywhere]">
+      <CardMedia
+        ratio={wide ? "aspect-[16/10] md:aspect-[2/1]" : "aspect-[16/10]"}
+        className="rounded-3xl border transition-colors group-hover:border-sea"
+      >
+        {project.video && play ? (
+          <AutoVideo src={project.video} poster={project.image} aria-hidden="true" className={media} />
         ) : (
-          <img
-            src={project.image}
-            alt={`${project.title}, main screen`}
-            loading="lazy"
-            decoding="async"
-            className={clsx(media, "size-full object-cover")}
-          />
+          <img src={project.image} alt="" loading={wide ? "eager" : "lazy"} decoding="async" className={media} />
         )}
       </CardMedia>
-      <div className="mt-4 flex items-baseline justify-between gap-4">
-        <h2 className="text-xl font-semibold tracking-tight transition-colors group-hover:text-sea">
-          {shortTitle(project)}
-        </h2>
-        <span className="shrink-0 font-mono text-xs text-mute">{project.date}</span>
+      <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-mute">
+        <span className="text-sea">{number}</span>
+        <span className="h-px w-8 bg-line" />
+        <span>{project.date}</span>
+        <span className="ml-auto">
+          {statusLabel[project.status]} / {project.visibility === "private" ? "Internal" : "Public"}
+        </span>
       </div>
-      <p className="mt-2 line-clamp-2 max-w-[60ch] text-sm leading-relaxed text-mute">{project.description}</p>
-      <p className="mt-3 text-xs text-mute">
-        {statusLabel[project.status]}, {project.visibility === "private" ? "internal" : "public"}
-      </p>
+      <div className={clsx("mt-3 grid items-start gap-x-10 gap-y-3", wide && "lg:grid-cols-[2fr_3fr]")}>
+        <h2
+          className={clsx(
+            "flex items-start justify-between gap-4 font-semibold tracking-[-0.045em] transition-colors group-hover:text-sea",
+            wide ? "text-4xl md:text-6xl" : "text-3xl lg:text-4xl",
+          )}
+        >
+          {shortTitle(project)}
+          <PiArrowUpRight
+            aria-hidden="true"
+            className="mt-1 shrink-0 text-[0.8em] text-sea motion-safe:transition-transform motion-safe:group-hover:translate-x-1 motion-safe:group-hover:-translate-y-1"
+          />
+        </h2>
+        <p className={clsx("max-w-[62ch] leading-relaxed text-mute", wide && "md:text-lg")}>{project.description}</p>
+      </div>
     </Link>
   );
 }
@@ -65,6 +74,9 @@ export default function Work() {
   const [tool, setTool] = useState<string | null>(null);
   const [query, setQuery] = useState("");
 
+  const [expanded, setExpanded] = useState(false);
+  const [play, setPlay] = useState(true);
+  const reduced = useReducedMotion();
   const shown = useMemo(() => {
     const q = query.trim().toLowerCase();
     return projects.filter(
@@ -73,6 +85,9 @@ export default function Work() {
         (!q || `${p.title} ${p.description} ${p.techStack.join(" ")}`.toLowerCase().includes(q)),
     );
   }, [tool, query]);
+
+  const hasLead = flagships.includes(shown[0]);
+  const hasOrphan = (shown.length - Number(hasLead)) % 2 === 1;
 
   return (
     <>
@@ -83,57 +98,81 @@ export default function Work() {
       />
 
       <div className={wrap}>
-        <div className="flex flex-col gap-5 border-y border-line py-5 lg:flex-row lg:items-center">
-          <div className="flex flex-col gap-1.5">
-            <label htmlFor="work-search" className="label">
-              Search
-            </label>
+        <div className="grid items-center gap-3 py-3 sm:grid-cols-[1fr_auto_auto]">
+          <label className="glass field flex min-w-0 items-center gap-3 text-mute focus-within:text-sea">
+            <PiMagnifyingGlass aria-hidden="true" className="size-5 shrink-0" />
+            <span className="sr-only">Search projects by title, tool, or topic</span>
             <input
               id="work-search"
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Title, tool, or topic"
-              className={`${fieldClass} text-sm lg:w-64`}
+              placeholder="Search by title, tool, or topic"
+              className="h-12 w-full min-w-0 bg-transparent text-ink placeholder:text-mute focus-visible:outline-sea"
             />
-          </div>
-          <div role="group" aria-label="Filter by tool" className="flex flex-wrap gap-2 lg:ml-4">
-            <button type="button" aria-pressed={!tool} onClick={() => setTool(null)} className={chipClass(!tool)}>
-              Everything
-            </button>
-            {TOOLS.map((t) => (
+          </label>
+          <button
+            type="button"
+            aria-expanded={expanded}
+            aria-controls="work-tools"
+            onClick={() => setExpanded(!expanded)}
+            className="glass flex min-h-12 items-center gap-2 px-5 text-sm hover:text-sea max-sm:row-start-2 max-sm:justify-self-start"
+          >
+            <PiSlidersHorizontal aria-hidden="true" className="size-5 text-sea" />
+            {tool ?? "Filter by tool"}
+            <PiCaretDown aria-hidden="true" className={clsx(expanded && "rotate-180")} />
+          </button>
+          <p
+            role="status"
+            className="font-mono text-xs text-mute max-sm:row-start-3 sm:border-l sm:border-line sm:pl-8"
+          >
+            {shown.length} of {projects.length} projects
+          </p>
+          <div
+            id="work-tools"
+            role="group"
+            aria-label="Filter by tool"
+            className={clsx(
+              "col-span-full flex-wrap gap-2 border-t border-line pt-4 pb-2 mt-3",
+              expanded ? "flex" : "hidden",
+            )}
+          >
+            {[null, ...TOOLS].map((t) => (
               <button
-                key={t}
+                key={t ?? "all"}
                 type="button"
                 aria-pressed={tool === t}
                 onClick={() => setTool(tool === t ? null : t)}
                 className={chipClass(tool === t)}
               >
-                {t}
+                {t ?? "Everything"}
               </button>
             ))}
           </div>
-          <p role="status" className="font-mono text-xs whitespace-nowrap text-mute lg:ml-auto">
-            {shown.length} of {projects.length}
-          </p>
         </div>
 
-        <motion.ul layout className="grid gap-x-10 gap-y-16 py-14 md:grid-cols-2">
-          <AnimatePresence mode="popLayout">
-            {shown.map((p) => {
-              // The first flagship in the current result spans the full row.
-              const wide = flagships.includes(p) && shown.length > 1 && p === shown[0];
+        {shown.some((p) => p.video) && (
+          <div className="flex justify-end motion-reduce:hidden">
+            <button type="button" className="min-h-11 text-xs text-mute hover:text-sea" onClick={() => setPlay(!play)}>
+              {play ? "Pause previews" : "Play previews"}
+            </button>
+          </div>
+        )}
+        <motion.ul layout={!reduced} className="relative grid gap-x-8 gap-y-14 pt-5 pb-16 md:grid-cols-2 md:gap-y-20">
+          <AnimatePresence mode="popLayout" initial={false}>
+            {shown.map((p, i) => {
+              const wide = (hasLead && i === 0) || (hasOrphan && i === shown.length - 1);
               return (
                 <motion.li
                   key={p.slug}
-                  layout
-                  initial={{ opacity: 0, y: 24 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.96 }}
-                  transition={{ duration: 0.5, ease }}
-                  className={clsx(wide && "md:col-span-2")}
+                  layout={!reduced}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: reduced ? 0 : 0.35, ease }}
+                  className={clsx("min-w-0", wide && "md:col-span-2")}
                 >
-                  <ProjectCard project={p} wide={wide} />
+                  <ProjectCard project={p} wide={wide} play={play} />
                 </motion.li>
               );
             })}
@@ -141,7 +180,7 @@ export default function Work() {
         </motion.ul>
 
         {shown.length === 0 && (
-          <div className="border border-dashed border-line px-6 py-16 text-center">
+          <div className="px-6 pb-16 text-center [overflow-wrap:anywhere]">
             <p className="text-lg">No project matches {query ? `"${query}"` : "that filter"}.</p>
             <button
               type="button"

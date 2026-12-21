@@ -1,244 +1,221 @@
-import { useEffect, useRef } from "react";
-import { motion, useReducedMotion } from "framer-motion";
-import clsx from "clsx";
-import { ease } from "@adityavhlvy/design-system";
-import { Reveal } from "@/components/Reveal";
-import { Roll } from "@/components/Roll";
-import { buttonClass } from "@/components/button";
+import { useEffect, useRef, useState } from "react";
+import { PiArrowDown, PiArrowUpRight, PiGithubLogo, PiLinkedinLogo, PiInstagramLogo, PiPauseFill, PiPlayFill } from "react-icons/pi";
+import { Link } from "react-router-dom";
 import { profile } from "@/data/portfolio";
+import { MARK } from "@/lib/avnMark";
 import { wrap } from "@/lib/wrap";
 
-// The lens: outside it the sentence is plain English, inside it the same
-// sentence shows its structure like a dev-tools inspector. Both layers render
-// the same markup, so every word lines up at every width.
+const networks = [
+  ["GitHub", PiGithubLogo], ["LinkedIn", PiLinkedinLogo], ["Instagram", PiInstagramLogo],
+] as const;
 
+function JakartaTime() {
+  const [time, setTime] = useState("");
+  useEffect(() => {
+    const clock = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Jakarta", hour: "2-digit", minute: "2-digit" });
+    const tick = () => setTime(clock.format(new Date()));
+    tick();
+    const timer = setInterval(tick, 10000);
+    return () => clearInterval(timer);
+  }, []);
+  return <span className="tabular-nums">Jakarta{time && `, ${time}`}</span>;
+}
 
-const WORDS: { w: string; tag?: string; cls?: string }[] = [
-  { w: "I", tag: "user" },
-  { w: "read", tag: "fn read()" },
-  { w: "the" },
-  { w: "process,", tag: "input", cls: "italic font-light" },
-  { w: "then", tag: "→" },
-  { w: "write", tag: "fn write()" },
-  { w: "the" },
-  { w: "system.", tag: "output", cls: "text-sea" },
-];
-
-// Each word rises out of its own mask, 55 ms apart, so the sentence arrives the
-// way it reads. Both layers animate in the same pass, which keeps the lens
-// aligned on every frame.
-function Sentence({ x }: { x?: boolean }) {
-  const reduce = useReducedMotion();
+function Soundscape() {
+  const audio = useRef<HTMLAudioElement>(null);
+  const [playing, setPlaying] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const toggle = async () => {
+    const track = audio.current;
+    if (!track) return;
+    if (!track.paused) return track.pause();
+    setFailed(false);
+    try {
+      track.volume = 0.55;
+      await track.play();
+    } catch (error) {
+      if (!(error instanceof DOMException && error.name === "AbortError")) setFailed(true);
+    }
+  };
   return (
-    <>
-      {WORDS.map(({ w, cls }, i) => (
-        <span key={i}>
-          <span className="inline-block overflow-hidden pb-[0.12em] -mb-[0.12em] align-bottom">
-            <motion.span
-              className={clsx(
-                "relative inline-block",
-                cls,
-                x && "text-transparent [-webkit-text-stroke:2px_var(--sea)] outline-1 outline-sea/50 outline-dashed",
-              )}
-              initial={reduce ? false : { y: "115%" }}
-              animate={{ y: 0 }}
-              transition={{ duration: 0.9, ease, delay: 0.08 + i * 0.055 }}
-            >
-              {w}
-            </motion.span>
-          </span>{" "}
+    <div className="sound">
+      <audio ref={audio} loop preload="none" src="/shore.mp3" onPlaying={() => setPlaying(true)} onPause={() => setPlaying(false)} />
+      <button type="button" onClick={toggle} className="glass" aria-pressed={playing} aria-label="Ambient sound">
+        {playing ? <PiPauseFill /> : <PiPlayFill />}
+        <span>{failed ? "Retry sound" : "Ambience"}</span>
+        <span className="wave" aria-hidden="true">
+          {[6, 12, 19, 10, 15, 7, 12, 5].map((height, i) => <i key={i} style={{ height, animationDelay: `${-i * .23}s` }} />)}
         </span>
-      ))}
-    </>
+      </button>
+    </div>
   );
 }
 
-function Lens() {
-  const box = useRef<HTMLDivElement>(null);
-  const top = useRef<HTMLDivElement>(null);
-  const ring = useRef<HTMLDivElement>(null);
-  const tagRef = useRef<HTMLDivElement>(null);
+/** The pen writes the mark at one steady speed, so a share of the trace is a share of the time. */
+const WRITE = { delay: 0.45, duration: 1.6 };
+const TRACE_W = MARK.t * 4;
 
-  useEffect(() => {
-    const b = box.current!;
-    let centers: Array<readonly [number, number]> = [];
-    let t = 0;
-    let raf = 0;
-    let visible = true;
-    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+// Where the pen finishes each of the five strokes, as a share of the trace.
+// The trace runs past both terminals by t, so the end strokes are longer.
+const STROKE_ENDS = (() => {
+  const pts = MARK.spine;
+  const lengths = pts.slice(1).map((p, i) => Math.hypot(p.x - pts[i].x, p.y - pts[i].y));
+  lengths[0] += MARK.t;
+  lengths[lengths.length - 1] += MARK.t;
+  const total = lengths.reduce((sum, length) => sum + length, 0);
+  let run = 0;
+  return lengths.map((length) => (run += length) / total);
+})();
 
-    // Radius follows the type size: about one line tall, 56px on a phone, 110px on desktop.
-    const radius = () => Math.min(110, Math.max(56, b.clientWidth * 0.08));
-    const set = (x: number, y: number) => {
-      const R = radius();
-      top.current!.style.clipPath = `circle(${R}px at ${x}px ${y}px)`;
-      Object.assign(ring.current!.style, {
-        width: `${R * 2}px`,
-        height: `${R * 2}px`,
-        transform: `translate(${x - R}px, ${y - R}px)`,
-      });
-      // The label lives outside the clipped layer, so the circle never cuts it.
-      const tag = tagRef.current;
-      if (!tag) return;
-      let best = -1;
-      let bestDistance = Infinity;
-      centers.forEach(([cx, cy], i) => {
-        const distance = (cx - x) ** 2 + (cy - y) ** 2;
-        if (distance < bestDistance) {
-          bestDistance = distance;
-          best = i;
-        }
-      });
-      const label = WORDS[best]?.tag;
-      tag.textContent = label ?? "";
-      tag.style.opacity = label ? "1" : "0";
-      tag.style.left = `${x}px`;
-      tag.style.top = `${y - R - 10}px`;
-    };
+// Λ is strokes 1–2, V is 2–3, and N is 3–5: each initial lights as its letter closes.
+const LIGHT_AT = [STROKE_ENDS[1], STROKE_ENDS[2], STROKE_ENDS[4]].map((share) => WRITE.delay + share * WRITE.duration);
+const WAVE_AT = WRITE.delay + WRITE.duration;
 
-    // Word centres are measured on resize and after fonts load, never per frame.
-    const measure = () => {
-      const o = b.getBoundingClientRect();
-      centers = [...b.querySelectorAll("h1 > span > span")].map((el) => {
-        const r = el.getBoundingClientRect();
-        return [r.left - o.left + r.width / 2, r.top - o.top + r.height / 2] as const;
-      });
-    };
-
-    const stop = () => {
-      cancelAnimationFrame(raf);
-      raf = 0;
-    };
-
-    const drift = () => {
-      if (!centers.length) measure();
-      if (!centers.length) return;
-      t += 0.006; // one word every ~2.8s at 60fps
-      const i = Math.floor(t) % centers.length;
-      const [a, c] = [centers[i], centers[(i + 1) % centers.length]];
-      const k = t % 1;
-      const e = k < 0.5 ? 4 * k ** 3 : 1 - (-2 * k + 2) ** 3 / 2; // ease in-out, rests on each word
-      set(a[0] + (c[0] - a[0]) * e, a[1] + (c[1] - a[1]) * e);
-      if (!reduce && visible) raf = requestAnimationFrame(drift);
-    };
-
-    const start = () => {
-      stop();
-      if (!visible) return;
-      if (reduce) {
-        if (!centers.length) measure();
-        if (centers.length) set(centers[0][0], centers[0][1]);
-        return;
-      }
-      drift();
-    };
-
-    measure();
-    start();
-
-    const move = (e: PointerEvent) => {
-      if (e.pointerType !== "mouse") return;
-      stop();
-      const r = b.getBoundingClientRect();
-      set(e.clientX - r.left, e.clientY - r.top);
-    };
-    const leave = () => start();
-    const resize = () => {
-      measure();
-      if (reduce) start();
-    };
-
-    // The loop runs only while the hero is on screen.
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      if (visible) start();
-      else stop();
-    });
-    observer.observe(b);
-
-    b.addEventListener("pointermove", move);
-    b.addEventListener("pointerleave", leave);
-    window.addEventListener("resize", resize);
-    document.fonts?.ready.then(() => {
-      measure();
-      if (reduce) start();
-    }).catch(() => {});
-
-    return () => {
-      stop();
-      observer.disconnect();
-      b.removeEventListener("pointermove", move);
-      b.removeEventListener("pointerleave", leave);
-      window.removeEventListener("resize", resize);
-    };
-  }, []);
-
-  // Same wrap rule on both layers (h1 gets balance globally, the div would not).
-  // 12vw on a phone, not 13: at 390 px the widest word ("process,") plus its
-  // italic overhang still fits the column, so the sentence never runs off.
-  const type =
-    "display [grid-area:1/1] text-balance text-[clamp(2.5rem,12vw,8.5rem)] leading-[1.02] md:text-[clamp(3rem,8.2vw,8.5rem)]";
+function Lockup({ name }: { name: string }) {
+  const words = name.split(" ");
   return (
-    <div ref={box} className="relative grid md:cursor-none">
-      <h1 className={type}>
-        <Sentence />
-      </h1>
-      <div
-        ref={top}
-        aria-hidden="true"
-        className={`${type} bg-sunk`}
-        style={{
-          clipPath: "circle(0 at 0 0)",
-          backgroundImage:
-            "linear-gradient(color-mix(in oklab, var(--line) 65%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in oklab, var(--line) 65%, transparent) 1px, transparent 1px)",
-          backgroundSize: "18px 18px",
-        }}
-      >
-        <Sentence x />
+    <h1 id="identity" className="lockup" aria-label={name}>
+      <svg viewBox={`${MARK.box.x} ${MARK.box.y} ${MARK.box.w} ${MARK.box.h}`} aria-hidden="true" className="lockup-mark">
+        <mask id="hero-pen" maskUnits="userSpaceOnUse">
+          <path d={MARK.trace} pathLength={1} className="avn-trace" fill="none" stroke="#fff" strokeWidth={TRACE_W}
+            style={{ strokeDasharray: "1 2", animation: `avn-draw ${WRITE.duration}s linear ${WRITE.delay}s both` }} />
+        </mask>
+        <path d={MARK.zig} mask="url(#hero-pen)" fill="currentColor" />
+        <path d={MARK.wave} pathLength={1} className="avn-wave" fill="none" stroke="currentColor" strokeWidth={MARK.waveT}
+          style={{ strokeDasharray: "1 2", animation: `avn-draw .8s var(--ease-out-quint) ${WAVE_AT}s both` }} />
+      </svg>
+      <span aria-hidden="true" className="lockup-name">
+        {words.map((word, i) => (
+          <span key={word}>
+            <span className="initial" style={{ animationDelay: `${LIGHT_AT[i] ?? WAVE_AT}s` }}>{word[0]}</span>
+            {word.slice(1)}
+          </span>
+        ))}
+      </span>
+    </h1>
+  );
+}
+
+function Water() {
+  return (
+    <svg className="water" viewBox="0 0 2560 1500" fill="none" strokeLinecap="round">
+      {Array.from({ length: 56 }, (_, i) => {
+        const y = 1142 + (i * 59) % 318;
+        const x = 1660 - (y - 1142) * .23 + (i * 137) % 238;
+        return <path key={i} d={`M${x} ${y}h${10 + i * 19 % 64}`} strokeWidth={1 + i % 3}
+          style={{ animationDelay: `${-i * .37}s`, animationDuration: `${2.1 + i % 5 * .42}s` }} />;
+      })}
+    </svg>
+  );
+}
+
+function Landscape() {
+  return (
+    <div className="landscape" aria-hidden="true">
+      <div className="panorama">
+        <div className="moonrise" />
+        <div className="moonlight" />
+        <svg className="stars" viewBox="0 0 2560 1500">
+          {Array.from({ length: 48 }, (_, i) => (
+            <circle key={i} cx={(i * 937) % 2560} cy={50 + (i * 173) % 525} r={i % 3 + 1}
+              style={{ animationDelay: `${-i * .41}s` }} />
+          ))}
+        </svg>
+        <div className="meteor" />
+        <div className="meteor distant" />
+        <div className="mountains" />
+        <Water />
+        <div className="mist" />
+        <svg viewBox="0 0 2560 1500" className="flight">
+          {[[1455, 560], [1510, 591], [1550, 510], [1530, 540], [1640, 570], [1590, 625]].map(([x, y], i) => (
+            <g key={x} transform={`translate(${x} ${y}) scale(${0.65 + i * 0.08})`}>
+              <path d="M-19 -8 Q-5 -8 0 0 Q5 -10 20 -11 Q7 -7 0 5 Q-8 -5 -19 -8" style={{ animationDelay: `${-i * .16}s` }} />
+            </g>
+          ))}
+        </svg>
+        <div className="shoreline">
+          <svg className="scarf" viewBox="0 0 2560 1500">
+            <path fill="currentColor" d="M1919 893L1948 890Q1983 906 2015 899Q2044 896 2063 920Q2035 904 2000 912Q1976 918 1919 902Z" />
+            <path fill="currentColor" d="M1942 897Q1998 870 2030 894Q2000 882 1942 897Z" />
+          </svg>
+        </div>
+        <svg className="embers" viewBox="0 0 2560 1500">
+          {Array.from({ length: 24 }, (_, i) => (
+            <circle key={i} cx={1660 + i * 197 % 830} cy={1030 + i * 79 % 375} r={1.5 + i % 3}
+              style={{ animationDelay: `${-i * .68}s` }} />
+          ))}
+        </svg>
       </div>
-      <div
-        ref={tagRef}
-        aria-hidden="true"
-        className="pointer-events-none absolute z-10 hidden -translate-x-1/2 -translate-y-full whitespace-nowrap bg-sea px-1.5 py-0.5 font-mono text-[11px] font-medium tracking-normal text-on-sea md:block"
-        style={{ opacity: 0 }}
-      />
-      <div
-        ref={ring}
-        aria-hidden="true"
-        className="pointer-events-none absolute top-0 left-0 rounded-full border border-sea/40 shadow-[0_0_60px_color-mix(in_oklab,var(--sea)_30%,transparent)]"
-      />
     </div>
   );
 }
 
 export function Hero() {
   const { bio, contact } = profile;
+  const hero = useRef<HTMLElement>(null);
+  const [paused, setPaused] = useState(false);
+  const [visible, setVisible] = useState(true);
+
+  useEffect(() => {
+    let inView = true;
+    let initialized = false;
+    const sync = () => setVisible(inView && !document.hidden);
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!initialized) {
+        initialized = true;
+        try { setPaused(localStorage.getItem("summit-motion") === "paused"); } catch { /* Storage is optional. */ }
+      }
+      inView = entry.isIntersecting;
+      sync();
+    });
+    observer.observe(hero.current!);
+    document.addEventListener("visibilitychange", sync);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", sync);
+    };
+  }, []);
+
+  function toggleMotion() {
+    setPaused(!paused);
+    try { localStorage.setItem("summit-motion", paused ? "playing" : "paused"); } catch { /* Keep the in-memory setting. */ }
+  }
+
+  const motionLabel = paused ? "Play landscape animation" : "Pause landscape animation";
   return (
-    <section className="grain snap-start overflow-hidden">
-      <div className={`${wrap} flex min-h-[100svh] flex-col justify-between gap-10 pt-24 pb-8 md:gap-16 md:pt-28 md:pb-10`}>
-        <p className="label">
-          {bio.name}
-          <span className="block md:inline"> / Software Engineer, Pupuk Indonesia</span>
-        </p>
-
-        <div className="relative">
-          <Lens />
-        </div>
-
-        <Reveal delay={0.3} className="grid gap-8 border-t border-line pt-6 md:grid-cols-12 md:gap-6">
-          <p className="max-w-[44ch] text-mute md:col-span-5">
-            I sit with the people doing the work, learn how it really runs, then build the software for it: AI agents,
-            maps, and logistics tools.
-          </p>
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-3 md:col-span-7 md:justify-end">
-            <a href="#work" className={buttonClass("primary")}>
-              <Roll>See the work</Roll>
-            </a>
-            <a href={`mailto:${contact.email}`} className="group font-medium text-sea">
-              <Roll>Email me</Roll>
-            </a>
+    <section ref={hero} className="summit" data-still={paused || !visible} aria-labelledby="identity">
+      <Landscape />
+      <div className={`${wrap} horizon`}>
+        <div className="hero-text">
+          <div className="byline">
+            <span className="avatar"><img src="/assets/profile.webp" alt="" width="720" height="1080" /></span>
+            <div><p>Software Engineer</p><JakartaTime /></div>
           </div>
-        </Reveal>
+          <Lockup name={bio.name} />
+          <p className="specialty">
+            At <strong>Pupuk Indonesia</strong>, I build the{" "}
+            <em className="accent" style={{ animationDelay: `${WAVE_AT + 0.45}s` }}>AI platform</em> business teams use to
+            create their own agents, and the maps and logistics systems behind fertilizer distribution.
+          </p>
+          <div className="hero-links">
+            <a href="#work" className="glass luminous">View work <PiArrowDown /></a>
+            <Link to="/about" className="glass">About me <PiArrowUpRight /></Link>
+          </div>
+        </div>
+        <div className="basecamp">
+          <div className="networks glass">
+            {networks.map(([name, Icon]) => {
+              const channel = contact.socials.find(item => item.name === name);
+              return channel && <a key={name} href={channel.url} aria-label={name} title={name}><Icon size={22} /></a>;
+            })}
+          </div>
+          <div className="scene-controls">
+            <button className="glass motion-switch" type="button" aria-label={motionLabel} title={motionLabel} onClick={toggleMotion}>
+              {paused ? <PiPlayFill /> : <PiPauseFill />}
+            </button>
+            <Soundscape />
+          </div>
+        </div>
       </div>
     </section>
   );

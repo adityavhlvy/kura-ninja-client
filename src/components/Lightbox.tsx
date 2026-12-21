@@ -19,15 +19,19 @@ export function Lightbox({
   onIndex: (i: number) => void;
 }) {
   const closeRef = useRef<HTMLButtonElement>(null);
+  const touch = useRef<{ x: number; y: number } | null>(null);
   const open = index !== null;
 
   useEffect(() => {
     if (!open) return;
     const returnTo = document.activeElement as HTMLElement | null;
+    const app = document.getElementById("root");
+    if (app && !app.contains(closeRef.current)) app.inert = true;
     closeRef.current?.focus();
     document.body.style.overflow = "hidden";
     return () => {
       document.body.style.overflow = "";
+      if (app) app.inert = false;
       returnTo?.focus();
     };
   }, [open]);
@@ -43,7 +47,7 @@ export function Lightbox({
     return () => document.removeEventListener("keydown", onKey);
   }, [index, images.length, onClose, onIndex]);
 
-  const control = "grid size-11 place-items-center border border-white/25 text-white hover:bg-white hover:text-black transition-colors";
+  const control = "glass grid size-11 place-items-center";
 
   return (
     <Portal>
@@ -57,7 +61,7 @@ export function Lightbox({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-overlay flex flex-col bg-scrim-deep text-white"
+            className="fixed inset-0 z-overlay flex flex-col bg-black/75 text-white backdrop-blur-2xl"
             onClick={onClose}
           >
             <div className="flex items-center justify-between px-5 py-4" onClick={(e) => e.stopPropagation()}>
@@ -78,7 +82,19 @@ export function Lightbox({
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 1.02 }}
                   transition={{ duration: 0.45, ease }}
-                  className="max-h-full max-w-full object-contain"
+                  className="max-h-full max-w-full touch-pan-y rounded-xl object-contain"
+                  onTouchStart={({ touches }) => {
+                    touch.current = touches.length === 1 ? { x: touches[0].clientX, y: touches[0].clientY } : null;
+                  }}
+                  onTouchEnd={({ changedTouches }) => {
+                    if (!touch.current) return;
+                    const dx = changedTouches[0].clientX - touch.current.x;
+                    const dy = changedTouches[0].clientY - touch.current.y;
+                    touch.current = null;
+                    if (Math.abs(dx) > Math.max(48, Math.abs(dy) * 1.5)) {
+                      onIndex((index + images.length - Math.sign(dx)) % images.length);
+                    }
+                  }}
                   onClick={(e) => e.stopPropagation()}
                 />
               </AnimatePresence>
