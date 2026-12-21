@@ -112,28 +112,49 @@
     }
   ],
   "thanks": {
-    "intro": "I owe a lot to the people who showed me how. Most of what I know about building software for real users, I learned from them.",
+    "intro": "Most of what I know about building software for real users, I learned by working next to these people. Thank you for the time you gave me.",
     "groups": [
       {
-        "context": "Internship at Astra Otoparts",
+        "context": "My internship at Astra Otoparts",
         "people": [
-          "Pak Aji",
-          "Mas Dihan"
+          {
+            "name": "Pak Aji",
+            "linkedin": "https://www.linkedin.com/in/aji-nugroho-6b159951/"
+          },
+          {
+            "name": "Mas Dihan",
+            "linkedin": "https://www.linkedin.com/in/dihan-kaniro-4277751b3/"
+          }
         ]
       },
       {
-        "context": "Joining Pupuk Indonesia",
+        "context": "My first team at Pupuk Indonesia",
         "people": [
-          "Pak Aldy",
-          "Mas Revan",
-          "Mas Kumar",
-          "Mas Iqbal"
+          {
+            "name": "Pak Aldy",
+            "linkedin": "https://www.linkedin.com/in/aldy-rezanaldy/"
+          },
+          {
+            "name": "Mas Revan",
+            "linkedin": "https://www.linkedin.com/in/revanmdafa/"
+          },
+          {
+            "name": "Mas Kumar",
+            "linkedin": "https://www.linkedin.com/in/renaldi-kumar-mahendra/"
+          },
+          {
+            "name": "Mas Iqbal",
+            "linkedin": "https://www.linkedin.com/in/iqbalbaqii/"
+          }
         ]
       },
       {
-        "context": "After moving teams",
+        "context": "My current team at Pupuk Indonesia",
         "people": [
-          "Pak Dommy"
+          {
+            "name": "Pak Dommy",
+            "linkedin": "https://www.linkedin.com/in/asfiandy/"
+          }
         ]
       }
     ]

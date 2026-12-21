@@ -1,25 +1,31 @@
 import { Link } from "react-router-dom";
-import { Footer as ShellFooter } from "@adityavhlvy/design-system";
-import type { RenderLink } from "@adityavhlvy/design-system";
-import { channels, profile } from "@/data/portfolio";
-
-const renderLink: RenderLink = ({ to, className, children, onClick, ...rest }) => (
-  <Link to={to} className={className} onClick={onClick} {...rest}>
-    {children}
-  </Link>
-);
+import { PiArrowUp, PiArrowUpRight } from "react-icons/pi";
+import { NAV } from "@/layout/Header";
+import { profile } from "@/data/portfolio";
+import { LogoMark } from "@/components/LogoMark";
+import { wrap } from "@/lib/wrap";
 
 export function Footer() {
-  const { bio, philosophy } = profile;
   return (
-    <ShellFooter
-      profile={{
-        name: bio.name,
-        quote: philosophy.vibe_quote,
-        colophon: "Map cells binned from Indonesian province boundaries.",
-      }}
-      channels={channels}
-      renderLink={renderLink}
-    />
+    <footer className="border-t border-line bg-sunk/40">
+      <div className={`${wrap} pt-16 pb-8`}>
+        <div className="grid grid-cols-2 gap-10 pb-16 md:grid-cols-[2fr_1fr_1fr]">
+          <div className="col-span-2 md:col-span-1">
+            <Link to="/" className="signature"><LogoMark className="w-11" />adityavhlvy</Link>
+            <p className="editorial mt-6 max-w-[22ch] text-4xl text-sea">{profile.philosophy.vibe_quote}</p>
+          </div>
+          <nav aria-label="All pages" className="grid gap-3 text-sm">
+            {NAV.map(item => <Link key={item.to} className="w-fit hover:text-sea" to={item.to}>{item.label}</Link>)}
+          </nav>
+          <div className="space-y-3 text-sm">
+            {profile.contact.socials.map(s => <a href={s.url} key={s.name} className="flex w-fit items-center gap-2 hover:text-sea">{s.name} <PiArrowUpRight /></a>)}
+          </div>
+        </div>
+        <div className="flex items-center justify-between gap-4 border-t border-line pt-6 text-sm text-mute">
+          <span>© {new Date().getFullYear()} {profile.bio.name}</span>
+          <a href="#main" className="flex items-center gap-2 whitespace-nowrap hover:text-ink">Back to top <PiArrowUp /></a>
+        </div>
+      </div>
+    </footer>
   );
 }

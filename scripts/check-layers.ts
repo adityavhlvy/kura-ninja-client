@@ -19,7 +19,7 @@ const SRC = join(ROOT, "src");
 const TOKENS = tokens;
 const KNOWN = new Set([...Object.keys(TOKENS.colors.light), ...Object.keys(TOKENS.fonts)]);
 /** Custom properties an element sets on itself, read by the same file's CSS. */
-const LOCAL_VARS = new Set(["d"]);
+const LOCAL_VARS = new Set(["d", "scene", "tint", "glint", "rim", "reflection", "shine"]);
 
 const files = (dir: string): string[] =>
   readdirSync(dir).flatMap((name) => {

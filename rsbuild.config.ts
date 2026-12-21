@@ -46,6 +46,7 @@ function pages(root: string): Page[] {
     { path: "/projects", title: "Work | adityavhlvy", description: "Every project by Aditya Vahlevy Nugraha: AI agent platforms, geospatial planning, logistics, and full-stack apps." },
     { path: "/blog", title: "Blog | adityavhlvy", description: "Notes on AI routing, geospatial systems, and building platforms at Pupuk Indonesia." },
     { path: "/about", title: "About | adityavhlvy", description: "Aditya Vahlevy Nugraha, Software Engineer turning business processes into software. Computer Science cum laude, Universitas Pertamina.", jsonLd: person },
+    { path: "/thanks", title: "Thank you | adityavhlvy", description: "The mentors and teammates who taught Aditya Vahlevy Nugraha how to build software for real users, from Astra Otoparts to Pupuk Indonesia." },
     { path: "/certifications", title: "Credentials | adityavhlvy", description: "Certifications and credentials of Aditya Vahlevy Nugraha." },
     { path: "/contact", title: "Contact | adityavhlvy", description: "Email, phone, LinkedIn, GitHub, GitLab, Instagram, and Spotify for Aditya Vahlevy Nugraha." },
     { path: "/hire", title: "Hire me | adityavhlvy", description: "Freelance AI integration and automation, maps and geospatial apps, and software development by Aditya Vahlevy Nugraha. Send a brief." },

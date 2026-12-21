@@ -18,6 +18,7 @@ const CaseStudy = lazy(() => import("./pages/CaseStudy"));
 const Blog = lazy(() => import("./pages/Blog"));
 const Post = lazy(() => import("./pages/Post"));
 const About = lazy(() => import("./pages/About"));
+const Thanks = lazy(() => import("./pages/Thanks"));
 const Credentials = lazy(() => import("./pages/Credentials"));
 const Contact = lazy(() => import("./pages/Contact"));
 const Hire = lazy(() => import("./pages/Hire"));
@@ -28,11 +29,34 @@ const NotFound = lazy(() => import("./pages/NotFound"));
 export default function App() {
   const location = useLocation();
   const { scrollYProgress } = useScroll();
+  useEffect(() => {
+    const effects = matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)");
+    let last: HTMLElement | null = null;
+    const reset = () => {
+      last?.style.removeProperty("--shine");
+      last = null;
+    };
+    const reflect = (event: PointerEvent) => {
+      if (!effects.matches || event.pointerType !== "mouse") return;
+      const glass = (event.target as Element).closest<HTMLElement>(".glass");
+      if (last !== glass) reset();
+      if (!glass) return;
+      last = glass;
+      const box = glass.getBoundingClientRect();
+      glass.style.setProperty("--shine", `${event.clientX - box.left}px ${event.clientY - box.top}px`);
+    };
+    document.addEventListener("pointermove", reflect, { passive: true });
+    document.addEventListener("pointerleave", reset);
+    return () => {
+      document.removeEventListener("pointermove", reflect);
+      document.removeEventListener("pointerleave", reset);
+    };
+  }, []);
   // The QR app's search button hands off to the palette on arrival. This is
   // read during render, not in an effect, so the first paint already has it.
   const wantsPalette = new URLSearchParams(location.search).get("palette") === "open";
   const [commandOpen, setCommandOpen] = useState(wantsPalette);
-  useScrollRestore();
+  const settleScroll = useScrollRestore();
 
   // Strip the hand-off parameter once, after the URL has served its purpose.
   useEffect(() => {
@@ -74,14 +98,14 @@ export default function App() {
         </Suspense>
       )}
 
-      <AnimatePresence mode="wait">
+      <AnimatePresence mode="wait" onExitComplete={settleScroll}>
         <motion.main
           id="main"
           key={location.pathname}
-          initial={{ opacity: 0, clipPath: "inset(0 0 0 100%)" }}
-          animate={{ opacity: 1, clipPath: "inset(0 0 0 0%)" }}
-          exit={{ opacity: 0, clipPath: "inset(0 100% 0 0)" }}
-          transition={{ duration: 0.42, ease }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.18, ease }}
           className="min-h-dvh"
         >
           <Suspense
@@ -98,6 +122,7 @@ export default function App() {
               <Route path="/blog" element={<Blog />} />
               <Route path="/blog/:slug" element={<Post />} />
               <Route path="/about" element={<About />} />
+              <Route path="/thanks" element={<Thanks />} />
               <Route path="/certifications" element={<Credentials />} />
               <Route path="/contact" element={<Contact />} />
               <Route path="/hire" element={<Hire />} />

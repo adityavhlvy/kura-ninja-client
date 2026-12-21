@@ -1,18 +1,19 @@
-import { motion, type HTMLMotionProps } from "framer-motion";
+import { motion, useReducedMotion, type HTMLMotionProps } from "framer-motion";
 import { ease } from "@adityavhlvy/design-system";
 
 /** Fades and lifts content once as it enters the viewport. */
 export function Reveal({
   delay = 0,
-  y = 24,
+  y = 16,
   ...props
 }: HTMLMotionProps<"div"> & { delay?: number; y?: number }) {
+  const reduced = useReducedMotion();
   return (
     <motion.div
-      initial={{ opacity: 0, y }}
+      initial={reduced ? false : { opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "0px 0px -12% 0px" }}
-      transition={{ duration: 0.8, ease, delay }}
+      viewport={{ once: true, margin: "0px 0px -4% 0px" }}
+      transition={{ duration: reduced ? 0 : 0.56, ease, delay: reduced ? 0 : delay }}
       {...props}
     />
   );
@@ -45,6 +46,7 @@ export function RiseWords({
   as?: "h1" | "h2" | "h3" | "p";
 }) {
   // Words wrapped in *asterisks* render as italic emphasis in the same family.
+  const reduced = useReducedMotion();
   const words = text.split(" ");
   return (
     <Tag className={className} aria-label={text.replace(/\*/g, "")}>
@@ -53,10 +55,10 @@ export function RiseWords({
           <span className="inline-block overflow-hidden pb-[0.14em] -mb-[0.14em] align-bottom">
             <motion.span
               className="inline-block"
-              initial={{ y: "110%" }}
+              initial={reduced ? false : { y: "110%" }}
               whileInView={{ y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.9, ease, delay: delay + i * 0.06 }}
+              transition={{ duration: reduced ? 0 : 0.62, ease, delay: reduced ? 0 : delay + Math.min(i, 8) * 0.045 }}
             >
               {emphasis(w)}
             </motion.span>

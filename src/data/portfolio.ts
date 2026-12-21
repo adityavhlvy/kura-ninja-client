@@ -90,7 +90,7 @@ interface Profile {
     paragraphs: string[];
   };
   skills: { category: string; items: string[] }[];
-  thanks: { intro: string; groups: { context: string; people: string[] }[] };
+  thanks: { intro: string; groups: { context: string; people: { name: string; linkedin?: string }[] }[] };
 }
 
 export interface Archipelago {
