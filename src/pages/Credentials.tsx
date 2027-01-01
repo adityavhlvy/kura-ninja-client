@@ -4,7 +4,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import clsx from "clsx";
 import { certificationCount, certifications } from "@/data/portfolio";
 import { PageIntro } from "@/components/PageIntro";
-import { ease } from "@/components/Reveal";
+import { ease } from "@adityavhlvy/design-system";
 import { useTitle } from "@/lib/useTitle";
 import { wrap } from "@/lib/wrap";
 
@@ -41,7 +41,6 @@ export default function Credentials() {
   return (
     <>
       <PageIntro
-        kicker="Credentials"
         title="Credentials"
         lede={`${certificationCount} certificates from ${issuers.size} issuers, grouped by what they cover.`}
       />
@@ -76,7 +75,7 @@ export default function Credentials() {
 
         <div id="cert-panel" role="tabpanel" aria-labelledby={`tab-${tab}`} tabIndex={0} className="mt-8 md:mt-12">
           <div className="flex flex-wrap items-center justify-between gap-4 pb-5">
-            <h2 className="editorial text-3xl md:text-4xl">{group.category}</h2>
+            <h2 className="text-2xl font-semibold md:text-3xl">{group.category}</h2>
             <label className="glass field flex w-full items-center gap-3 py-2 sm:w-72">
               <PiMagnifyingGlass aria-hidden="true" className="size-5 shrink-0 text-sea" />
               <input

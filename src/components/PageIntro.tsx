@@ -1,27 +1,19 @@
 import type { ReactNode } from "react";
-import { Link } from "react-router-dom";
-import { PiArrowUpRight } from "react-icons/pi";
 import { wrap } from "@/lib/wrap";
 
-export function PageIntro({ kicker, title, lede, children, aside }: {
-  kicker?: string;
+export function PageIntro({ title, lede, children, aside }: {
   title: string;
   lede?: ReactNode;
   children?: ReactNode;
   aside?: ReactNode;
 }) {
-  const words = title.split(" ");
-  const last = words.pop();
   return (
-    <header className={`${wrap} page-head pt-32 pb-12 md:pt-40 md:pb-20`}>
-      <div className="eyebrow mb-6 flex items-center gap-3">
-        <Link to="/" className="hover:text-ink">Home</Link><PiArrowUpRight />{kicker ?? title}
-      </div>
+    <header className={`${wrap} page-head pt-28 pb-10 md:pt-32`}>
       <div className="flex flex-wrap items-end justify-between gap-6">
-        <h1>{words.length > 0 && <>{words.join(" ")} </>}<em className="editorial">{last}</em></h1>
+        <h1 className="text-[clamp(2.25rem,5vw,3.5rem)] leading-[1.1] font-semibold text-balance">{title}</h1>
         {aside}
       </div>
-      {lede && <div className="mt-6 max-w-[56ch] text-lg leading-relaxed text-mute sm:text-xl">{lede}</div>}
+      {lede && <div className="mt-4 max-w-[60ch] text-lg leading-relaxed text-mute">{lede}</div>}
       {children}
     </header>
   );

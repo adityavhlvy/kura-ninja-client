@@ -3,7 +3,6 @@ import { buttonClass } from "@/components/button";
 import { Roll } from "@/components/Roll";
 import { useTitle } from "@/lib/useTitle";
 import { PageIntro } from "@/components/PageIntro";
-import { Reveal } from "@/components/Reveal";
 import { wrap } from "@/lib/wrap";
 
 export default function NotFound() {
@@ -11,12 +10,11 @@ export default function NotFound() {
   return (
     <section className="min-h-[80dvh] pb-28">
       <PageIntro
-        kicker="404 / Page not found"
         title="This cell is open sea."
-        lede={<span className="editorial text-3xl text-sea sm:text-4xl">Nothing is mapped here.</span>}
+        lede="Nothing is mapped here."
       />
       <div className={wrap}>
-        <Reveal className="relative border-t border-line pt-10 md:pt-14">
+        <div className="relative border-t border-line pt-10 md:pt-14">
           <svg aria-hidden="true" viewBox="0 0 240 72" fill="none" stroke="currentColor" className="absolute right-0 bottom-full w-1/3 max-w-72 text-sea">
             <path opacity=".45" d="M0 72 35 54 48 56 82 33 104 40 143 10 158 26 169 23 206 56 240 72" />
             <path d="M45 72 84 54 101 56 119 44 132 47 150 36 185 59 196 56 228 72" />
@@ -30,7 +28,7 @@ export default function NotFound() {
               <Roll>See all work</Roll>
             </Link>
           </div>
-        </Reveal>
+        </div>
       </div>
     </section>
   );

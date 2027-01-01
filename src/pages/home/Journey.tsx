@@ -4,7 +4,6 @@ import { motion, useReducedMotion } from "framer-motion";
 import { PiArrowRight, PiArrowUpRight } from "react-icons/pi";
 import { getPost } from "@/data/portfolio";
 import { ArchipelagoMap, VIEW_H, VIEW_W, project } from "@/components/ArchipelagoMap";
-import { Reveal } from "@/components/Reveal";
 import { wrap } from "@/lib/wrap";
 
 type Point = [number, number];
@@ -59,10 +58,9 @@ export function Journey() {
   };
 
   return (
-    <section aria-labelledby="journey-title" className="grain overflow-hidden border-y border-line py-16 md:py-24">
+    <section aria-labelledby="journey-title" className="overflow-hidden border-y border-line py-16 md:py-24">
       <div className={`${wrap} grid items-center gap-10 lg:grid-cols-[2fr_3fr] lg:gap-14`}>
-        <Reveal>
-          <p className="eyebrow">My journey</p>
+        <div>
           <h2 id="journey-title" className="mt-4 flex items-center gap-[.28em] text-[clamp(1.5rem,7vw,3rem)] leading-tight font-semibold tracking-tight lg:text-[clamp(1.5rem,2.95vw,2.85rem)]">
             Pekanbaru <PiArrowRight className="shrink-0 text-[.72em] text-sea" aria-label="to" /> Jakarta
           </h2>
@@ -110,9 +108,9 @@ export function Journey() {
               </li>
             ))}
           </ol>
-        </Reveal>
+        </div>
 
-        <Reveal className="relative min-w-0 pt-10 pb-10" delay={0.1}>
+        <div className="relative min-w-0 pt-10 pb-10">
           <div className="relative">
             <ArchipelagoMap className="h-auto w-full touch-pan-y [&>g:first-of-type]:opacity-45">
               <g aria-hidden="true" fill="none" strokeLinecap="round">
@@ -144,7 +142,7 @@ export function Journey() {
             <MapLabel at={JAKARTA} title="Jakarta" />
             {active !== null && <TripLabel at={TRIPS[active].at} title={TRIPS[active].city} />}
           </div>
-        </Reveal>
+        </div>
       </div>
     </section>
   );

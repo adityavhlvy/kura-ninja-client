@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { PiArrowLeftBold, PiArrowRightBold, PiXBold } from "react-icons/pi";
-import { ease } from "./Reveal";
+import { ease } from "@adityavhlvy/design-system";
 import { Portal } from "@adityavhlvy/design-system";
 
 /** Full-screen screenshot viewer. Esc closes, arrow keys page, focus returns on close. */

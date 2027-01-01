@@ -12,7 +12,7 @@ export function Footer() {
         <div className="grid grid-cols-2 gap-10 pb-16 md:grid-cols-[2fr_1fr_1fr]">
           <div className="col-span-2 md:col-span-1">
             <Link to="/" className="signature"><LogoMark className="w-11" />adityavhlvy</Link>
-            <p className="editorial mt-6 max-w-[22ch] text-4xl text-sea">{profile.philosophy.vibe_quote}</p>
+            <p className="mt-4 max-w-[30ch] text-mute">{profile.philosophy.vibe_quote}</p>
           </div>
           <nav aria-label="All pages" className="grid gap-3 text-sm">
             {NAV.map(item => <Link key={item.to} className="w-fit hover:text-sea" to={item.to}>{item.label}</Link>)}

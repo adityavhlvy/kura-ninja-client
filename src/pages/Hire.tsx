@@ -4,7 +4,6 @@ import { getProject, profile, shortTitle } from "@/data/portfolio";
 import { budgets, services, timelines } from "@/data/services";
 import { buttonClass, chipClass, fieldClass } from "@/components/button";
 import { PageIntro } from "@/components/PageIntro";
-import { Reveal } from "@/components/Reveal";
 import { Roll } from "@/components/Roll";
 import { useTitle } from "@/lib/useTitle";
 import { wrap } from "@/lib/wrap";
@@ -136,23 +135,21 @@ export default function Hire() {
   return (
     <>
       <PageIntro
-        kicker="Hire"
         title="Work with me"
         lede="I take on freelance work alongside my role at Pupuk Indonesia: AI agents, maps, and full-stack apps. Pricing depends on scope, so tell me about the project and we start from there."
         aside={<Availability />}
       />
 
       <section aria-labelledby="services-title" className={`${wrap} pb-20`}>
-        <h2 id="services-title" className="eyebrow mb-6">Services</h2>
+        <h2 id="services-title" className="text-2xl font-semibold md:text-3xl mb-6">Services</h2>
         <ul className="divide-y divide-line border-y border-line">
-          {services.map((s, i) => {
+          {services.map((s) => {
             const proof = getProject(s.proof);
             return (
               <li key={s.id}>
-                <Reveal y={16} className="grid gap-6 py-10 md:grid-cols-12 md:py-14">
+                <div className="grid gap-6 py-10 md:grid-cols-12 md:py-14">
                   <div className="flex items-baseline gap-5 md:col-span-5 lg:col-span-4">
-                    <span aria-hidden="true" className="editorial text-2xl text-sea">0{i + 1}</span>
-                    <h3 className="display text-[clamp(1.75rem,2.6vw,2.75rem)] leading-tight text-balance">{s.title}</h3>
+                    <h3 className="text-xl font-semibold text-balance">{s.title}</h3>
                   </div>
                   <div className="md:col-span-7 lg:col-span-4 lg:pr-6">
                     <p className="max-w-[50ch] leading-7">{s.pitch}</p>
@@ -167,7 +164,7 @@ export default function Hire() {
                       <li key={x} className="flex gap-3 before:mt-3 before:h-px before:w-4 before:shrink-0 before:bg-sea">{x}</li>
                     ))}
                   </ul>
-                </Reveal>
+                </div>
               </li>
             );
           })}
@@ -177,9 +174,7 @@ export default function Hire() {
       <section aria-labelledby="brief-title" className="border-t border-line bg-sunk py-20 md:py-28">
         <div className={`${wrap} grid items-start gap-12 lg:grid-cols-12 lg:gap-6`}>
           <div className="lg:sticky lg:top-28 lg:col-span-4">
-            <h2 id="brief-title" className="display text-[clamp(2.5rem,4vw,4rem)] leading-tight">
-              Send a <span className="editorial text-sea">brief</span>
-            </h2>
+            <h2 id="brief-title" className="text-2xl font-semibold md:text-3xl">Send a brief</h2>
             <p className="mt-6 max-w-[42ch] leading-7 text-mute">
               A few quick picks and one paragraph. I read every one and reply with questions or a rough plan. Prefer to just talk? Use any channel on
               the{" "}

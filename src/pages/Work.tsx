@@ -3,12 +3,12 @@ import { Link } from "react-router-dom";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { PiArrowUpRight, PiCaretDown, PiMagnifyingGlass, PiSlidersHorizontal } from "react-icons/pi";
 import clsx from "clsx";
-import { flagships, projects, shortTitle, statusLabel, type Project } from "@/data/portfolio";
+import { flagships, projects, shortTitle, type Project } from "@/data/portfolio";
 import { chipClass } from "@/components/button";
 import { PageIntro } from "@/components/PageIntro";
 import { CardMedia } from "@/components/Card";
 import { AutoVideo } from "@/components/AutoVideo";
-import { ease } from "@/components/Reveal";
+import { ease } from "@adityavhlvy/design-system";
 import { useTitle } from "@/lib/useTitle";
 import { wrap } from "@/lib/wrap";
 
@@ -29,7 +29,6 @@ const media =
   "size-full object-cover object-top motion-safe:transition-transform duration-700 ease-out-quint motion-safe:group-hover:scale-[1.025]";
 
 function ProjectCard({ project, wide, play }: { project: Project; wide: boolean; play: boolean }) {
-  const number = String(projects.indexOf(project) + 1).padStart(2, "0");
   return (
     <Link to={`/projects/${project.slug}`} className="group block outline-offset-8 [overflow-wrap:anywhere]">
       <CardMedia
@@ -44,19 +43,14 @@ function ProjectCard({ project, wide, play }: { project: Project; wide: boolean;
           <img src={project.image} alt="" loading={wide ? "eager" : "lazy"} decoding="async" className={media} />
         )}
       </CardMedia>
-      <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-mute">
-        <span className="text-sea">{number}</span>
-        <span className="h-px w-8 bg-line" />
-        <span>{project.date}</span>
-        <span className="ml-auto">
-          {statusLabel[project.status]} / {project.visibility === "private" ? "Internal" : "Public"}
-        </span>
-      </div>
+      <p className="mt-4 text-sm text-mute">
+        {project.date}, {project.visibility === "private" ? "internal" : "public"}
+      </p>
       <div className={clsx("mt-3 grid items-start gap-x-10 gap-y-3", wide && "lg:grid-cols-[2fr_3fr]")}>
         <h2
           className={clsx(
-            "flex items-start justify-between gap-4 font-semibold tracking-[-0.045em] transition-colors group-hover:text-sea",
-            wide ? "text-4xl md:text-6xl" : "text-3xl lg:text-4xl",
+            "flex items-start justify-between gap-4 font-semibold transition-colors group-hover:text-sea",
+            wide ? "text-2xl md:text-3xl" : "text-xl md:text-2xl",
           )}
         >
           {shortTitle(project)}
@@ -94,7 +88,6 @@ export default function Work() {
   return (
     <>
       <PageIntro
-        kicker="Work"
         title="Work"
         lede={`${projects.length} projects, from enterprise platforms at Pupuk Indonesia to research on satellite imagery and small things built for fun.`}
       />

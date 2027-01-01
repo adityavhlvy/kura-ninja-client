@@ -4,7 +4,7 @@ import { AnimatePresence, MotionConfig, motion, useScroll } from "framer-motion"
 import { Analytics } from "@vercel/analytics/react";
 import { Header } from "./layout/Header";
 import { Footer } from "./layout/Footer";
-import { ease } from "./components/Reveal";
+import { ease } from "@adityavhlvy/design-system";
 import { useScrollRestore } from "./lib/useScrollRestore";
 import { MarkLoader } from "./components/LogoMark";
 import Home from "./pages/Home";

@@ -1,7 +1,6 @@
 import { PiArrowUpRight, PiLinkedinLogo } from "react-icons/pi";
 import { profile } from "@/data/portfolio";
 import { PageIntro } from "@/components/PageIntro";
-import { Reveal } from "@/components/Reveal";
 import { useTitle } from "@/lib/useTitle";
 import { wrap } from "@/lib/wrap";
 
@@ -14,17 +13,17 @@ export default function Thanks() {
 
   return (
     <>
-      <PageIntro kicker="Thank you" title="The people who taught me the work" lede={thanks.intro} />
+      <PageIntro title="The people who taught me the work" lede={thanks.intro} />
       <div className={`${wrap} space-y-14 pb-28 md:space-y-20 md:pb-40`}>
         {thanks.groups.map((group, i) => (
           <section key={group.context} aria-labelledby={`thanks-${i}`}
             className="grid items-start gap-6 border-t border-line pt-8 lg:grid-cols-[1fr_2.6fr] lg:gap-[6%]">
-            <Reveal>
+            <div>
               <p className="font-mono text-xs text-sea">{String(i + 1).padStart(2, "0")}</p>
               <h2 id={`thanks-${i}`} className="mt-2 text-xl font-semibold tracking-tight">{group.context}</h2>
-            </Reveal>
+            </div>
             <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-              {group.people.map((person, j) => {
+              {group.people.map((person) => {
                 const card = (
                   <>
                     <span aria-hidden="true" className="grid size-12 shrink-0 place-items-center rounded-full bg-sea/15 text-lg font-semibold text-sea">
@@ -42,7 +41,7 @@ export default function Thanks() {
                 );
                 return (
                   <li key={person.name}>
-                  <Reveal delay={0.05 + j * 0.05} y={12}>
+                  <div>
                     {person.linkedin ? (
                       <a href={person.linkedin} target="_blank" rel="noreferrer" aria-label={`${person.name} on LinkedIn`}
                         className="glass panel group flex items-center gap-4 p-4">
@@ -52,7 +51,7 @@ export default function Thanks() {
                     ) : (
                       <div className="glass panel flex items-center gap-4 p-4">{card}</div>
                     )}
-                  </Reveal>
+                  </div>
                   </li>
                 );
               })}

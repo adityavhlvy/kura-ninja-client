@@ -24,7 +24,6 @@ export default function Tools() {
   return (
     <>
       <PageIntro
-        kicker="Tools"
         title="Tools"
         lede="Small things I build for myself, then leave open for anyone."
         aside={<span className="label">{tools.filter((tool) => tool.status === "live").length} live</span>}
@@ -45,7 +44,7 @@ export default function Tools() {
                 <h2 className="display mt-3 text-[clamp(1.65rem,2.65vw,2.75rem)] transition-colors group-hover:text-sea group-focus-visible:text-sea">{tool.name}</h2>
                 <p className="mt-4 mb-8 max-w-[46ch] leading-relaxed text-mute">{tool.summary}</p>
                 <span className="mt-auto flex items-center justify-between pb-4 text-sea">
-                  <span className="editorial text-xl">Open tool</span>
+                  <span className="font-medium">Open tool</span>
                   <PiArrowUpRightBold aria-hidden="true" className="size-5 motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:rotate-45" />
                 </span>
               </a>

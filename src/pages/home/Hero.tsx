@@ -121,8 +121,6 @@ function Landscape() {
               style={{ animationDelay: `${-i * .41}s` }} />
           ))}
         </svg>
-        <div className="meteor" />
-        <div className="meteor distant" />
         <div className="mountains" />
         <Water />
         <div className="mist" />
@@ -139,12 +137,6 @@ function Landscape() {
             <path fill="currentColor" d="M1942 897Q1998 870 2030 894Q2000 882 1942 897Z" />
           </svg>
         </div>
-        <svg className="embers" viewBox="0 0 2560 1500">
-          {Array.from({ length: 24 }, (_, i) => (
-            <circle key={i} cx={1660 + i * 197 % 830} cy={1030 + i * 79 % 375} r={1.5 + i % 3}
-              style={{ animationDelay: `${-i * .68}s` }} />
-          ))}
-        </svg>
       </div>
     </div>
   );
