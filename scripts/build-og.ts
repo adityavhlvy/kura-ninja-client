@@ -11,11 +11,11 @@ const ROLE = "Software Engineer";
 const FOCUS = "AI · GIS · Full-stack";
 const URL = "adityavhlvy.vercel.app";
 
-// Dark theme tokens from src/styles.css.
-const PAPER = "#0e1113";
-const INK = "#e7e9e4";
-const MUTE = "#9aa19b";
-const SEA = "#8098ff";
+// Dark theme tokens from the design system.
+const PAPER = "#04050c";
+const INK = "#f3f4ff";
+const MUTE = "#c9cdea";
+const SEA = "#a9b4ff";
 
 const text = (font: string, size: number, color: string, y: number, value: string) =>
   ["-font", font, "-pointsize", String(size), "-fill", color, "-annotate", `+64+${y}`, value];

@@ -6,7 +6,7 @@ import { wrap } from "@/lib/wrap";
 export function WorkIndex() {
   return (
     <section id="work-index" className={`${wrap} pb-24`}>
-      <details className="glass panel group px-6">
+      <details data-term="ls ~/work --all" className="leaf padded group !py-0">
         <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-6 text-xl font-medium hover:text-sea md:text-2xl">
           <span>More projects <sup className="ml-2 font-mono text-xs text-sea">{otherProjects.length}</sup></span>
           <span aria-hidden="true" className="text-3xl font-light group-open:rotate-45">+</span>

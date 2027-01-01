@@ -22,7 +22,7 @@ export function Footer() {
           </div>
         </div>
         <div className="flex items-center justify-between gap-4 border-t border-line pt-6 text-sm text-mute">
-          <span>© {new Date().getFullYear()} {profile.bio.name}</span>
+          <span>© {new Date().getFullYear()} {profile.bio.name}. Plates after public domain paintings.</span>
           <a href="#main" className="flex items-center gap-2 whitespace-nowrap hover:text-ink">Back to top <PiArrowUp /></a>
         </div>
       </div>

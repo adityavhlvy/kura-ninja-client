@@ -18,7 +18,8 @@ const primary = [
 const more = NAV.filter(item => !primary.some(link => link.to === item.to) && item.to !== "/contact");
 
 export function Header({ onOpenCommand }: { onOpenCommand: () => void }) {
-  const { pathname } = useLocation();
+  // Pages are prerendered without the trailing slash a visitor may type.
+  const pathname = useLocation().pathname.replace(/(.)\/$/, "$1");
   const { theme, toggle } = useTheme();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);

@@ -30,10 +30,10 @@ const media =
 
 function ProjectCard({ project, wide, play }: { project: Project; wide: boolean; play: boolean }) {
   return (
-    <Link to={`/projects/${project.slug}`} className="group block outline-offset-8 [overflow-wrap:anywhere]">
+    <Link to={`/projects/${project.slug}`} className="leaf group block h-full [overflow-wrap:anywhere]">
       <CardMedia
         ratio={wide ? "aspect-[16/10] md:aspect-[2/1]" : "aspect-[16/10]"}
-        className="rounded-3xl border transition-colors group-hover:border-sea"
+        className="border-b"
       >
         {!project.image ? (
           <span className="grid size-full place-items-center bg-sunk text-2xl font-semibold text-mute">{shortTitle(project)}</span>
@@ -43,7 +43,8 @@ function ProjectCard({ project, wide, play }: { project: Project; wide: boolean;
           <img src={project.image} alt="" loading={wide ? "eager" : "lazy"} decoding="async" className={media} />
         )}
       </CardMedia>
-      <p className="mt-4 text-sm text-mute">
+      <div className="p-5 md:p-7">
+      <p className="font-mono text-xs text-mute">
         {project.date}, {project.visibility === "private" ? "internal" : "public"}
       </p>
       <div className={clsx("mt-3 grid items-start gap-x-10 gap-y-3", wide && "lg:grid-cols-[2fr_3fr]")}>
@@ -60,6 +61,7 @@ function ProjectCard({ project, wide, play }: { project: Project; wide: boolean;
           />
         </h2>
         <p className={clsx("max-w-[62ch] leading-relaxed text-mute", wide && "md:text-lg")}>{project.description}</p>
+      </div>
       </div>
     </Link>
   );
@@ -153,7 +155,7 @@ export default function Work() {
             </button>
           </div>
         )}
-        <motion.ul layout={!reduced} className="relative grid gap-x-8 gap-y-14 pt-5 pb-16 md:grid-cols-2 md:gap-y-20">
+        <motion.ul layout={!reduced} className="relative grid gap-6 pt-5 pb-16 md:grid-cols-2">
           <AnimatePresence mode="popLayout" initial={false}>
             {shown.map((p, i) => {
               const wide = (hasLead && i === 0) || (hasOrphan && i === shown.length - 1);

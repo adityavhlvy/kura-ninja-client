@@ -7,6 +7,7 @@ import { Footer } from "./layout/Footer";
 import { ease } from "@adityavhlvy/design-system";
 import { useScrollRestore } from "./lib/useScrollRestore";
 import { MarkLoader } from "./components/LogoMark";
+import { AsciiBackdrop } from "./components/AsciiBackdrop";
 import Home from "./pages/Home";
 
 const CommandMenu = lazy(() =>
@@ -80,6 +81,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
+      <AsciiBackdrop />
       <motion.div
         aria-hidden="true"
         style={{ scaleX: scrollYProgress }}

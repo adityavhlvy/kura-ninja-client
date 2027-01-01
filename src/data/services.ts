@@ -22,6 +22,3 @@ export const services = [
     proof: "nexus",
   },
 ] as const;
-
-export const budgets = ["Under Rp 10 jt", "Rp 10–30 jt", "Rp 30–75 jt", "Above Rp 75 jt", "Not sure yet"];
-export const timelines = ["Within a month", "1–3 months", "3+ months", "Flexible"];

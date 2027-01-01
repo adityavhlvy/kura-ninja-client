@@ -3,8 +3,8 @@
 Personal portfolio of Aditya Vahlevy Nugraha, Software Engineer working
 across geospatial analytics, AI agent orchestration, and full-stack engineering.
 
-A client-rendered React app built around one motif: Indonesia drawn as
-hexagonal map cells, which is also a turtle shell. The design system is in
+A prerendered React app styled as a Renaissance folio typeset by a terminal:
+an ASCII aurora behind glass terminal windows. The design system is in
 [`../DESIGN.md`](../DESIGN.md) and the content model in
 [`../PRODUCT.md`](../PRODUCT.md).
 
@@ -22,7 +22,7 @@ Edit the YAML, not the generated JSON. `src/data/portfolio.ts` is the typed
 accessor layer and the only module views import data from. The
 `profile-photos/casual-photo-multi-direction` folder is excluded on purpose.
 
-The hero map comes from the province boundaries in `data/geospatial-data/`
+The journey map comes from the province boundaries in `data/geospatial-data/`
 (gitignored, large). Regenerate it with `bun run map` after changing the grid
 size. The small output, `src/data/archipelago.json`, is committed.
 
@@ -41,6 +41,8 @@ bun run dev      # http://localhost:3000
 | `bun run build` | Sync data, then production build to `dist/` |
 | `bun run preview` | Serve the production build |
 | `bun run map` | Rebuild the hex map from the province CSV |
+| `bun run brand` | Rebuild the logo kit in `public/` |
+| `bun run check` | Typecheck, lint, layer check, and knip |
 | `bun run og` | Rebuild the social card `public/assets/og.jpg` |
 | `bun run typecheck` | `tsc --noEmit` |
 | `bun run knip` | Report unused files, deps, and exports |
@@ -57,7 +59,7 @@ src/
   styles.css      tokens and base styles
   App.tsx         routes, page transitions, command menu
   layout/         Header, Footer
-  components/     ArchipelagoMap, ShellMark, Reveal, Lightbox, CommandMenu, ...
+  components/     AsciiBackdrop, AsciiPlate, PageIntro, ArchipelagoMap, ...
   pages/          one file per route, home/ holds the home sections
   data/           generated JSON + portfolio.ts accessors
   lib/            theme, clipboard, media query, title hooks
@@ -66,7 +68,7 @@ scripts/          sync-data.ts, build-archipelago.ts
 
 ## Conventions
 
-- Square corners only. The hex is the one non-rectangular shape.
+- Content sits on `.leaf` windows and controls on `.glass`, both from the design system.
+- Paintings in `public/art/` are public domain (Wikimedia Commons).
 - Colour comes from tokens (`bg-paper`, `text-mute`, `border-line`, `text-sea`).
-- Never attach a `scroll` listener. Use `useScroll` or `whileInView`.
 - No em-dash in any visible string.

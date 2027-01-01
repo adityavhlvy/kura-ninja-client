@@ -29,7 +29,7 @@ export default function About() {
               <span className="text-xs text-mute">@{bio.alias}</span>
             </figcaption>
           </figure>
-          <div className="max-w-[68ch] md:col-span-7 lg:col-start-6">
+          <div className="calm max-w-[68ch] md:col-span-7 lg:col-start-6">
             <div className="prose-body space-y-6 text-[17px] leading-[1.8]">
               {bio.paragraphs.map((p) => <p key={p}>{p}</p>)}
             </div>
