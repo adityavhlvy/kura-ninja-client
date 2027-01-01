@@ -153,8 +153,8 @@ export const channels: { name: string; handle: string; href: string; external: b
   })),
 ];
 
-/** The three platforms in production at Pupuk Indonesia, each with real screenshots. */
-export const flagships = ["pinter", "aegis-atlas", "nexus"]
+/** The headline products built at Pupuk Indonesia, shown with screenshots on dummy data. */
+export const flagships = ["oxi", "aegis-atlas", "nexus", "oxi-shell"]
   .map((slug) => projects.find((p) => p.slug === slug))
   .filter((p): p is Project => Boolean(p));
 

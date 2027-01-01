@@ -4,6 +4,11 @@
   "framework": null,
   "redirects": [
     {
+      "source": "/projects/pinter",
+      "destination": "/projects/oxi",
+      "permanent": true
+    },
+    {
       "source": "/tools/qr",
       "destination": "/tools/qr/",
       "permanent": false

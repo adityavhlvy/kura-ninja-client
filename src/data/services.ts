@@ -5,7 +5,7 @@ export const services = [
     title: "AI Integration & Automation",
     pitch: "AI built into the tools you already run: assistants that know your data, agents that do the repetitive work, and costs kept in check.",
     includes: ["Assistants grounded in your documents and data", "Agents connected to your apps, APIs, and MCP tools", "Guardrails, evaluation, and smart model routing"],
-    proof: "pinter",
+    proof: "oxi",
   },
   {
     id: "geo",

@@ -1,9 +1,9 @@
 {
   "projects": [
     {
-      "slug": "pinter",
-      "title": "PINTER AI Agent Platform",
-      "logo": "/assets/pinter/logo/small.png",
+      "slug": "oxi",
+      "title": "OXI AI Agent Platform (formerly PINTER)",
+      "logo": "/assets/oxi/logo/oxi.svg",
       "description": "Internal AI agent platform for Pupuk Indonesia Holding Company. Teams build Google ADK agent graphs on a visual canvas, connect MCP tools, and chat through virtual models that route each query with the TypeSafe Jev smart router.",
       "techStack": [
         "React 19",
@@ -27,19 +27,18 @@
       "links": [],
       "status": "in-progress",
       "visibility": "private",
-      "image": "/assets/pinter/galleries/pinter-home.png",
-      "video": "/assets/pinter/video/pinter-promo.mp4",
+      "image": "/assets/pinter/galleries/2027-home.png",
       "images": [
-        "/assets/pinter/galleries/pinter-home.png",
-        "/assets/pinter/galleries/pinter-agent-builder-canvas.png",
-        "/assets/pinter/galleries/pinter-chat.png",
-        "/assets/pinter/galleries/pinter-mcp-servers.png"
+        "/assets/pinter/galleries/2027-home.png",
+        "/assets/pinter/galleries/2027-agent-builder-canvas.png",
+        "/assets/pinter/galleries/2027-chat.png",
+        "/assets/pinter/galleries/2027-mcp-servers.png"
       ],
       "date": "2026",
       "featured": true,
-      "summary": "PINTER is the internal AI agent platform of Pupuk Indonesia Holding Company, built on FastAPI, Google ADK, and React 19. I have worked on it since January 2026, through the move from CrewAI to ADK and the later refactor. My main work is the async SQLAlchemy backend, the agent runtime behind the canvas (HITL, conditional agents, sub-agents), prompt extraction defense, RBAC and sharing, CI speed, and the TypeSafe Jev smart router.",
+      "summary": "OXI, formerly PINTER, is the internal AI agent platform of Pupuk Indonesia Holding Company, built on FastAPI, Google ADK, and React 19. I have worked on it since January 2026, through the move from CrewAI to ADK and the later refactor. My main work is the async SQLAlchemy backend, the agent runtime behind the canvas (HITL, conditional agents, sub-agents), prompt extraction defense, RBAC and sharing, CI speed, and the TypeSafe Jev smart router.",
       "fiveWOneH": {
-        "who": "Aditya Vahlevy Nugraha as the second-largest contributor in a team of two to four engineers. Original repositories: 331 of 865 backend and 212 of 717 frontend commits. Refactor repositories: 247 of 498 backend and 236 of 457 frontend commits. About 40% of 2,500+ commits overall.",
+        "who": "Aditya Vahlevy Nugraha as the second-largest contributor in a team of two to four engineers. Original repositories: 900 of 1,948 backend and 801 of 1,679 frontend non-merge commits across the original and refactored repositories. About 47% of 3,600+ commits overall.",
         "what": "An agent platform with a visual ADK graph builder, MCP tool servers, virtual models (combos, round-robin, smart router), role-based sharing, and chat with an inline execution trace.",
         "when": "January 2026 to now. Original repositories until early September 2026, then the refactor repositories.",
         "where": "Internal deployment at Pupuk Indonesia Holding Company, with sign-in through the IDENTIK SSO.",
@@ -79,6 +78,11 @@
         "Built the TypeSafe Jev client and smart router (45dfe2c), then fixed intent encryption and confidence handling (b586fd1).",
         "Streamed routing decisions to chat and rendered them in the inline trace (b35cf93, aed8e68).",
         "Added IDENTIK SSO encrypted assertions with AES-256-GCM, the username claim, and the external user ID backfill (2ee85c9, a8252b7, 662ca70).",
+        "Added adoption and agent health dashboards, sign-in events, and an audit trail for governance (34d02d2c, cf856416, 4a10fc4d, de7dd0c8).",
+        "Added agent lineage: which tools and knowledge an agent uses, and which agents break if one is removed (0ad20e65).",
+        "Added native web search and web fetch tools with URL checks on every redirect (3ac2469e).",
+        "Made uploaded PowerPoint templates fill in place, keeping every slide and shape (3d0757ba).",
+        "Closed an account-linking gap in SSO sign-in and a credential exposure in chat channel attachments (9c3f1a1d, 0781c20f).",
         "Added the System One Jev guardrail middleware, workspace guardrail policies, and the guardrail settings panel (1a9de34, a3175ea, 8166d62)."
       ],
       "notMeasured": [
@@ -153,7 +157,7 @@
         "2ee85c9",
         "1a9de34"
       ],
-      "caseStudy": "PINTER is the internal AI agent platform of Pupuk Indonesia Holding Company. Teams build agents on a React Flow canvas that maps to Google ADK graphs: single LLM agents, sequential, parallel, and loop agents. Agents can call MCP tool servers over stdio, SSE, or streamable HTTP. I joined the work in January 2026, when the platform still ran on CrewAI and raw SQL. I migrated the agent framework from CrewAI to Google ADK, refactored the frontend and backend, and moved the backend to async SQLAlchemy and Alembic behind new routes, and kept the old ones alive through a written migration guide. On the runtime side I added human-in-the-loop and conditional agents, and sub-agents that can be toggled, promoted, and tested alone on the canvas. Agents could be asked to reveal their system prompt, so I built a guard that refuses those requests before the model call and redacts leaked instructions before anything is streamed or saved. I built the L1 to L4 access levels and sharing by grant or code, and later closed P0 bypasses by moving every route to exact permission checks. Backend CI reinstalled its tools on every run, so I pre-baked a dependency image. Lint and audit jobs went from about 7 minutes to 13 seconds once warm. After the refactor in September 2026, I added a smart router as a new virtual model type. The backend asks the TypeSafe Jev System One endpoint for a confidence score per route. Above the threshold, default 0.65, the router uses the matching model. Below it, the request goes to a fallback model. The decision shows in the chat trace. I also added Jev guardrail middleware and IDENTIK SSO with AES-256-GCM encrypted assertions. Latency and cost effects of routing are not measured yet.",
+      "caseStudy": "OXI, renamed from PINTER in December 2026, is the internal AI agent platform of Pupuk Indonesia Holding Company. Teams build agents on a React Flow canvas that maps to Google ADK graphs: single LLM agents, sequential, parallel, and loop agents. Agents can call MCP tool servers over stdio, SSE, or streamable HTTP. I joined the work in January 2026, when the platform still ran on CrewAI and raw SQL. I migrated the agent framework from CrewAI to Google ADK, refactored the frontend and backend, and moved the backend to async SQLAlchemy and Alembic behind new routes, and kept the old ones alive through a written migration guide. On the runtime side I added human-in-the-loop and conditional agents, and sub-agents that can be toggled, promoted, and tested alone on the canvas. Agents could be asked to reveal their system prompt, so I built a guard that refuses those requests before the model call and redacts leaked instructions before anything is streamed or saved. I built the L1 to L4 access levels and sharing by grant or code, and later closed P0 bypasses by moving every route to exact permission checks. Backend CI reinstalled its tools on every run, so I pre-baked a dependency image. Lint and audit jobs went from about 7 minutes to 13 seconds once warm. After the refactor in September 2026, I added a smart router as a new virtual model type. The backend asks the TypeSafe Jev System One endpoint for a confidence score per route. Above the threshold, default 0.65, the router uses the matching model. Below it, the request goes to a fallback model. The decision shows in the chat trace. I also added Jev guardrail middleware and IDENTIK SSO with AES-256-GCM encrypted assertions. Latency and cost effects of routing are not measured yet.",
       "details": [
         "Moved the backend from raw psycopg2 to async SQLAlchemy with Alembic, new /api/v2 routes, execution tracing, and per-user quotas, with a v1 to v2 migration guide.",
         "Added human-in-the-loop and conditional agents, and split the executor into runner and persister.",
@@ -164,6 +168,8 @@
         "Built the TypeSafe Jev client with a pooled httpx connection and the smart router virtual model with confidence threshold and fallback.",
         "Streamed routing decisions and the active model to chat and rendered them in the inline trace.",
         "Added IDENTIK SSO encrypted assertions (AES-256-GCM with an HKDF-derived key) and an external user ID backfill.",
+        "Added usage adoption and agent health dashboards, and an audit trail for governance changes.",
+        "Added agent lineage, web search and fetch tools, and in-place PowerPoint template filling.",
         "Added System One Jev guardrail middleware, workspace guardrail policies, and a guardrail settings panel."
       ],
       "rationale": "Internal tool that lets teams at Pupuk Indonesia Holding Company build AI agents without code and route each query to a suitable model.",
@@ -259,6 +265,63 @@
       }
     },
     {
+      "slug": "oxi-shell",
+      "title": "OXI Shell",
+      "description": "AI coding agent for the terminal, written in Rust. It reads a project, proposes changes, runs tests, and reports what it verified. Nothing is edited or executed until the user approves it.",
+      "techStack": [
+        "Rust",
+        "Terminal UI",
+        "MCP Protocol",
+        "OpenAI-compatible APIs",
+        "GitLab CI"
+      ],
+      "links": [],
+      "status": "in-progress",
+      "visibility": "private",
+      "image": "/assets/oxi-shell/galleries/2027-welcome.png",
+      "images": [
+        "/assets/oxi-shell/galleries/2027-welcome.png",
+        "/assets/oxi-shell/galleries/2027-chat-tools.png",
+        "/assets/oxi-shell/galleries/2027-chat-approval.png",
+        "/assets/oxi-shell/galleries/2027-command-palette.png"
+      ],
+      "date": "2026",
+      "featured": true,
+      "summary": "OXI Shell is a terminal coding agent for the ADS team at Pupuk Indonesia. I am its sole author. Version 0.1.2 is an early release, tested with mock models.",
+      "fiveWOneH": {
+        "who": "Aditya Vahlevy Nugraha, sole author.",
+        "what": "A terminal coding agent with a read-only Plan mode, an approval-gated Build mode, model switching, MCP, and saved sessions.",
+        "when": "December 2026 to present.",
+        "where": "Internal tool for the ADS team at Pupuk Indonesia Holding Company.",
+        "why": "A coding agent should show each change and command before it happens.",
+        "how": "A Rust workspace of 19 crates, OpenAI-compatible and other model providers, and a musl release built in GitLab CI."
+      },
+      "problemChangeResult": [
+        {
+          "problem": "Coding agents can edit files or run commands before the user has seen them.",
+          "change": "Built a read-only Plan mode and a Build mode where every change and command shows a preview and waits for one approval.",
+          "result": "Nothing is written or run without approval. Approval is not a sandbox."
+        }
+      ],
+      "contributions": [
+        "Built workspace access rules that keep the agent inside the project and away from secret files.",
+        "Built the approve-then-verify flow: test results come from the test runner summary, not only the exit code.",
+        "Built the terminal interface with model switching, sessions, diagrams, and multi-question prompts.",
+        "Added MCP transports, keyring storage for API keys, and credential redaction in agent output."
+      ],
+      "notMeasured": [
+        "Task success rate with real models.",
+        "Token use compared with other coding agents."
+      ],
+      "caseStudy": "OXI Shell is an AI coding agent for the terminal, written in Rust. A chat starts in Plan mode, which only reads. Build mode can edit files and run tests, and every change or command shows a preview that waits for approval. Keys come from the environment or the system keyring and are never written to a file. I am the sole author. Version 0.1.2 is an early release for the ADS team and has been tested with mock models.",
+      "competencies": [
+        "AI Coding Agents",
+        "Rust",
+        "Terminal UI",
+        "Agent Safety"
+      ]
+    },
+    {
       "slug": "aegis-atlas",
       "title": "AeGIS Module Atlas",
       "logo": "/assets/aegis-atlas/logo/logo-aegis-atlas-dark.svg",
@@ -279,14 +342,10 @@
       "links": [],
       "status": "in-progress",
       "visibility": "private",
-      "image": "/assets/aegis-atlas/galleries/aegis-atlas-home.png",
+      "image": "/assets/aegis-atlas/galleries/2027-fertilizer-demand-map.png",
       "images": [
-        "/assets/aegis-atlas/galleries/aegis-atlas-home.png",
-        "/assets/aegis-atlas/galleries/aegis-atlas-fertilizer-demand-map.png",
-        "/assets/aegis-atlas/galleries/aegis-atlas-fertilizer-demand-map-analyze.png",
-        "/assets/aegis-atlas/galleries/aegis-atlas-fertilizer-demand-map-with-geomind-chatbot.png",
-        "/assets/aegis-atlas/galleries/aegis-atlas-map-playground.png",
-        "/assets/aegis-atlas/galleries/aegis-atlas-loading.png"
+        "/assets/aegis-atlas/galleries/2027-fertilizer-demand-map.png",
+        "/assets/aegis-atlas/galleries/2027-home.png"
       ],
       "date": "2026",
       "featured": true,
@@ -432,17 +491,17 @@
       "links": [],
       "status": "in-progress",
       "visibility": "private",
-      "image": "/assets/nexus/galleries/nexus-landing-page.png",
       "video": "/assets/nexus/video/nexus-portfolio.mp4",
+      "image": "/assets/nexus/galleries/2027-landing.png",
       "images": [
-        "/assets/nexus/galleries/nexus-landing-page.png",
-        "/assets/nexus/galleries/nexus-vista-home.png",
-        "/assets/nexus/galleries/nexus-delta-home.png",
-        "/assets/nexus/galleries/nexus-delta-manajemen-kontrak.png"
+        "/assets/nexus/galleries/2027-landing.png",
+        "/assets/nexus/galleries/2027-vista-route-map.png",
+        "/assets/nexus/galleries/2027-delta-home.png",
+        "/assets/nexus/galleries/2027-delta-contract-management.png"
       ],
       "date": "2026",
       "featured": true,
-      "summary": "NEXUS is the logistics platform for fertilizer distribution at Pupuk Indonesia Holding Company. I am the main author: 206 of 351 non-merge backend commits and 315 of 420 non-merge frontend commits. I built the multi-entry frontend, the Delta contract and tariff tools including BBM fuel freight simulation, and the route optimizer service, and I ported Arca into the platform.",
+      "summary": "NEXUS is the logistics platform for fertilizer distribution at Pupuk Indonesia Holding Company. I am the main author: 206 of 356 non-merge backend commits and 315 of 425 non-merge frontend commits. I built the multi-entry frontend, the Delta contract and tariff tools including BBM fuel freight simulation, and the route optimizer service, I ported Arca into the platform, including its stock balancing dashboard, and added an agent chat panel across all modules.",
       "fiveWOneH": {
         "who": "Aditya Vahlevy Nugraha as main author. Colleagues wrote the original Neo4j Cypher scripts and part of Arca.",
         "what": "Three modules on one platform: Delta (contracts, tariffs, BBM freight adjustment), Vista (route simulation on a map), and Arca (warehouse and kiosk stock monitoring).",
@@ -476,6 +535,9 @@
         "Built the route optimizer service on top of the Neo4j graph and extended the Cypher route search (32a6831, c9ba58f).",
         "Moved UI primitives into a shared package and added the pytest suite (93c92fc, c8ba061).",
         "Split contract tariffs into 13 modular tables with automatic backfill (d1b8a16, c7ffd01), and reshaped the tariff workbook into 13 modular sheets (f1615a5).",
+        "Built an agent chat panel for every module that shows tool calls and asks before risky ones, backed by a server-side proxy so the browser never holds the agent token (a69adeb, 11ce2c9).",
+        "Added per-module access control and its admin screen (a69cb69, ef943cc, aea5b92).",
+        "Added realtime updates in Delta and moved Arca idle stock data to Snowflake (3a9dc42, e2b29fe).",
         "Built the MCP server that exposes NEXUS to AI clients: a FastMCP subclass that filters tools per caller, 10 tools across Arca, Delta, and Vista, and a stdio compatibility layer for IDE clients (be48226, ab9a25a). A colleague later added the service-key auth and per-tool policy layer."
       ],
       "notMeasured": [
@@ -505,8 +567,8 @@
         {
           "measure": "Backend test functions",
           "before": "Not measured",
-          "after": "1115 pytest functions across 150 test files (counted, not run here)",
-          "evidence": "projects/nexus/nexus-be/tests at HEAD 893ee65, suite started in commit c8ba061"
+          "after": "1124 pytest functions across 151 test files (counted, not run here)",
+          "evidence": "projects/nexus/nexus-be/tests at HEAD 63d722d, suite started in commit c8ba061"
         }
       ],
       "keyDecisions": [
@@ -546,6 +608,8 @@
         "Added an enable_neo4j startup flag so standalone Delta and Arca run without a graph database.",
         "Ported the Arca warehouse and kiosk stock dashboard and added the global auth module, with another engineer.",
         "Added the backend pytest suite and Arca route tests.",
+        "Added an agent chat panel across all modules and per-module access control.",
+        "Brought the stock balancing dashboard into the Arca module.",
         "Built the MCP server and its 10 tools so AI clients can query Arca inventory datasets, Delta tariffs and freight, and Vista routes through one authenticated endpoint.",
         "Added a stdio compatibility layer so IDE clients such as Cursor and Antigravity can connect without corrupting the JSON-RPC stream."
       ],
@@ -572,6 +636,143 @@
         "docs": 85,
         "quality": 85
       }
+    },
+    {
+      "slug": "netra",
+      "title": "Netra Document Extraction",
+      "logo": "/assets/netra/logo/netra.svg",
+      "description": "Template-driven OCR that turns scanned inspection forms into structured records, with a review and approval step. OCR runs inside the app itself, with no external vision API.",
+      "techStack": [
+        "Python",
+        "FastAPI",
+        "RapidOCR",
+        "ONNX Runtime",
+        "OpenCV",
+        "PostgreSQL",
+        "React 19",
+        "Mantine",
+        "Rsbuild"
+      ],
+      "links": [],
+      "status": "in-progress",
+      "visibility": "private",
+      "image": "/assets/netra/galleries/2027-home.png",
+      "images": [
+        "/assets/netra/galleries/2027-home.png",
+        "/assets/netra/galleries/2027-review.png",
+        "/assets/netra/galleries/2027-records.png"
+      ],
+      "date": "2026",
+      "featured": false,
+      "summary": "Netra reads filled forms into structured records and keeps a person in charge of the final verdict. I wrote most of the commits: 80 of 133 backend and 52 of 77 frontend.",
+      "fiveWOneH": {
+        "who": "Aditya Vahlevy Nugraha as main author, with other contributors.",
+        "what": "A document extraction pipeline and web app: upload, job queue, field review, approval, spreadsheet export, and a visual template editor.",
+        "when": "November 2026 to present.",
+        "where": "Internal tool at Pupuk Indonesia Holding Company.",
+        "why": "Checking and retyping paper forms by hand is slow and easy to get wrong.",
+        "how": "Local OCR with RapidOCR and OpenCV behind FastAPI, template packs stored in the database, and a React web app."
+      },
+      "problemChangeResult": [
+        {
+          "problem": "Form contents had to be retyped before anyone could use them.",
+          "change": "Built a pipeline that aligns each scanned page to a template, reads text and marks locally, and flags uncertain fields.",
+          "result": "A record is approved only after a reviewer clears the flags. Time saved: Not measured."
+        },
+        {
+          "problem": "A new form layout needed code changes.",
+          "change": "Built versioned template packs with a visual editor.",
+          "result": "A new layout is a new template pack."
+        }
+      ],
+      "contributions": [
+        "Built the OCR and mark reading pipeline and the template pack format.",
+        "Built the web app: upload, job log, review, approval, records, and the template editor.",
+        "Added Google Drive folder intake, role-based access, and SSO profile data."
+      ],
+      "notMeasured": [
+        "Time saved per document.",
+        "Accuracy on production documents."
+      ],
+      "caseStudy": "Netra turns scanned forms into structured records. A page is aligned to a versioned template, text and marks are read with OCR that runs locally, and uncertain fields are flagged. A reviewer corrects and approves each record before it counts. The web app covers upload, job status, review, records, Google Drive folders, and a visual template editor. I am the main author of the backend and frontend, with other contributors.",
+      "competencies": [
+        "Document AI and OCR",
+        "Human-in-the-loop Review",
+        "Python",
+        "React"
+      ]
+    },
+    {
+      "slug": "pandu",
+      "title": "Pandu Event Operations",
+      "logo": "/assets/pandu/logo/favicon.svg",
+      "description": "Event operations platform. Each attendee gets one web pass, staff scan it from a phone browser, and the checkpoint decides what the scan does: admission, session attendance, or a queue number.",
+      "techStack": [
+        "React 19",
+        "Mantine",
+        "Rsbuild",
+        "FastAPI",
+        "SQLAlchemy (async)",
+        "PostgreSQL",
+        "Alembic",
+        "Server-Sent Events",
+        "Docker"
+      ],
+      "links": [],
+      "status": "in-progress",
+      "visibility": "private",
+      "image": "/assets/pandu/galleries/organizer-dashboard.png",
+      "images": [
+        "/assets/pandu/galleries/organizer-dashboard.png",
+        "/assets/pandu/galleries/landing.png",
+        "/assets/pandu/galleries/attendee-list.png",
+        "/assets/pandu/galleries/checkpoint-setup.png",
+        "/assets/pandu/galleries/pass-and-scanner.png",
+        "/assets/pandu/galleries/feedback-report.png"
+      ],
+      "date": "2026",
+      "featured": true,
+      "summary": "Pandu runs registration, entry, sessions, queues, and feedback for an event from one pass. I am its sole author.",
+      "fiveWOneH": {
+        "who": "Aditya Vahlevy Nugraha, sole author.",
+        "what": "An organizer dashboard, an attendee web pass with a rotating QR code, and a browser scanner for staff.",
+        "when": "October 2026 to December 2026.",
+        "where": "Personal product.",
+        "why": "Registration forms, tickets, attendance sheets, and paper queues usually live in separate tools.",
+        "how": "FastAPI with async SQLAlchemy on PostgreSQL, LISTEN/NOTIFY with server-sent events for live updates, and React 19 with Mantine."
+      },
+      "problemChangeResult": [
+        {
+          "problem": "A screenshot of a static QR ticket can be passed to someone else.",
+          "change": "The pass adds a code that changes every 30 seconds, checked on the server (3109cd3).",
+          "result": "An old screenshot stops working. It does not protect a stolen credential key."
+        },
+        {
+          "problem": "The same pass could be scanned twice, or by two gates at once.",
+          "change": "Added a partial unique index for one standard admission per pass, with idempotency keys for retries and a staff override that needs a reason.",
+          "result": "The database rejects a second standard admission."
+        }
+      ],
+      "contributions": [
+        "Built the scan engine that runs a checkpoint's operations and commits nothing when a scan is denied (80fff80).",
+        "Built the attendee pass, self-registration, and the staff scanner with a full-screen verdict (d551d8e, 5ea02e4).",
+        "Built live queue and admission updates on PostgreSQL LISTEN/NOTIFY (25173f0).",
+        "Built feedback forms, cross-event trends, and Excel export (6f00b25, ecafe9a).",
+        "Added role-based access, plan quotas, and a bilingual web UI (e2aff61, df2caf1, fc79265)."
+      ],
+      "notMeasured": [
+        "Running several operations from one checkpoint set up in the dashboard. The form saves one, without a queue or session target.",
+        "Scan latency.",
+        "Behaviour under concurrent load.",
+        "Use at a real event."
+      ],
+      "caseStudy": "Pandu gives each attendee one web pass for a whole event, with no account and no app to install. An organizer sets up checkpoints. The scan engine runs each checkpoint's ordered list of operations, though the dashboard form currently saves only one. A main gate records admission. A workshop door checks an access grant and records attendance. A booth hands out a queue number. Staff open a link on their phone, enter a PIN, and scan. The QR code changes every 30 seconds, and a short fallback code covers a camera that fails. The database allows one standard admission per pass, and a second entry needs a staff override with a reason. I am the sole author. It has not been measured under load.",
+      "competencies": [
+        "Product Design",
+        "API Design",
+        "Realtime Systems",
+        "Application Security"
+      ]
     },
     {
       "slug": "sam3-dashboard",

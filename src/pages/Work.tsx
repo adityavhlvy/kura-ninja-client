@@ -36,7 +36,9 @@ function ProjectCard({ project, wide, play }: { project: Project; wide: boolean;
         ratio={wide ? "aspect-[16/10] md:aspect-[2/1]" : "aspect-[16/10]"}
         className="rounded-3xl border transition-colors group-hover:border-sea"
       >
-        {project.video && play ? (
+        {!project.image ? (
+          <span className="grid size-full place-items-center bg-sunk text-2xl font-semibold text-mute">{shortTitle(project)}</span>
+        ) : project.video && play ? (
           <AutoVideo src={project.video} poster={project.image} aria-hidden="true" className={media} />
         ) : (
           <img src={project.image} alt="" loading={wide ? "eager" : "lazy"} decoding="async" className={media} />

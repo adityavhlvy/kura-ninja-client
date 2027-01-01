@@ -5,14 +5,8 @@
 
 @font-face { font-family: Archivo; src: url('./art/Archivo.ttf'); font-weight: 100 900; font-display: swap; }
 @font-face { font-family: Instrument; src: url('./art/InstrumentSerif-Italic.ttf'); font-style: italic; font-display: swap; }
-:root, [data-theme="light"] {
-  --paper: #f2f6fc; --sunk: #e5edf8; --ink: #0a1833; --mute: #465976;
-  --line: #c6d3e4; --sea: #1f3fd1; --scene: url('./art/dawn.webp');
-}
-[data-theme="dark"] {
-  --paper: #050c1a; --sunk: #0c1629; --ink: #f7f9ff; --mute: #b1c1d9;
-  --line: #233149; --sea: #9cbdff; --scene: url('./art/night.webp');
-}
+:root, [data-theme="light"] { --scene: url('./art/dawn.webp'); }
+[data-theme="dark"] { --scene: url('./art/night.webp'); }
 body { font-family: Archivo, sans-serif; }
 /* Short display lines share their words evenly, and running text never ends
    on a lone word. In @layer base, so a utility class can still opt out.
@@ -26,43 +20,8 @@ body { font-family: Archivo, sans-serif; }
 .eyebrow, .label { font: 500 12px/1.55 var(--font-mono); letter-spacing: .13em; text-transform: uppercase; color: var(--sea); }
 html { scroll-padding-top: 100px; }
 @media (prefers-reduced-motion:no-preference) { html:has(.summit) { scroll-behavior: smooth; } }
-/* Registered, so the glass can fade between its two fills instead of snapping. */
-@property --tint { syntax: '<color>'; inherits: true; initial-value: transparent; }
-.glass {
-  --tint: rgb(239 247 255 / .56);
-  --glint: rgb(255 255 255 / .84);
-  --rim: rgb(42 68 106 / .17);
-  --reflection: rgb(255 255 255 / .55);
-  background:
-    radial-gradient(140px 80px at var(--shine, -180px 0), var(--reflection), transparent),
-    linear-gradient(161deg, rgb(255 255 255 / .15), transparent 38% 65%, rgb(173 209 255 / .12)), var(--tint);
-  color: var(--ink);
-  border: 1px solid var(--rim);
-  border-radius: 999px;
-  -webkit-backdrop-filter: blur(19px) saturate(165%);
-  backdrop-filter: blur(19px) saturate(165%);
-  box-shadow: inset 0 1px 0 var(--glint), inset 0 -1px 1px #ffffff29, inset 1px 0 1px #ffffff17,
-    inset -1px 0 1px #ffffff20, inset 0 0 10px #ffffff0b, 0 5px 18px #00103412, 0 1px 3px #0010340d;
-  transition: scale .24s cubic-bezier(.2,.9,.35,1.4), background-color .22s, border-color .22s, --tint .3s;
-}
-[data-theme="dark"] .glass {
-  --tint: rgb(55 83 130 / .26);
-  --glint: rgb(235 247 255 / .43);
-  --rim: rgb(212 234 255 / .21);
-  --reflection: rgb(216 237 255 / .16);
-}
-.glass.sheet, .mast.solid .glass { --tint: rgb(242 247 255 / .86); }
-[data-theme="dark"] :is(.glass.sheet,.mast.solid .glass) { --tint: rgb(13 27 52 / .82); }
-.glass.sheet { border-radius: 26px; }
-.glass.luminous {
-  color: var(--paper); background: linear-gradient(160deg, #fff3, transparent), var(--ink);
-  border-color: transparent; box-shadow: inset 0 1px #fff6, 0 3px 15px #02081426;
-}
-.glass:is(a,button,summary,.choice):active, .glass > :is(a,button):active { scale: .96; }
-@media (hover:hover) {
-  .glass:is(a,button,summary,.choice):hover { border-color: var(--glint); scale: 1.025; }
-  .glass.luminous:hover { background: var(--sea); }
-}
+.mast.solid .glass { --tint: rgb(242 247 255 / .86); }
+[data-theme="dark"] .mast.solid .glass { --tint: rgb(13 27 52 / .82); }
 .mast { position: fixed; inset: 0 0 auto; z-index: 40; pointer-events: none; }
 .mast-row { height: 88px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
 .mast-row > * { pointer-events: auto; }
@@ -75,9 +34,9 @@ html { scroll-padding-top: 100px; }
 .mast nav, .mast-actions, .utilities, .networks { display: flex; align-items: center; font-size: 15px; font-weight: 500; }
 .mast nav { padding: 5px; }
 .mast nav > a, .mast nav button { position: relative; height: 44px; border-radius: 30px; padding-inline: clamp(14px,1.45vw,24px); display: grid; place-items: center; transition: background .18s, scale .2s; }
-.lens, .glass [aria-selected="true"] { background: #fff3; border-radius: 30px; box-shadow: inset 0 1px 1px #fffa, inset 0 -1px 1px #fffa, 0 2px 8px #00112919; }
+.lens { background: #fff3; border-radius: 30px; box-shadow: inset 0 1px 1px #fffa, inset 0 -1px 1px #fffa, 0 2px 8px #00112919; }
 .lens { position: absolute; inset: 0; pointer-events: none; }
-[data-theme="light"] :is(.lens,.glass [aria-selected="true"]) { background: #fffd; }
+[data-theme="light"] .lens { background: #fffd; }
 :is(.utilities,.networks) > *, .mast-actions a { border-radius: 99px; display: inline-flex; align-items: center; justify-content: center; min-width: 44px; height: 44px; transition: background-color .2s, scale .2s; }
 :is(.mast nav,.networks,.utilities) :is(a,button):hover { background-color: color-mix(in srgb, var(--ink) 10%, transparent); }
 .mast-actions { justify-self: end; gap: 12px; }
@@ -325,213 +284,4 @@ html { scroll-padding-top: 100px; }
   .scene-controls { gap: 6px; }
   .sound button span:first-of-type { display: none; }
 }
-.glass.action, .glass.choice { min-height: 46px; height: auto; padding-block: 10px; }
-.glass.field { border-radius: 17px; min-height: 48px; padding-inline: 17px; }
-.glass.field:focus-within { border-color: var(--sea); }
-.glass.panel { border-radius: 26px; }
-.glass.rail { padding: 6px; border-radius: 28px; gap: 5px; }
-.glass.rail button { border-radius: 24px; }
-.glass.rail button:hover { color: var(--ink); }
-.glass.rail [aria-selected=true] { color: var(--ink); }
-.glass.rail a { display: inline-flex; align-items: center; padding-inline: 16px; min-height: 44px; border-radius: 40px; }
-.glass.rail a[aria-current] { background: color-mix(in srgb,var(--ink) 10%,transparent); color: var(--ink); }
 .glass.rail.brand-tabs { margin-inline: auto; width: fit-content; max-width: 100%; }
-.glass.reading { border-radius: 22px; padding: 4px 20px; }
-@media (min-width:1024px) { .glass.reading { padding: 22px; } }
-@media (prefers-reduced-transparency:reduce), (prefers-contrast:more) {
-  .glass:not(.luminous) { background: var(--sunk); color: var(--ink); backdrop-filter: none; border-color: var(--mute); }
-  .glass.luminous { background: var(--ink); }
-  .glass .lens, .glass [aria-selected=true] { box-shadow: inset 0 0 0 2px var(--sea); }
-}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
-  .glass:not(.luminous) { background: var(--sunk); }
-}
-
-@layer components {
-  /* Film grain plus a faint sea glow. Effect layer only, tokens unchanged. */
-  .grain {
-    position: relative;
-    isolation: isolate;
-  }
-  .grain::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: radial-gradient(60% 50% at 70% 30%, color-mix(in oklab, var(--sea) 22%, transparent), transparent 70%),
-      radial-gradient(40% 40% at 10% 90%, color-mix(in oklab, var(--sea) 12%, transparent), transparent 70%);
-  }
-  .grain::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    opacity: 0.09;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
-  [data-theme="light"] .grain::after {
-    opacity: 0.05;
-  }
-  .hand {
-    font-family: var(--font-hand);
-    font-weight: 500;
-    color: var(--sea);
-    line-height: 1;
-  }
-
-  .prose-body {
-    max-width: 64ch;
-    line-height: 1.65;
-    color: var(--mute);
-  }
-  .prose-body strong {
-    color: var(--ink);
-    font-weight: 600;
-  }
-  /* Long-form blog body. The HTML comes from markdown, so elements are styled
-     by tag instead of utility classes. */
-  .prose-post {
-    max-width: 68ch;
-    font-size: 17px;
-    line-height: 1.7;
-    color: var(--mute);
-  }
-  .prose-post > * + * {
-    margin-top: 1.25em;
-  }
-  .prose-post :is(h2, h3) {
-    color: var(--ink);
-    scroll-margin-top: 6rem;
-  }
-  .prose-post h2 {
-    font-variation-settings: "wdth" 118;
-    font-weight: 760;
-    letter-spacing: -0.03em;
-    line-height: 1.05;
-    font-size: clamp(1.75rem, 3vw, 2.25rem);
-    margin-top: 2.5em;
-  }
-  .prose-post h3 {
-    font-weight: 650;
-    font-size: 1.25rem;
-    margin-top: 2em;
-  }
-  .prose-post :is(strong, b) {
-    color: var(--ink);
-    font-weight: 600;
-  }
-  .prose-post a {
-    color: var(--ink);
-    text-decoration: underline;
-    text-decoration-color: color-mix(in oklab, var(--sea) 45%, transparent);
-    text-underline-offset: 0.2em;
-  }
-  .prose-post a:hover {
-    color: var(--sea);
-  }
-  .prose-post :is(ul, ol) {
-    padding-left: 1.25em;
-  }
-  .prose-post ul {
-    list-style: square;
-  }
-  .prose-post ol {
-    list-style: decimal;
-  }
-  .prose-post li + li {
-    margin-top: 0.4em;
-  }
-  .prose-post li::marker {
-    color: var(--sea);
-  }
-  .prose-post blockquote {
-    border-left: 2px solid var(--sea);
-    padding-left: 1.25em;
-    color: var(--ink);
-  }
-  .prose-post :not(pre) > code {
-    font-family: var(--font-mono);
-    font-size: 0.88em;
-    background: var(--sunk);
-    padding: 0.1em 0.35em;
-  }
-  .prose-post pre {
-    font-family: var(--font-mono);
-    font-size: 0.85rem;
-    line-height: 1.6;
-    color: var(--ink);
-    background: var(--sunk);
-    border: 1px solid var(--line);
-    padding: 1.25rem;
-    overflow-x: auto;
-  }
-  .prose-post img {
-    border: 1px solid var(--line);
-    background: var(--sunk);
-  }
-  .prose-post figure {
-    margin-block: 2em;
-  }
-  /* Screenshots keep their natural size, so small or portrait shots are not
-     blown up past their pixels. */
-  .prose-post figure img {
-    height: auto;
-  }
-  .prose-post figcaption {
-    margin-top: 0.75em;
-    font-size: 0.85rem;
-    line-height: 1.5;
-  }
-  .prose-post hr {
-    border-color: var(--line);
-    margin-block: 2.5em;
-  }
-  .prose-post table {
-    display: block;
-    overflow-x: auto;
-    font-size: 0.9rem;
-    border-collapse: collapse;
-  }
-  .prose-post :is(th, td) {
-    border-bottom: 1px solid var(--line);
-    padding: 0.6em 0.75em 0.6em 0;
-    text-align: left;
-  }
-  .prose-post th {
-    color: var(--ink);
-    font-weight: 600;
-  }
-  .link {
-    text-decoration: underline;
-    text-decoration-color: color-mix(in oklab, var(--sea) 45%, transparent);
-    text-underline-offset: 0.2em;
-    text-decoration-thickness: 1px;
-    transition: text-decoration-color 160ms, color 160ms;
-  }
-  .link:hover {
-    color: var(--sea);
-    text-decoration-color: var(--sea);
-  }
-}
-
-/* The page loader waits a beat, so fast routes never flash it. */
-@keyframes loader-wait {
-  from {
-    opacity: 0;
-  }
-}
-.loader-wait {
-  animation: loader-wait 300ms 250ms both;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 1ms !important;
-    animation-delay: 0ms !important;
-    transition-duration: 1ms !important;
-    scroll-behavior: auto !important;
-  }
-}
