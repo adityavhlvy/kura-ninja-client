@@ -2,7 +2,6 @@ import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from 
 import clsx from "clsx";
 import { PiArrowDownBold, PiArrowCounterClockwiseBold, PiCheckBold, PiCopyBold } from "react-icons/pi";
 import { LogoMark, MarkLoader, StaticMark } from "@/components/LogoMark";
-import { Reveal, RiseWords } from "@/components/Reveal";
 import { Roll } from "@/components/Roll";
 import { buttonClass } from "@/components/button";
 import { CLEAR, FAVICON, MARK, PHI } from "@/lib/avnMark";
@@ -26,13 +25,12 @@ const DARK = { theme: "dark" as const, className: "bg-paper text-ink" };
 /* Shared bits                                                         */
 /* ------------------------------------------------------------------ */
 
-function Section({ id, label, title, children }: { id: string; label: string; title: string; children: ReactNode }) {
+function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
     <section id={id} className="scroll-mt-16 border-t border-line">
-      <div className={clsx(wrap, "py-20 md:py-28")}>
-        <p className="label mb-4">{label}</p>
-        <RiseWords as="h2" text={title} className="display max-w-[20ch] text-[clamp(2rem,4.5vw,3.75rem)]" />
-        <div className="mt-12 md:mt-16">{children}</div>
+      <div className={clsx(wrap, "py-14 md:py-20")}>
+        <h2 className="text-2xl font-semibold md:text-3xl">{title}</h2>
+        <div className="mt-8 md:mt-10">{children}</div>
       </div>
     </section>
   );
@@ -166,7 +164,7 @@ function NameMark({ part }: { part: Part | null }) {
 function NameSection() {
   const [part, setPart] = useState<Part | null>(null);
   return (
-    <Section id="name" label="01 · The name" title="Three letters, *one* line.">
+    <Section id="name" title="Three letters, one line.">
       <div className="grid gap-12 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-20">
         <div className="md:sticky md:top-28 md:self-start">
           <div className="mx-auto max-w-sm bg-sunk p-8 md:max-w-none md:p-12">
@@ -235,7 +233,7 @@ function ConstructionSection() {
   const rows = Array.from({ length: H + 1 }, (_, i) => i);
 
   return (
-    <Section id="construction" label="02 · Shape" title="Built on a ratio, *not* by eye.">
+    <Section id="construction" title="Built on a ratio, not by eye.">
       <div className="grid gap-12 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:gap-20">
         <div className="bg-sunk p-4 md:p-8">
           <svg
@@ -372,7 +370,7 @@ function SizeRow({ ground, label }: { ground: { theme: "light" | "dark"; classNa
 
 function SizesSection() {
   return (
-    <Section id="sizes" label="03 · Size" title="Full mark down to 48, *ΛV* below.">
+    <Section id="sizes" title="Full mark down to 48, ΛV below.">
       <p className="prose-body mb-12 max-w-[60ch] text-lg">
         Under 48 px the counters close and the wave turns to noise. So small sizes drop to ΛV alone, three strokes with a
         heavier weight. It is still A, V, and N. At 16 px the favicon is redrawn on the pixel grid: cap and base on whole
@@ -409,10 +407,10 @@ const COLOURS = [
 
 function ColourSection() {
   return (
-    <Section id="colour" label="04 · Colour" title="Monochrome *first*.">
+    <Section id="colour" title="Monochrome first.">
       <div className="grid gap-10 md:grid-cols-3 md:gap-8">
-        {COLOURS.map((c, i) => (
-          <Reveal key={c.name} delay={i * 0.08}>
+        {COLOURS.map((c) => (
+          <div key={c.name}>
             <div className={clsx(c.swatch, "aspect-[4/3] w-full")} />
             <h3 className="mt-5 text-2xl font-semibold">{c.name}</h3>
             <p className="label mt-1">
@@ -423,15 +421,15 @@ function ColourSection() {
               <CopyHex token={c.token} theme="Light" />
               <CopyHex token={c.token} theme="Dark" />
             </div>
-          </Reveal>
+          </div>
         ))}
-        <Reveal delay={0.16} className="md:pt-2">
+        <div className="md:pt-2">
           <h3 className="text-2xl font-semibold">Colour, later</h3>
           <p className="mt-3 text-sm leading-relaxed text-mute">
             The site keeps its sea blue as an accent for links and focus. The mark does not use it yet. A colour for the
             mark comes once the shape has been tested in one ink.
           </p>
-        </Reveal>
+        </div>
       </div>
     </Section>
   );
@@ -443,7 +441,7 @@ function ColourSection() {
 
 function TypeSection() {
   return (
-    <Section id="type" label="05 · Type" title="The mark stands *φ* times the capitals.">
+    <Section id="type" title="The mark stands φ times the capitals.">
       <div className="space-y-10 text-[clamp(1.75rem,6vw,5.5rem)] leading-none">
         <div className="flex flex-wrap items-end gap-x-[0.38em] gap-y-6">
           <StaticMark className="h-[1.1em]" />
@@ -571,7 +569,7 @@ const KIT: KitItem[] = [
 
 function KitSection() {
   return (
-    <Section id="kit" label="06 · Kit" title="One version *per* job.">
+    <Section id="kit" title="One version per job.">
       <ul className="border-t border-line">
         {KIT.map((k) => (
           <li key={k.name} className="grid gap-6 border-b border-line py-8 md:grid-cols-[14rem_1fr_auto] md:items-center md:gap-12">
@@ -629,7 +627,7 @@ function MotionSection() {
   const [replaying, replay] = useReplay(700);
 
   return (
-    <Section id="motion" label="07 · Motion" title="It moves like a *pen*, not a sticker.">
+    <Section id="motion" title="It moves like a pen, not a sticker.">
       <div className="grid gap-12 md:grid-cols-3 md:gap-8">
         <MotionCard
           title="Arrival"
@@ -674,7 +672,7 @@ const DONTS: { note: string; mark: ReactNode }[] = [
 
 function MisuseSection() {
   return (
-    <Section id="misuse" label="08 · Keep it" title="Five ways to *break* it.">
+    <Section id="misuse" title="Five ways to break it.">
       <ul className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-5">
         {DONTS.map((d) => (
           <li key={d.note}>
@@ -712,21 +710,20 @@ export default function Brand() {
     <>
       <header className={clsx(wrap, "brand-head grid gap-12 pt-32 pb-20 md:grid-cols-[minmax(0,6fr)_minmax(0,6fr)] md:items-end md:gap-20 md:pt-40 md:pb-28")}>
         <div>
-          <p className="label mb-6">Brand · Aditya Vahlevy Nugraha</p>
-          <RiseWords as="h1" text="A, V, and N in *five* strokes." className="display max-w-[14ch] text-[clamp(2.75rem,7vw,6.5rem)]" />
-          <Reveal delay={0.25} className="prose-body mt-8 text-lg">
+          <h1 className="max-w-[18ch] text-[clamp(2.25rem,5vw,3.5rem)] leading-[1.1] font-semibold text-balance">A, V, and N in five strokes.</h1>
+          <div className="prose-body mt-8 text-lg">
             A drops its bar and becomes Λ. Joined to a V, it makes an N. So one zigzag carries all three initials. A wave
             runs the same path with every turn rounded: the sharp line is how I build software, the curve is the person
             building it. Every measure comes from one height and φ = {fix(PHI, 3)}.
-          </Reveal>
-          <Reveal delay={0.35} className="mt-10 flex flex-wrap gap-3">
+          </div>
+          <div className="mt-10 flex flex-wrap gap-3">
             <a href="#kit" className={buttonClass("primary")}>
               <Roll>Get the files</Roll>
             </a>
             <a href="#name" className={buttonClass("outline")}>
               <Roll>Read the mark</Roll>
             </a>
-          </Reveal>
+          </div>
         </div>
         <div>
           <button type="button" onClick={replay} className="glass panel block w-full p-12 transition-colors hover:bg-sunk md:p-20" aria-label="Redraw the wave">
